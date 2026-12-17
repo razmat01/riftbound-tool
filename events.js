@@ -14,7 +14,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 28,
     "winner": "ASC A Turtle",
     "winnerLegend": "Kennen, Heart of the Tempest",
-    "dataFile": "data/continental-north-america.js?v=20261217164023",
+    "dataFile": "data/continental-north-america.js?v=20261217172921",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -29,6 +29,8 @@ window.RIFTBOUND_EVENTS = [
     "lat": 36.131,
     "lon": -115.152,
     "dateLabel": "Dec 11–13, 2026",
+    "metaKey": "radiance-post-ban",
+    "metaLabel": "Post-Ban Radiance",
     "winnerImg": "assets/legends/kennen-heart-of-the-tempest.webp",
     "featured": [
       {
@@ -102,7 +104,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 28,
     "winner": "ASC Evansrhim",
     "winnerLegend": "Kennen, Heart of the Tempest",
-    "dataFile": "data/continental-europe.js?v=20261217164109",
+    "dataFile": "data/continental-europe.js?v=20261217172959",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -117,6 +119,8 @@ window.RIFTBOUND_EVENTS = [
     "lat": 48.694,
     "lon": 9.192,
     "dateLabel": "Nov 6–8, 2026",
+    "metaKey": "radiance-pre-ban",
+    "metaLabel": "Pre-Ban Radiance",
     "winnerImg": "assets/legends/kennen-heart-of-the-tempest.webp",
     "featured": [
       {
@@ -178,6 +182,96 @@ window.RIFTBOUND_EVENTS = [
     "summary": "Riven led the field at 40.8%, a Meta Monster; ASC Evansrhim won it with Kennen. Jayce had the best win rate vs the field (68.1% from 5 pilots)."
   },
   {
+    "slug": "melbourne-showdown",
+    "shortName": "Melbourne Showdown",
+    "title": "Showdown Series: Melbourne (Let's Play Games)",
+    "date": "Sat, Oct 24, 2026",
+    "dateSort": "2026-10-24",
+    "location": "Let's Play Games · Arrow On Swanston, 488 Swanston St, Carlton VIC 3053, Australia",
+    "city": "Melbourne, Australia",
+    "pilots": 239,
+    "matches": 962,
+    "legends": 36,
+    "winner": "Soul",
+    "winnerLegend": "Diana, Scorn of the Moon",
+    "dataFile": "data/melbourne-showdown.js?v=20261217172959",
+    "set": "Radiance",
+    "postBans": false,
+    "banNote": "Radiance ban list, effective Nov 23, 2026",
+    "eventType": "Showdown Series",
+    "metalSets": [
+      "Unleashed",
+      "Vendetta",
+      "Radiance"
+    ],
+    "metalSource": "https://events.letsplaygames.com.au/events/riftbound-showdown-series-melbourne/tickets",
+    "region": "APAC",
+    "lat": -37.8136,
+    "lon": 144.9631,
+    "dateLabel": "Oct 24–25, 2026",
+    "metaKey": "radiance-pre-ban",
+    "metaLabel": "Pre-Ban Radiance",
+    "winnerImg": "assets/legends/diana-scorn-of-the-moon.webp",
+    "featured": [
+      {
+        "legend": "Riven, The Exile",
+        "short": "Riven",
+        "img": "assets/legends/riven-the-exile.webp",
+        "tag": "Meta Punisher",
+        "neon": "#ff2fb3",
+        "deep": "#a21caf"
+      },
+      {
+        "legend": "Diana, Scorn of the Moon",
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "tag": "Closer",
+        "neon": "#00ffc3",
+        "deep": "#0f766e"
+      },
+      {
+        "legend": "Lillia, Bashful Bloom",
+        "short": "Lillia",
+        "img": "assets/legends/lillia-bashful-bloom.webp",
+        "tag": "Overhyped",
+        "neon": "#ff8a00",
+        "deep": "#c2410c"
+      }
+    ],
+    "top": [
+      {
+        "short": "Riven",
+        "img": "assets/legends/riven-the-exile.webp",
+        "share": 0.0837
+      },
+      {
+        "short": "Lillia",
+        "img": "assets/legends/lillia-bashful-bloom.webp",
+        "share": 0.0837
+      },
+      {
+        "short": "Seraphine",
+        "img": "assets/legends/seraphine-starry-eyed-songstress.webp",
+        "share": 0.0544
+      },
+      {
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "share": 0.046
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Riven 8.4% · Lillia 8.4% · Seraphine 5.4%",
+      "<b>Winner</b> Soul (Diana)",
+      "<b>Best win rate vs the field</b> Kennen 68.7% (8 pilots)",
+      "<b>Meta Punisher</b> Riven",
+      "<b>Closer</b> Diana",
+      "<b>Overhyped</b> Lillia",
+      "<b>Mirror King</b> his sion, Riven 2-0-1"
+    ],
+    "summary": "Riven led the field at 8.4%; Soul won it with Diana. Kennen had the best win rate vs the field (68.7% from 8 pilots)."
+  },
+  {
     "slug": "sydney",
     "shortName": "Sydney Regional",
     "title": "Regional Qualifier: Sydney",
@@ -190,7 +284,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 40,
     "winner": "EDG Rico1997",
     "winnerLegend": "Irelia, Blade Dancer",
-    "dataFile": "data/sydney.js?v=20261217163933",
+    "dataFile": "data/sydney.js?v=20261217172840",
     "set": "Unleashed",
     "postBans": null,
     "banNote": null,
@@ -206,6 +300,8 @@ window.RIFTBOUND_EVENTS = [
     "lat": -33.847,
     "lon": 151.067,
     "dateLabel": "May 16–17, 2026",
+    "metaKey": "unleashed",
+    "metaLabel": "Unleashed",
     "winnerImg": "assets/legends/irelia-blade-dancer.webp",
     "featured": [
       {
@@ -322,3 +418,4 @@ window.RIFTBOUND_SETS = [
     "light": "#be123c"
   }
 ];
+window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261217172959";

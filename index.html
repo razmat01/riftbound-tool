@@ -67,6 +67,16 @@ table.t td i,#tip i,.cmp td i,.hl span i,.verdict i{font-style:normal;font-size:
 .c1{color:var(--c1)}.c2{color:var(--c2)}.muted{color:var(--muted)}.good{color:var(--good)}.bad{color:var(--bad)}
 /* dashboard */
 .dash{display:grid;grid-template-columns:280px minmax(0,1fr) 280px;gap:18px;align-items:start}
+/* Matchup scope switcher (This Event / All <meta> / All Events): small segmented pills at the top of Dashboard, Matchups and Winrate Matrix */
+.scopebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 14px;min-width:0}.scopebar[hidden]{display:none}
+.scopebar .sg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);max-width:100%}
+.scopebar button{background:none;border:0;border-radius:999px;color:var(--muted);font:600 11.5px/1.25 var(--font);padding:4px 11px;cursor:pointer;white-space:nowrap}
+.scopebar button:hover{color:var(--txt)}.scopebar button:focus-visible{outline:2px solid var(--gold);outline-offset:0}
+.scopebar button.on{background:var(--panel);color:var(--txt);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent),0 1px 2px rgba(0,0,0,.25)}
+.scopebar button.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:1px}
+.scopebar button.busy{opacity:.6;cursor:progress}
+.scopebar .sn{font-size:11.5px;color:var(--muted);min-width:0;flex:1 1 220px;line-height:1.35}.scopebar .sn b{color:var(--txt);font-weight:600}
+[data-theme=light] .scopebar button.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 70%,transparent),0 1px 2px rgba(20,27,43,.12)}
 .side{display:flex;flex-direction:column;gap:12px}
 .side .lsel{width:100%;font-weight:700;font-size:14px;padding:9px 10px}
 .s1 .lsel{border-color:color-mix(in srgb,var(--c1) 55%,var(--line))}.s2 .lsel{border-color:color-mix(in srgb,var(--c2) 55%,var(--line))}
@@ -156,7 +166,7 @@ table.mx tr.hov th.rh{color:var(--gold)}
 .about{max-width:900px}.about li{margin:6px 0;color:var(--txt)}.about .card{margin-bottom:16px}.about code{background:var(--panel2);padding:2px 6px;border-radius:5px;font-size:12px}
 .more{display:block;margin:14px auto 0}
 @media (max-width:1180px){.dash{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:3}.w3,.w4,.w5{grid-column:span 6}}
-@media (max-width:760px){.dash{grid-template-columns:1fr}.w3,.w4,.w5,.w6{grid-column:span 12}header.top{flex-wrap:wrap}}
+@media (max-width:760px){.scopebar .sg{border-radius:12px}.scopebar button{font-size:12px;padding:5px 10px}.scopebar .sn{flex-basis:100%}.dash{grid-template-columns:1fr}.w3,.w4,.w5,.w6{grid-column:span 12}header.top{flex-wrap:wrap}}
 
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:0 0 12px;background:var(--panel2)}.seg button{background:none;border:0;color:var(--muted);font:600 13px var(--font);padding:8px 16px;cursor:pointer}.seg button.on{background:var(--panel);color:var(--txt);box-shadow:inset 0 -2px 0 var(--gold)}
 table.mkt td.mkp{font-weight:600}table.mkt td.mks{white-space:normal;min-width:240px;max-width:430px;line-height:1.55}table.mkt .sp{display:inline-block;margin:0 8px 0 0;white-space:nowrap;color:var(--muted)}table.mkt .sp b{color:var(--txt);font-weight:600}table.mkt td.mkm{white-space:nowrap}
@@ -479,6 +489,7 @@ a.evc:hover,a.evc:focus-visible{text-decoration:none;transform:translateY(-4px) 
 </header>
 <main>
 <section class="tab" id="tab-dashboard">
+  <div class="scopebar" data-scope-bar hidden></div>
   <div class="dash">
     <div class="side s1"><select class="lsel" id="l1"></select><div id="art1"></div><div class="card hl" id="hl1"></div></div>
     <div class="mid">
@@ -504,17 +515,19 @@ a.evc:hover,a.evc:focus-visible{text-decoration:none;transform:translateY(-4px) 
   <div id="bo"></div><div id="mk"></div>
 </section>
 <section class="tab" id="tab-matchups">
+  <div class="scopebar" data-scope-bar hidden></div>
   <div class="h1">Matchups</div><p class="lead">Every legend pairing, both sides. Green marks the side that won more. Win % = wins / (wins + losses + draws).</p>
   <div class="bar-tools"><input type="search" id="mu-q" placeholder="Filter by legend…" style="width:220px"><label>Min matches <input type="number" id="mu-min" min="1" value="1"></label><label><input type="checkbox" id="mu-mir"> Hide mirrors</label><span class="muted" style="font-size:12px" id="mu-count"></span></div>
   <div class="tbl-wrap"><table class="t" id="mu"></table></div>
 </section>
 <section class="tab" id="tab-matrix">
+  <div class="scopebar" data-scope-bar hidden></div>
   <div class="h1">Winrate matrix</div><p class="lead">Row legend's win % against the column legend. Hover or tap a cell for the record. Cells under the minimum games are greyed.</p>
   <div class="bar-tools"><label>Min games <input type="number" id="mx-min" min="1" max="50"></label><label>Order <select id="mx-ord"><option value="play">Most played</option><option value="wr">Win % vs field</option><option value="az">A–Z</option></select></label><div class="scale">0% <i></i> 100%</div></div>
   <div class="mx-wrap"><table class="mx" id="mx"></table></div>
 </section>
 <section class="tab" id="tab-data">
-  <div class="h1">Match data</div><p class="lead">Every match (byes excluded). Legend "Unknown" = the opponent has no legend recorded on yomis-place.</p>
+  <div class="h1">Match data</div><p class="lead">Every match (byes excluded). Legend "Unknown" = the opponent has no legend recorded in the event data.</p>
   <div class="bar-tools"><input type="search" id="da-q" placeholder="Search player or legend…" style="width:240px"><label>Legend <select id="da-l"></select></label><label>Day <select id="da-d"><option value="0">All</option><option value="1">Day 1</option><option value="2">Day 2</option></select></label><label>Round <select id="da-r"></select></label><span class="muted" style="font-size:12px" id="da-count"></span></div>
   <div class="tbl-wrap"><table class="t" id="da"></table></div><button class="btn more" id="da-more">Show more</button>
 </section>
@@ -522,8 +535,8 @@ a.evc:hover,a.evc:focus-visible{text-decoration:none;transform:translateY(-4px) 
 </main>
 <div id="tip"></div>
 <script>const D=null;</script>
-<script src="events.js?v=20261217164109"></script>
-<script src="upcoming.js?v=20261217164109"></script>
+<script src="events.js?v=20261217172959"></script>
+<script src="upcoming.js?v=20261217172959"></script>
 <script>
 function RB_APP(D){
 "use strict";
@@ -542,7 +555,7 @@ function lgIdx(v){if(v==null)return -1;var n=v.toLowerCase();for(var i=0;i<NL;i+
 try{var st=JSON.parse(localStorage.getItem('rb-state-'+D.slug)||'{}');['l1','l2','basis'].forEach(function(k){if(st[k]!=null)S[k]=st[k]})}catch(e){}
 if(S.l1>=NL)S.l1=0;if(S.l2>=NL)S.l2=Math.min(1,NL-1);
 if(lgIdx(q.get('l1'))>=0)S.l1=lgIdx(q.get('l1'));if(lgIdx(q.get('l2'))>=0)S.l2=lgIdx(q.get('l2'));if(q.get('basis')&&BASES.indexOf(q.get('basis'))>=0)S.basis=q.get('basis');
-function save(){try{localStorage.setItem('rb-state-'+D.slug,JSON.stringify({l1:S.l1,l2:S.l2,basis:S.basis}))}catch(e){}}
+function save(){try{var b1=S.l1,b2=S.l2;if(typeof BASECTX!=='undefined'&&BASECTX&&CTX!==BASECTX){b1=baseIdx(LG[S.l1]&&LG[S.l1].n,-1);b2=baseIdx(LG[S.l2]&&LG[S.l2].n,-1);var o=JSON.parse(localStorage.getItem('rb-state-'+D.slug)||'{}');if(b1<0)b1=o.l1==null?0:o.l1;if(b2<0)b2=o.l2==null?1:o.l2}localStorage.setItem('rb-state-'+D.slug,JSON.stringify({l1:b1,l2:b2,basis:S.basis}))}catch(e){}}
 // ---------- art ----------
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function initials(i){var b=LG[i].n.split(',')[0].replace(/[^A-Za-z' ]/g,'').split(/\s+/).filter(Boolean);return ((b[0]||'?')[0]+(b[1]?b[1][0]:(b[0]||'?')[1]||'')).toUpperCase()}
@@ -692,11 +705,52 @@ thBtn.onclick=function(){var t=document.documentElement.getAttribute('data-theme
 var ev0=D.events[0]||{};
 $('sub').textContent=[ev0.date,ev0.location?ev0.location.split(' · ')[0]:null,D.m.length.toLocaleString()+' matches',D.pilots.length.toLocaleString()+' pilots',NL+' legends'].filter(Boolean).join('  ·  ');
 if(EVN>1){$('evwrap').innerHTML='<select id="ev"><option value="-1">All events</option>'+D.events.map(function(e,i){return '<option value="'+i+'">'+esc(e.name)+'</option>'}).join('')+'</select>';$('ev').onchange=function(){S.ev=+this.value;render()}}
-var alpha=LG.map(function(l,i){return i}).sort(function(a,b){return LG[a].n.localeCompare(LG[b].n)});
-var lopts=alpha.map(function(i){return '<option value="'+i+'">'+esc(LG[i].n)+'</option>'}).join('');
-$('l1').innerHTML=lopts;$('l2').innerHTML=lopts;
-$('l1').onchange=function(){S.l1=+this.value;save();render()};$('l2').onchange=function(){S.l2=+this.value;save();render()};
-$('swap').onclick=function(){var t=S.l1;S.l1=S.l2;S.l2=t;save();render()};
+var alpha=null;function fillLegendOpts(){var al=LG.map(function(l,i){return i}).sort(function(a,b){return LG[a].n.localeCompare(LG[b].n)});if(!alpha)alpha=al;
+  var lopts=al.map(function(i){return '<option value="'+i+'">'+esc(LG[i].n)+'</option>'}).join('');$('l1').innerHTML=lopts;$('l2').innerHTML=lopts}
+fillLegendOpts();
+$('l1').onchange=function(){S.l1=+this.value;S.w1=LG[S.l1].n;save();render()};$('l2').onchange=function(){S.l2=+this.value;S.w2=LG[S.l2].n;save();render()};
+$('swap').onclick=function(){var t=S.l1;S.l1=S.l2;S.l2=t;t=S.w1;S.w1=S.w2;S.w2=t;save();render()};
+// ---------- matchup scopes: This Event / All <meta> / All Events ----------
+/* Site only: events.js gives every event a metaKey/metaLabel; data/_matchup_scopes.js (built by build_html.write_matchup_scopes) merges every
+   loaded event. Clicking a scope swaps the dataset used by the Dashboard, Matchups and Winrate Matrix tabs (legend picks kept by name);
+   Rankings, Best Of, Data and About always show this event. A standalone single-event HTML has no RB_SITE, so the bar stays hidden. */
+var BASECTX={D:D,NL:NL,LG:LG,PL:PL,EVN:EVN,CACHE:CACHE,HAS64:HAS64},CTX=BASECTX,SCOPE='event',SCX={},MU_TABS={dashboard:1,matchups:1,matrix:1};
+function BASECTX_SLUG(){return BASECTX.D.slug}
+S.w1=LG[S.l1]?LG[S.l1].n:null;S.w2=LG[S.l2]?LG[S.l2].n:null;
+var SI=null;try{SI=(window.RB_SITE&&RB_SITE.scopeInfo)?RB_SITE.scopeInfo(D.slug):null}catch(e){SI=null}
+function baseIdx(n,def){if(n)for(var i=0;i<BASECTX.LG.length;i++)if(BASECTX.LG[i].n===n)return i;return def}
+function idxIn(n,def){if(n)for(var i=0;i<LG.length;i++)if(LG[i].n===n)return i;return def}
+function setCtx(c){if(c===CTX)return;CTX=c;D=c.D;NL=c.NL;LG=c.LG;PL=c.PL;EVN=c.EVN;CACHE=c.CACHE;HAS64=c.HAS64;
+  var d1=0,d2=Math.min(1,NL-1);S.l1=idxIn(S.w1,d1);S.l2=idxIn(S.w2,S.l1===d2?d1:d2);fillLegendOpts()}
+function ctxFor(t){return (MU_TABS[t]&&SCOPE!=='event'&&SCX[SCOPE])?SCX[SCOPE]:BASECTX}
+function makeCtx(all,key){var sc=all.scopes[key];if(!sc)return null;var EI={},used={},lm={},legs=[];
+  sc.events.forEach(function(e,k){EI[e]=k});
+  all.m.forEach(function(r){if(EI[r[0]]!=null){if(r[4]>=0)used[r[4]]=1;if(r[6]>=0)used[r[6]]=1}});
+  all.pilots.forEach(function(p){if(EI[p[0]]!=null&&p[2]>=0)used[p[2]]=1});
+  all.legends.forEach(function(l,i){if(used[i]){lm[i]=legs.length;legs.push({n:l.n,s:l.s,url:l.url,img:l.img,set:l.set})}});
+  var LX=function(i){return i>=0&&lm[i]!=null?lm[i]:-1};
+  var m=[],pil=[];all.m.forEach(function(r){var e=EI[r[0]];if(e==null)return;var x=r.slice();x[0]=e;x[4]=LX(r[4]);x[6]=LX(r[6]);m.push(x)});
+  all.pilots.forEach(function(p){var e=EI[p[0]];if(e==null)return;var x=p.slice();x[0]=e;x[2]=LX(p[2]);pil.push(x)});
+  var evs=sc.events.map(function(i){return all.events[i]});
+  var d={title:sc.label,slug:BASECTX.D.slug,events:evs,legends:legs,players:all.players,m:m,pilots:pil,site:{},decks:{},about:[],day1Rounds:null,eventType:'',scope:sc};
+  return {D:d,NL:legs.length,LG:legs,PL:all.players,EVN:evs.length,CACHE:{},HAS64:evs.every(function(e){return e.hasTop64}),scope:sc,key:key}}
+function scopeBtns(){if(!SI)return [];var b=[['event','This Event']];
+  if(SI.metaKey)b.push([SI.metaKey,'All '+SI.metaLabel+' ('+SI.metaCount+')']);b.push(['all','All Events ('+SI.allCount+')']);return b}
+function scopeNote(){if(SCOPE==='event'||!SCX[SCOPE])return '';var sc=SCX[SCOPE].scope;
+  return 'Combining <b>'+sc.eventCount+' event'+(sc.eventCount===1?'':'s')+'</b> · '+sc.matches.toLocaleString()+' matches · '+sc.pilots.toLocaleString()+' pilots: '+sc.eventNames.map(esc).join(', ')+
+    '<span class="muted"> · Day 1 / Day 2 = each event\'s own split · crowns hidden (metal pools are per event)</span>'}
+function scopeBar(busy){var bars=document.querySelectorAll('[data-scope-bar]'),btns=scopeBtns();
+  [].forEach.call(bars,function(el){if(!btns.length){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+    el.innerHTML='<div class="sg" role="group" aria-label="Matchup data scope">'+btns.map(function(b){var on=b[0]===SCOPE;
+      return '<button type="button" data-scope="'+esc(b[0])+'" class="'+(on?'on':'')+(busy===b[0]?' busy':'')+'" aria-pressed="'+on+'">'+esc(b[1])+'</button>'}).join('')+'</div>'+
+      '<span class="sn" data-scope-note>'+(busy?'Loading combined data…':scopeNote())+'</span>';
+    el.onclick=function(ev){var t=ev.target.closest('button[data-scope]');if(t)setScope(t.getAttribute('data-scope'))}})}
+function setScope(k){if(k===SCOPE&&(k==='event'||SCX[k]))return;
+  if(k==='event'){SCOPE='event';render();return}
+  if(SCX[k]){SCOPE=k;render();return}
+  var bar=document.querySelector('[data-scope-bar]');scopeBar(k);
+  RB_SITE.loadScopes(function(all){if(!bar||!document.body.contains(bar))return;var c=makeCtx(all,k);if(!c){scopeBar();return}SCX[k]=c;SCOPE=k;render()})}
+window.RB_SCOPE={get:function(){return SCOPE},set:setScope,info:function(){return SI},ctx:function(){return CTX===BASECTX?null:CTX.scope},legends:function(){return [LG[S.l1]&&LG[S.l1].n,LG[S.l2]&&LG[S.l2].n]}};
 $('ming').onchange=function(){S.minG=Math.max(1,+this.value||1);save();render()};
 $('charts').addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('ming-copy')){S.minG=Math.max(1,+e.target.value||1);save();render()}});
 $('bo-mode').onclick=function(e){var b=e.target.closest('button');if(!b)return;S.boMode=b.getAttribute('data-m');renderBestOf();stick()};
@@ -877,14 +931,14 @@ function renderData(){var qv=$('da-q').value.trim().toLowerCase(),lf=+$('da-l').
    out.slice(0,S.daN).map(function(r){return '<tr>'+(EVN>1?'<td>'+esc(D.events[r[0]].name)+'</td>':'')+'<td class="c">'+r[1]+'</td><td>Day '+r[2]+'</td><td>'+esc(PL[r[3]])+'</td><td>'+lname(r[4])+'</td><td class="c"><span class="res '+RES[r[7]]+'">'+RES[r[7]]+'</span></td><td class="c tnum">'+r[8]+'-'+r[9]+'</td><td>'+esc(PL[r[5]])+'</td><td>'+lname(r[6])+'</td><td class="muted">'+(r[10]?'Top cut':'Swiss')+'</td></tr>'}).join('')+'</tbody>';
   $('da-more').style.display=out.length>S.daN?'block':'none'}
 // ---------- about ----------
-function renderAbout(){var e=D.events.map(function(x){return '<li><b>'+esc(x.name)+'</b>'+(x.date?' · '+esc(x.date):'')+(x.location?' · '+esc(x.location):'')+(x.source?' · <a href="'+esc(x.source)+'" target="_blank" rel="noopener">yomis-place event page ↗</a>':'')+'</li>'}).join('');
+function renderAbout(){var e=D.events.map(function(x){return '<li><b>'+esc(x.name)+'</b>'+(x.date?' · '+esc(x.date):'')+(x.location?' · '+esc(x.location):'')+(x.source?' · <a href="'+esc(x.source)+'" target="_blank" rel="noopener">'+esc((x.provider||'rift.yomis-place.de').replace(/^rift\./,''))+' event page ↗</a>':'')+'</li>'}).join('');
   $('about').innerHTML='<div class="h1">About &amp; sources</div><p class="lead">Generated '+esc(D.generated)+'.</p>'+
   '<div class="card"><h3>Events</h3><ul>'+e+'</ul></div>'+
   '<div class="card"><h3>Build notes</h3><ul>'+D.about.map(function(a){return '<li>'+esc(a.replace(/^EVENT [^:]+:[^:]*?: /,function(m){return m}))+'</li>'}).join('')+'</ul></div>'+
   '<div class="card"><h3>Definitions</h3><ul><li>Day 1 = rounds 1–'+(D.day1Rounds||8)+'; Day 2 = later Swiss rounds plus the top cut.</li><li>Head-to-head and matchup win % = wins / (wins + losses + draws). Mirror matches count once.</li><li>"Vs field" figures exclude mirrors and opponents with no legend recorded (Unknown).</li><li>Rankings columns follow the yomis-place Legends table; Win % there = pilots\' match wins / (wins + losses), only for legends with 10+ pilots.</li><li>Small samples: matchups under the min games are greyed in the matrix and faded in charts.</li></ul></div>'+
-  '<div class="card"><h3>Sources</h3><ul><li>Match results, standings and legend stats: <a href="https://rift.yomis-place.de" target="_blank" rel="noopener">rift.yomis-place.de</a></li><li>Decklists: <a href="https://riftdecks.com" target="_blank" rel="noopener">riftdecks.com</a></li><li>Card art: official Riftbound card images (cmsassets.rgpub.io), embedded as small copies so they work offline.</li></ul></div>'}
+  '<div class="card"><h3>Sources</h3><ul><li>Match results, standings and legend stats: '+(D.events.some(function(x){return x.provider&&x.provider!=='rift.yomis-place.de'})?D.events.filter(function(x){return x.provider}).map(function(x){return '<a href="'+esc(x.source)+'" target="_blank" rel="noopener">'+esc(x.provider)+'</a>'}).join(', ')+' (round-by-round pairings and standings from the official UVS / playriftbound event data)':'<a href="https://rift.yomis-place.de" target="_blank" rel="noopener">rift.yomis-place.de</a>')+'</li><li>Decklists: <a href="https://riftdecks.com" target="_blank" rel="noopener">riftdecks.com</a></li><li>Card art: official Riftbound card images (cmsassets.rgpub.io), embedded as small copies so they work offline.</li></ul></div>'}
 // ---------- render ----------
-function render(){var t=S.tab;if(t==='dashboard')renderDash();else if(t==='rankings')renderRankings();else if(t==='bestof')renderBestOf();else if(t==='matchups')renderMatchups();else if(t==='matrix')renderMatrix();else if(t==='data')renderData();else renderAbout()}
+function render(){var t=S.tab;setCtx(ctxFor(t));scopeBar();if(t==='dashboard')renderDash();else if(t==='rankings')renderRankings();else if(t==='bestof')renderBestOf();else if(t==='matchups')renderMatchups();else if(t==='matrix')renderMatrix();else if(t==='data')renderData();else renderAbout()}
 function stick(){var hd=document.querySelector('header.top');document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');
   [].forEach.call(document.querySelectorAll('.tbl-wrap'),function(w){if(!w.offsetParent)return;w.classList.remove('fits');var tb=w.querySelector('table.t');if(!tb||!tb.offsetHeight)return;
     if(innerWidth>760&&tb.scrollWidth<=w.clientWidth+1)w.classList.add('fits')});stkUpdate()}
@@ -943,7 +997,7 @@ document.body.innerHTML=
  '<section class="evsec"><div class="sortbar"><h2>Events</h2><span class="sortlbl">Sort by</span><div class="seg" id="seg" role="tablist">'+
    [['date','Date','Date'],['type','Event type','Type'],['players','Player count','Players'],['region','Region','Region'],['meta','Meta / Set','Meta']].map(function(s){return '<button type="button" role="tab" data-s="'+s[0]+'" aria-label="'+s[1]+'"><span class="lg">'+s[1]+'</span><span class="sh">'+s[2]+'</span></button>'}).join('')+
  '</div></div><div class="evlist" id="evlist"></div></section>'+
- '<div class="hfoot">Data from rift.yomis-place.de and riftdecks.com · Event dates from playriftbound.com</div></main>';
+ '<div class="hfoot">Data from rift.yomis-place.de, boundrift.com and riftdecks.com · Event dates from playriftbound.com</div></main>';
 api.mountSwitcher('Home');
 // theme
 var th=document.getElementById('theme');
@@ -970,7 +1024,7 @@ function renderList(){
   function groups(keyFn,labelFn,order){var g={},ks=[];L.forEach(function(e){var k=keyFn(e);if(!g[k]){g[k]=[];ks.push(k)}g[k].push(e)});if(order)ks.sort(order);ks.forEach(function(k){out.push(labelFn(k,g[k]));g[k].forEach(function(e){out.push(card(e))})})}
   if(SORT==='date'){L.sort(byDate);var last=null;L.forEach(function(e){if(e.set!==last){var s=setOf(e.set);out.push(grpHead(e.set||'Other',s,s&&s.released?'Set released '+fmtD(s.released):''));last=e.set}out.push(card(e))})}
   else if(SORT==='players'){L.sort(function(a,b){return (b.pilots||0)-(a.pilots||0)});L.forEach(function(e){out.push(card(e))})}
-  else if(SORT==='type'){L.sort(byDate);var TO=['World Championship','Regional Championship','Continental','Regional','Regional Qualifier'];groups(function(e){return e.eventType||'Other'},function(k,a){return grpHead(k,null,a.length+(a.length===1?' event':' events'))},function(a,b){return (TO.indexOf(a)+99)%99-(TO.indexOf(b)+99)%99})}
+  else if(SORT==='type'){L.sort(byDate);var TO=['World Championship','Regional Championship','Continental','Regional','Regional Qualifier','Showdown Series'];groups(function(e){return e.eventType||'Other'},function(k,a){return grpHead(k,null,a.length+(a.length===1?' event':' events'))},function(a,b){return (TO.indexOf(a)+99)%99-(TO.indexOf(b)+99)%99})}
   else if(SORT==='region'){L.sort(byDate);groups(function(e){return e.region||'Other'},function(k,a){return grpHead(k,null,a.length+(a.length===1?' event':' events'))},function(a,b){return a<b?-1:1})}
   else{L.sort(function(a,b){var r=setRank(b.set).localeCompare(setRank(a.set));return r||((b.pilots||0)-(a.pilots||0))});
     groups(function(e){return (e.set||'Other')+'|'+(e.postBans===true?'post':e.postBans===false?'pre':'')},function(k,a){var p=k.split('|'),s=setOf(p[0]);return grpHead(p[0]+(p[1]==='post'?' · post bans':p[1]==='pre'?' · pre-bans':''),s,p[1]==='post'&&a[0].banNote?a[0].banNote:p[1]==='pre'?'Before the '+(a[0].banNote||'ban list update'):'',p[1]==='post'?'Post bans':p[1]==='pre'?'Pre-bans':'')},
@@ -1191,7 +1245,17 @@ function Globe(){
 (function(){
 var EVS=(window.RIFTBOUND_EVENTS||[]).slice(),REG={},WAIT={},SNAP=document.body.innerHTML,ctl=null,cur=null,K=window.RB_HOMEKIT||{};
 window.__rbRegisterEvent=function(slug,data){REG[slug]=data;var w=WAIT[slug]||[];delete WAIT[slug];w.forEach(function(f){f(data)})};
-window.RB_SITE={events:EVS,current:function(){return cur},switchTo:function(s){switchTo(s,true)},home:function(){goHome(true)}};
+/* matchup scopes: data/_matchup_scopes.js (window.RIFTBOUND_SCOPES_FILE) is loaded on the first scope click and kept for the visit */
+var SCOPES=null,SWAIT=[];
+window.__rbRegisterScopes=function(d){SCOPES=d;var w=SWAIT;SWAIT=[];w.forEach(function(f){f(d)})};
+function scopeInfo(slug){var e=bySlug(slug);if(!e||!window.RIFTBOUND_SCOPES_FILE)return null;
+  var same=e.metaKey?EVS.filter(function(x){return x.metaKey===e.metaKey}):[];
+  return {metaKey:e.metaKey||null,metaLabel:e.metaLabel||null,metaCount:same.length,metaNames:same.map(function(x){return x.shortName||x.title}),
+          allCount:EVS.length,allNames:EVS.map(function(x){return x.shortName||x.title})}}
+function loadScopes(cb){if(SCOPES)return cb(SCOPES);SWAIT.push(cb);if(SWAIT.length>1)return;
+  var s=document.createElement('script');s.src=window.RIFTBOUND_SCOPES_FILE;s.async=true;
+  s.onerror=function(){SWAIT=[];alert('Could not load the combined matchup data ('+window.RIFTBOUND_SCOPES_FILE+')')};document.head.appendChild(s)}
+window.RB_SITE={events:EVS,current:function(){return cur},switchTo:function(s){switchTo(s,true)},home:function(){goHome(true)},scopeInfo:scopeInfo,loadScopes:loadScopes};
 function bySlug(s){for(var i=0;i<EVS.length;i++)if(EVS[i].slug===s)return EVS[i];return null}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function shortTitle(t){return String(t||'').replace(/^Riftbound\s+/,'')}
