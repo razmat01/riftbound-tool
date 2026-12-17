@@ -2,6 +2,97 @@
    Updated by: python3 build_matchups.py <slug> --use-cache --site-dir site [--short-name ...] [--city ...] */
 window.RIFTBOUND_EVENTS = [
   {
+    "slug": "sao-paulo-showdown",
+    "shortName": "São Paulo Showdown",
+    "title": "Showdown Series: São Paulo (LigaFest)",
+    "date": "Sat, Dec 12, 2026",
+    "dateSort": "2026-12-12",
+    "location": "LigaMagic · LigaFest, Centro de Convenções Frei Caneca, Rua Frei Caneca 569, São Paulo, Brazil",
+    "city": "São Paulo, Brazil",
+    "pilots": 707,
+    "matches": 2625,
+    "legends": 43,
+    "winner": "Romani",
+    "winnerLegend": "Diana, Scorn of the Moon",
+    "dataFile": "data/sao-paulo-showdown.js?v=20261218000737",
+    "set": "Radiance",
+    "postBans": true,
+    "banNote": "Radiance ban list, effective Nov 23, 2026",
+    "eventType": "Showdown Series",
+    "metalSets": [
+      "Unleashed",
+      "Vendetta",
+      "Radiance"
+    ],
+    "metalSource": "https://pororift.com/tournaments/sd-sao-paulo-2026",
+    "region": "South America",
+    "lat": -23.5536,
+    "lon": -46.6534,
+    "dateLabel": "Dec 12–13, 2026",
+    "metaKey": "radiance-post-ban",
+    "metaLabel": "Post-Ban Radiance",
+    "winnerImg": "assets/legends/diana-scorn-of-the-moon.webp",
+    "featured": [
+      {
+        "legend": "Akali, Rogue Assassin",
+        "short": "Akali",
+        "img": "assets/legends/akali-rogue-assassin.webp",
+        "tag": "Secret OP",
+        "neon": "#c77dff",
+        "deep": "#6d28d9"
+      },
+      {
+        "legend": "Diana, Scorn of the Moon",
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "tag": "Meta Punisher",
+        "neon": "#ff2fb3",
+        "deep": "#a21caf"
+      },
+      {
+        "legend": "Vex, Gloomist",
+        "short": "Vex",
+        "img": "assets/legends/vex-gloomist.webp",
+        "tag": "Closer",
+        "neon": "#00ffc3",
+        "deep": "#0f766e"
+      }
+    ],
+    "top": [
+      {
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "share": 0.0707
+      },
+      {
+        "short": "Evelynn",
+        "img": "assets/legends/evelynn-agony-s-embrace.webp",
+        "share": 0.0636
+      },
+      {
+        "short": "Nasus",
+        "img": "assets/legends/nasus-curator-of-the-sands.webp",
+        "share": 0.0622
+      },
+      {
+        "short": "Lillia",
+        "img": "assets/legends/lillia-bashful-bloom.webp",
+        "share": 0.0622
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Diana 7.1% · Evelynn 6.4% · Nasus 6.2%",
+      "<b>Winner</b> Romani (Diana)",
+      "<b>Best win rate vs the field</b> Diana 62.0% (50 pilots)",
+      "<b>Secret OP</b> Akali",
+      "<b>Meta Punisher</b> Diana",
+      "<b>Closer</b> Vex",
+      "<b>Mirror King</b> 00000000007, Diana 3-0"
+    ],
+    "summary": "Diana led the field at 7.1%; Romani won it with Diana.",
+    "startUtc": "2026-12-12T12:00:00.000Z"
+  },
+  {
     "slug": "continental-north-america",
     "shortName": "NA Regional",
     "title": "Regional Championship: North America",
@@ -14,7 +105,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 28,
     "winner": "ASC A Turtle",
     "winnerLegend": "Kennen, Heart of the Tempest",
-    "dataFile": "data/continental-north-america.js?v=20261217233251",
+    "dataFile": "data/continental-north-america.js?v=20261218000656",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -92,6 +183,279 @@ window.RIFTBOUND_EVENTS = [
     "summary": "Nasus led the field at 13.9%; ASC A Turtle won it with Kennen. Rek'Sai had the best win rate vs the field (63.7% from 11 pilots)."
   },
   {
+    "slug": "osijek-showdown",
+    "shortName": "Osijek Showdown",
+    "title": "Showdown Series: Osijek (Phoenix Feather)",
+    "date": "Sat, Dec 5, 2026",
+    "dateSort": "2026-12-05",
+    "location": "Phoenix Feather · ZOO Hotel Osijek, Trg Lava Mirskog 3, Osijek, Croatia",
+    "city": "Osijek, Croatia",
+    "pilots": 164,
+    "matches": 690,
+    "legends": 38,
+    "winner": "nabadac23",
+    "winnerLegend": "Rengar, Pridestalker",
+    "dataFile": "data/osijek-showdown.js?v=20261218000737",
+    "set": "Radiance",
+    "postBans": true,
+    "banNote": "Radiance ban list, effective Nov 23, 2026",
+    "eventType": "Showdown Series",
+    "metalSets": [
+      "Unleashed",
+      "Vendetta",
+      "Radiance"
+    ],
+    "metalSource": "https://www.phoenix-feather.eu/riftbound-showdown-osijek-december-2026/",
+    "region": "Europe",
+    "lat": 45.5602,
+    "lon": 18.6771,
+    "dateLabel": "Dec 5–6, 2026",
+    "metaKey": "radiance-post-ban",
+    "metaLabel": "Post-Ban Radiance",
+    "winnerImg": "assets/legends/rengar-pridestalker.webp",
+    "featured": [
+      {
+        "legend": "Nasus, Curator of the Sands",
+        "short": "Nasus",
+        "img": "assets/legends/nasus-curator-of-the-sands.webp",
+        "tag": "Meta Punisher",
+        "neon": "#ff2fb3",
+        "deep": "#a21caf"
+      },
+      {
+        "legend": "Rengar, Pridestalker",
+        "short": "Rengar",
+        "img": "assets/legends/rengar-pridestalker.webp",
+        "tag": "Closer",
+        "neon": "#00ffc3",
+        "deep": "#0f766e"
+      },
+      {
+        "legend": "Akali, Rogue Assassin",
+        "short": "Akali",
+        "img": "assets/legends/akali-rogue-assassin.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      }
+    ],
+    "top": [
+      {
+        "short": "Nasus",
+        "img": "assets/legends/nasus-curator-of-the-sands.webp",
+        "share": 0.061
+      },
+      {
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "share": 0.0549
+      },
+      {
+        "short": "Akali",
+        "img": "assets/legends/akali-rogue-assassin.webp",
+        "share": 0.0549
+      },
+      {
+        "short": "Lillia",
+        "img": "assets/legends/lillia-bashful-bloom.webp",
+        "share": 0.0488
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Nasus 6.1% · Kennen 5.5% · Akali 5.5%",
+      "<b>Winner</b> nabadac23 (Rengar)",
+      "<b>Best win rate vs the field</b> Rengar 61.1% (7 pilots)",
+      "<b>Meta Punisher</b> Nasus",
+      "<b>Closer</b> Rengar",
+      "<b>Meta Staple</b> Akali",
+      "<b>Mirror King</b> kxeno, Kennen 1-2"
+    ],
+    "summary": "Nasus led the field at 6.1%; nabadac23 won it with Rengar. Rengar had the best win rate vs the field (61.1% from 7 pilots).",
+    "startUtc": "2026-12-05T08:30:00.000Z"
+  },
+  {
+    "slug": "budapest-showdown",
+    "shortName": "Budapest Showdown",
+    "title": "Showdown Series: Budapest (Delta 1 Esports)",
+    "date": "Sat, Nov 28, 2026",
+    "dateSort": "2026-11-28",
+    "location": "Delta 1 Esports · World Mall, Szentmihályi út 167-169, Budapest, Hungary",
+    "city": "Budapest, Hungary",
+    "pilots": 536,
+    "matches": 1976,
+    "legends": 42,
+    "winner": "PoW Kapi",
+    "winnerLegend": "Ornn, Fire Below the Mountain",
+    "dataFile": "data/budapest-showdown.js?v=20261218000736",
+    "set": "Radiance",
+    "postBans": true,
+    "banNote": "Radiance ban list, effective Nov 23, 2026",
+    "eventType": "Showdown Series",
+    "metalSets": [
+      "Unleashed",
+      "Vendetta",
+      "Radiance"
+    ],
+    "metalSource": "https://riftbound.delta1.hu/",
+    "region": "Europe",
+    "lat": 47.5491,
+    "lon": 19.1478,
+    "dateLabel": "Nov 28–29, 2026",
+    "metaKey": "radiance-post-ban",
+    "metaLabel": "Post-Ban Radiance",
+    "winnerImg": "assets/legends/ornn-fire-below-the-mountain.webp",
+    "featured": [
+      {
+        "legend": "Kennen, Heart of the Tempest",
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "tag": "Secret OP",
+        "neon": "#c77dff",
+        "deep": "#6d28d9"
+      },
+      {
+        "legend": "Vex, Gloomist",
+        "short": "Vex",
+        "img": "assets/legends/vex-gloomist.webp",
+        "tag": "Meta Punisher",
+        "neon": "#ff2fb3",
+        "deep": "#a21caf"
+      },
+      {
+        "legend": "Irelia, Blade Dancer",
+        "short": "Irelia",
+        "img": "assets/legends/irelia-blade-dancer.webp",
+        "tag": "Closer",
+        "neon": "#00ffc3",
+        "deep": "#0f766e"
+      }
+    ],
+    "top": [
+      {
+        "short": "Evelynn",
+        "img": "assets/legends/evelynn-agony-s-embrace.webp",
+        "share": 0.0728
+      },
+      {
+        "short": "Nasus",
+        "img": "assets/legends/nasus-curator-of-the-sands.webp",
+        "share": 0.056
+      },
+      {
+        "short": "Vex",
+        "img": "assets/legends/vex-gloomist.webp",
+        "share": 0.0541
+      },
+      {
+        "short": "Rengar",
+        "img": "assets/legends/rengar-pridestalker.webp",
+        "share": 0.0504
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Evelynn 7.3% · Nasus 5.6% · Vex 5.4%",
+      "<b>Winner</b> PoW Kapi (Ornn)",
+      "<b>Best win rate vs the field</b> Irelia 66.3% (10 pilots)",
+      "<b>Secret OP</b> Kennen",
+      "<b>Meta Punisher</b> Vex",
+      "<b>Closer</b> Irelia",
+      "<b>Mirror King</b> HXN Tats, Irelia 2-1"
+    ],
+    "summary": "Evelynn led the field at 7.3%; PoW Kapi won it with Ornn. Irelia had the best win rate vs the field (66.3% from 10 pilots).",
+    "startUtc": "2026-11-28T08:00:00.000Z"
+  },
+  {
+    "slug": "manila-showdown",
+    "shortName": "Manila Showdown",
+    "title": "Showdown Series: Manila (UNBOX Greenhills)",
+    "date": "Sat, Nov 28, 2026",
+    "dateSort": "2026-11-28",
+    "location": "UNBOX Greenhills · The Elements at Centris, Quezon City, Metro Manila, Philippines",
+    "city": "Manila, Philippines",
+    "pilots": 496,
+    "matches": 1913,
+    "legends": 42,
+    "winner": "Andre Ryan See",
+    "winnerLegend": "Evelynn, Agony's Embrace",
+    "dataFile": "data/manila-showdown.js?v=20261218000736",
+    "set": "Radiance",
+    "postBans": true,
+    "banNote": "Radiance ban list, effective Nov 23, 2026",
+    "eventType": "Showdown Series",
+    "metalSets": [
+      "Unleashed",
+      "Vendetta",
+      "Radiance"
+    ],
+    "metalSource": "https://pororift.com/tournaments/sd-manila-2026",
+    "region": "APAC",
+    "lat": 14.6415,
+    "lon": 121.0411,
+    "dateLabel": "Nov 28–29, 2026",
+    "metaKey": "radiance-post-ban",
+    "metaLabel": "Post-Ban Radiance",
+    "winnerImg": "assets/legends/evelynn-agony-s-embrace.webp",
+    "featured": [
+      {
+        "legend": "Evelynn, Agony's Embrace",
+        "short": "Evelynn",
+        "img": "assets/legends/evelynn-agony-s-embrace.webp",
+        "tag": "Closer",
+        "neon": "#00ffc3",
+        "deep": "#0f766e"
+      },
+      {
+        "legend": "Vex, Gloomist",
+        "short": "Vex",
+        "img": "assets/legends/vex-gloomist.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Master Yi, Wuju Bladesman",
+        "short": "Master Yi (Bladesman)",
+        "img": "assets/legends/master-yi-wuju-bladesman.webp",
+        "tag": "Unproven",
+        "neon": "#ffffff",
+        "deep": "#1f2937"
+      }
+    ],
+    "top": [
+      {
+        "short": "Vex",
+        "img": "assets/legends/vex-gloomist.webp",
+        "share": 0.0625
+      },
+      {
+        "short": "Rengar",
+        "img": "assets/legends/rengar-pridestalker.webp",
+        "share": 0.0565
+      },
+      {
+        "short": "Riven",
+        "img": "assets/legends/riven-the-exile.webp",
+        "share": 0.0524
+      },
+      {
+        "short": "Evelynn",
+        "img": "assets/legends/evelynn-agony-s-embrace.webp",
+        "share": 0.0504
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Vex 6.2% · Rengar 5.6% · Riven 5.2%",
+      "<b>Winner</b> Andre Ryan See (Evelynn)",
+      "<b>Best win rate vs the field</b> Lillia 60.8% (24 pilots)",
+      "<b>Closer</b> Evelynn",
+      "<b>Meta Staple</b> Vex",
+      "<b>Unproven</b> Master Yi (Bladesman)",
+      "<b>Mirror King</b> TAC CaraCute, Lillia 2-0-1"
+    ],
+    "summary": "Vex led the field at 6.2%; Andre Ryan See won it with Evelynn. Lillia had the best win rate vs the field (60.8% from 24 pilots).",
+    "startUtc": "2026-11-27T23:00:00.000Z"
+  },
+  {
     "slug": "continental-europe",
     "shortName": "Europe Regional",
     "title": "Regional Championship: Europe",
@@ -104,7 +468,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 28,
     "winner": "ASC Evansrhim",
     "winnerLegend": "Kennen, Heart of the Tempest",
-    "dataFile": "data/continental-europe.js?v=20261217233330",
+    "dataFile": "data/continental-europe.js?v=20261218000734",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -182,6 +546,188 @@ window.RIFTBOUND_EVENTS = [
     "summary": "Riven led the field at 40.8%, a Meta Monster; ASC Evansrhim won it with Kennen. Jayce had the best win rate vs the field (68.1% from 5 pilots)."
   },
   {
+    "slug": "orlando-showdown",
+    "shortName": "Orlando Showdown",
+    "title": "Showdown Series: Orlando (CoolStuffCon)",
+    "date": "Sat, Oct 31, 2026",
+    "dateSort": "2026-10-31",
+    "location": "CoolStuffInc · CoolStuffCon, Hyatt Regency Orlando, 9801 International Dr, Orlando, FL, USA",
+    "city": "Orlando, USA",
+    "pilots": 527,
+    "matches": 1810,
+    "legends": 43,
+    "winner": "MERC Koopastar",
+    "winnerLegend": "Riven, The Exile",
+    "dataFile": "data/orlando-showdown.js?v=20261218000736",
+    "set": "Radiance",
+    "postBans": false,
+    "banNote": "Radiance ban list, effective Nov 23, 2026",
+    "eventType": "Showdown Series",
+    "metalSets": [
+      "Unleashed",
+      "Vendetta",
+      "Radiance"
+    ],
+    "metalSource": "https://riftbound.zone/en/showdown-series-orlando-complete-guide/",
+    "region": "North America",
+    "lat": 28.4286,
+    "lon": -81.4688,
+    "dateLabel": "Oct 31–Nov 1, 2026",
+    "metaKey": "radiance-pre-ban",
+    "metaLabel": "Pre-Ban Radiance",
+    "winnerImg": "assets/legends/riven-the-exile.webp",
+    "featured": [
+      {
+        "legend": "Riven, The Exile",
+        "short": "Riven",
+        "img": "assets/legends/riven-the-exile.webp",
+        "tag": "Meta Monster",
+        "neon": "#ff9d00",
+        "deep": "#b45309"
+      },
+      {
+        "legend": "Jayce, Defender of Tomorrow",
+        "short": "Jayce",
+        "img": "assets/legends/jayce-defender-of-tomorrow.webp",
+        "tag": "Secret OP",
+        "neon": "#c77dff",
+        "deep": "#6d28d9"
+      },
+      {
+        "legend": "Kennen, Heart of the Tempest",
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "tag": "Meta Punisher",
+        "neon": "#ff2fb3",
+        "deep": "#a21caf"
+      }
+    ],
+    "top": [
+      {
+        "short": "Riven",
+        "img": "assets/legends/riven-the-exile.webp",
+        "share": 0.167
+      },
+      {
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "share": 0.0873
+      },
+      {
+        "short": "Kai'Sa",
+        "img": "assets/legends/kai-sa-daughter-of-the-void.webp",
+        "share": 0.0569
+      },
+      {
+        "short": "Vex",
+        "img": "assets/legends/vex-gloomist.webp",
+        "share": 0.0474
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Riven 16.7% · Kennen 8.7% · Kai&#x27;Sa 5.7%",
+      "<b>Winner</b> MERC Koopastar (Riven)",
+      "<b>Best win rate vs the field</b> Jayce 62.9% (10 pilots)",
+      "<b>Meta Monster</b> Riven",
+      "<b>Secret OP</b> Jayce",
+      "<b>Meta Punisher</b> Kennen",
+      "<b>Mirror King</b> CATL TsimpleT, Kennen 4-0"
+    ],
+    "summary": "Riven led the field at 16.7%, a Meta Monster; MERC Koopastar won it with Riven. Jayce had the best win rate vs the field (62.9% from 10 pilots).",
+    "startUtc": "2026-10-31T13:30:00.000Z"
+  },
+  {
+    "slug": "sacramento-showdown",
+    "shortName": "Sacramento Showdown",
+    "title": "Showdown Series: Sacramento (LDXP)",
+    "date": "Sat, Oct 24, 2026",
+    "dateSort": "2026-10-24",
+    "location": "Laughing Dragon Events (LDXP) · Sacramento Convention Center, 1401 K St, Sacramento, CA, USA",
+    "city": "Sacramento, USA",
+    "pilots": 723,
+    "matches": 2525,
+    "legends": 46,
+    "winner": "Nam Dang",
+    "winnerLegend": "Riven, The Exile",
+    "dataFile": "data/sacramento-showdown.js?v=20261218000735",
+    "set": "Radiance",
+    "postBans": false,
+    "banNote": "Radiance ban list, effective Nov 23, 2026",
+    "eventType": "Showdown Series",
+    "metalSets": [
+      "Unleashed",
+      "Vendetta",
+      "Radiance"
+    ],
+    "metalSource": "https://topdeck.gg/event/ldxp-sacramento-riftbound-showdown-25k",
+    "region": "North America",
+    "lat": 38.5781,
+    "lon": -121.4893,
+    "dateLabel": "Oct 24–25, 2026",
+    "metaKey": "radiance-pre-ban",
+    "metaLabel": "Pre-Ban Radiance",
+    "winnerImg": "assets/legends/riven-the-exile.webp",
+    "featured": [
+      {
+        "legend": "LeBlanc, Deceiver",
+        "short": "LeBlanc",
+        "img": "assets/legends/leblanc-deceiver.webp",
+        "tag": "Secret OP",
+        "neon": "#c77dff",
+        "deep": "#6d28d9"
+      },
+      {
+        "legend": "Riven, The Exile",
+        "short": "Riven",
+        "img": "assets/legends/riven-the-exile.webp",
+        "tag": "Closer",
+        "neon": "#00ffc3",
+        "deep": "#0f766e"
+      },
+      {
+        "legend": "Kennen, Heart of the Tempest",
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      }
+    ],
+    "top": [
+      {
+        "short": "Riven",
+        "img": "assets/legends/riven-the-exile.webp",
+        "share": 0.1328
+      },
+      {
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "share": 0.0775
+      },
+      {
+        "short": "Kai'Sa",
+        "img": "assets/legends/kai-sa-daughter-of-the-void.webp",
+        "share": 0.047
+      },
+      {
+        "short": "Akali",
+        "img": "assets/legends/akali-rogue-assassin.webp",
+        "share": 0.047
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Riven 13.3% · Kennen 7.7% · Kai&#x27;Sa 4.7%",
+      "<b>Winner</b> Nam Dang (Riven)",
+      "<b>Best win rate vs the field</b> Riven 61.8% (96 pilots)",
+      "<b>Secret OP</b> LeBlanc",
+      "<b>Closer</b> Riven",
+      "<b>Meta Staple</b> Kennen",
+      "<b>Mirror King</b> Nam Dang, Riven 6-0"
+    ],
+    "summary": "Riven led the field at 13.3%; Nam Dang won it with Riven.",
+    "startUtc": "2026-10-24T16:00:00.000Z"
+  },
+  {
     "slug": "melbourne-showdown",
     "shortName": "Melbourne Showdown",
     "title": "Showdown Series: Melbourne (Let's Play Games)",
@@ -194,7 +740,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 36,
     "winner": "Soul",
     "winnerLegend": "Diana, Scorn of the Moon",
-    "dataFile": "data/melbourne-showdown.js?v=20261217233331",
+    "dataFile": "data/melbourne-showdown.js?v=20261218000735",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -269,7 +815,8 @@ window.RIFTBOUND_EVENTS = [
       "<b>Closer</b> Diana",
       "<b>Mirror King</b> his sion, Riven 2-0-1"
     ],
-    "summary": "Riven led the field at 8.4%; Soul won it with Diana. Kennen had the best win rate vs the field (68.7% from 8 pilots)."
+    "summary": "Riven led the field at 8.4%; Soul won it with Diana. Kennen had the best win rate vs the field (68.7% from 8 pilots).",
+    "startUtc": "2026-10-23T23:00:00.000Z"
   },
   {
     "slug": "sydney",
@@ -284,7 +831,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 40,
     "winner": "EDG Rico1997",
     "winnerLegend": "Irelia, Blade Dancer",
-    "dataFile": "data/sydney.js?v=20261217233211",
+    "dataFile": "data/sydney.js?v=20261218000614",
     "set": "Unleashed",
     "postBans": null,
     "banNote": null,
@@ -418,4 +965,4 @@ window.RIFTBOUND_SETS = [
     "light": "#be123c"
   }
 ];
-window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261217233331";
+window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261218000737";
