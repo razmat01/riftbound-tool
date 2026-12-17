@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0f1d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="format-detection" content="telephone=no">
 <title>Events · Riftbound matchups</title>
-<script>(function(){var q=new URLSearchParams(location.search).get('theme'),t;try{t=q||localStorage.getItem('rb-theme')}catch(e){}if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})();</script>
+<script>(function(){var q=new URLSearchParams(location.search).get('theme'),t;try{t=q||localStorage.getItem('rb-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark'; /* dark by default, even when the OS/phone prefers light; the Theme button saves an explicit choice */document.documentElement.setAttribute('data-theme',t)})();</script>
 <style>
 :root{--r:10px;--font:system-ui,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
 :root,[data-theme=dark]{--bg:#0a0f1d;--panel:#111a2c;--panel2:#172137;--line:#233049;--txt:#e7ecf4;--muted:#8b96aa;--faint:#5c6780;--gold:#c8aa6e;--c1:#3aa8ff;--c2:#ff5f66;--draw:#7c8799;--good:#2ebd85;--bad:#e5484d;--hover:#1b2742;color-scheme:dark}
