@@ -557,8 +557,8 @@ a.evc:hover,a.evc:focus-visible{text-decoration:none;transform:translateY(-4px) 
 </main>
 <div id="tip"></div>
 <script>const D=null;</script>
-<script src="events.js?v=20261217181841"></script>
-<script src="upcoming.js?v=20261217181841"></script>
+<script src="events.js?v=20261217233331"></script>
+<script src="upcoming.js?v=20261217233331"></script>
 <script>
 function RB_APP(D){
 "use strict";
@@ -1107,7 +1107,7 @@ document.body.innerHTML=
    (next?'<div class="gov tr gnext"><small>Next up</small><b>'+esc(next.name)+'</b>'+esc(next.date+' · '+next.city)+'</div>':'')+
    '<div class="gov bl glegend"><span><i class="dn"></i>Completed</span><span><i class="up"></i>Upcoming</span></div>'+
    '<div class="gov br" id="ghint">Drag to spin · hover a dot</div>'+
-   '<button type="button" class="gtog" id="gmeta" aria-pressed="false" title="Highlight only the events played on the newest set"><i aria-hidden="true"></i><span>Click Here For Current Meta Only</span></button>'+
+   '<button type="button" class="gtog" id="gmeta" aria-pressed="false" title="Highlight only the events played in the current meta"><i aria-hidden="true"></i><span>Click Here For Current Meta Only</span></button>'+
    '<div id="gtip" role="dialog" aria-live="polite"></div></div></section>'+
  '<section class="evsec"><div class="sortbar"><h2>Events</h2><span class="sortlbl">Sort by</span><div class="seg" id="seg" role="tablist">'+
    [['date','Date','Date'],['type','Event type','Type'],['players','Player count','Players'],['region','Region','Region'],['meta','Meta / Set','Meta']].map(function(s){return '<button type="button" role="tab" data-s="'+s[0]+'" aria-label="'+s[1]+'"><span class="lg">'+s[1]+'</span><span class="sh">'+s[2]+'</span></button>'}).join('')+
@@ -1188,12 +1188,13 @@ function Globe(){
   var dots=EVS.filter(function(e){return e.lat!=null&&e.lon!=null}).map(function(e){return {done:true,e:e,lat:e.lat,lon:e.lon}})
     .concat(UP.filter(function(u){return u.lat!=null&&u.lon!=null}).map(function(u){return {done:false,e:u,lat:u.lat,lon:u.lon}}));
   dots.forEach(function(d){var cl=Math.cos(d.lat*RAD);d.u=[cl*Math.sin(d.lon*RAD),Math.sin(d.lat*RAD),cl*Math.cos(d.lon*RAD)]});
-  // latest set = set of the completed event with the newest date (updates itself as new events/sets are added)
-  var latestEv=null;EVS.forEach(function(e){if(e.set&&(!latestEv||(e.dateSort||'')>(latestEv.dateSort||'')))latestEv=e});
-  var META=latestEv?latestEv.set:null,metaOn=false,mt=0,gbtn=document.getElementById('gmeta');
-  dots.forEach(function(d){d.meta=!!(d.done&&META&&d.e.set===META)});
+  // current meta = exact meta (set + pre/post-ban era, i.e. metaKey; falls back to set) of the completed event with the newest date
+  // (updates itself as new events/sets/banlists are added)
+  var latestEv=null;EVS.forEach(function(e){if((e.metaKey||e.set)&&(!latestEv||(e.dateSort||'')>(latestEv.dateSort||'')))latestEv=e});
+  var META=latestEv?(latestEv.metaKey||latestEv.set):null,META_LBL=latestEv?(latestEv.metaLabel||latestEv.set):null,metaOn=false,mt=0,gbtn=document.getElementById('gmeta');
+  dots.forEach(function(d){d.meta=!!(d.done&&META&&(d.e.metaKey||d.e.set)===META)});
   if(!META&&gbtn)gbtn.style.display='none';
-  else if(gbtn){gbtn.title='Highlight only the events played on the newest set ('+META+')';
+  else if(gbtn){gbtn.title='Highlight only the events played in the current meta ('+META_LBL+')';
     gbtn.addEventListener('click',function(){metaOn=!metaOn;gbtn.setAttribute('aria-pressed',metaOn?'true':'false');gbtn.classList.toggle('on',metaOn);kick()})}
   var C={};
   function theme(){var L=document.documentElement.getAttribute('data-theme')==='light';
@@ -1348,7 +1349,7 @@ function Globe(){
   cv.addEventListener('pointerup',function(ev){endDrag(ev,false)});cv.addEventListener('pointercancel',function(ev){endDrag(ev,true)});
   document.addEventListener('pointerdown',function(ev){if(tipOpen&&!ev.target.closest('#gtip,#globe'))hideTip()});
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&tipOpen)hideTip()});
-  window.RB_GLOBE={state:st,landMask:landMask,world:function(){return window.RB_WORLD},renderAt:function(lon,tilt){st.lon=lon;st.tilt=tilt;st.v=0;draw(performance.now())},dots:function(){return hits.map(function(h){return {x:h.x,y:h.y,hr:h.hr,meta:h.d.meta,done:h.d.done,name:h.d.done?h.d.e.title:h.d.e.name,slug:h.d.e.slug||null}})},tipOpen:function(){return tipOpen},metaOn:function(){return metaOn},metaSet:function(){return META},mt:function(){return mt},setMt:function(v){mt=v},R:function(){return R}};
+  window.RB_GLOBE={state:st,landMask:landMask,world:function(){return window.RB_WORLD},renderAt:function(lon,tilt){st.lon=lon;st.tilt=tilt;st.v=0;draw(performance.now())},dots:function(){return hits.map(function(h){return {x:h.x,y:h.y,hr:h.hr,meta:h.d.meta,done:h.d.done,name:h.d.done?h.d.e.title:h.d.e.name,slug:h.d.e.slug||null}})},tipOpen:function(){return tipOpen},metaOn:function(){return metaOn},metaSet:function(){return META},metaLabel:function(){return META_LBL},mt:function(){return mt},setMt:function(v){mt=v},R:function(){return R}};
   kick();
   return {theme:function(){theme();buildLayers();dirty=true;kick()}}}
 };

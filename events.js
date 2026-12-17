@@ -14,7 +14,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 28,
     "winner": "ASC A Turtle",
     "winnerLegend": "Kennen, Heart of the Tempest",
-    "dataFile": "data/continental-north-america.js?v=20261217181804",
+    "dataFile": "data/continental-north-america.js?v=20261217233251",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -104,7 +104,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 28,
     "winner": "ASC Evansrhim",
     "winnerLegend": "Kennen, Heart of the Tempest",
-    "dataFile": "data/continental-europe.js?v=20261217181841",
+    "dataFile": "data/continental-europe.js?v=20261217233330",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -194,7 +194,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 36,
     "winner": "Soul",
     "winnerLegend": "Diana, Scorn of the Moon",
-    "dataFile": "data/melbourne-showdown.js?v=20261217181841",
+    "dataFile": "data/melbourne-showdown.js?v=20261217233331",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -284,7 +284,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 40,
     "winner": "EDG Rico1997",
     "winnerLegend": "Irelia, Blade Dancer",
-    "dataFile": "data/sydney.js?v=20261217181724",
+    "dataFile": "data/sydney.js?v=20261217233211",
     "set": "Unleashed",
     "postBans": null,
     "banNote": null,
@@ -418,4 +418,4 @@ window.RIFTBOUND_SETS = [
     "light": "#be123c"
   }
 ];
-window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261217181841";
+window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261217233331";
