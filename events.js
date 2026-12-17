@@ -14,7 +14,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 43,
     "winner": "Romani",
     "winnerLegend": "Diana, Scorn of the Moon",
-    "dataFile": "data/sao-paulo-showdown.js?v=20261218000737",
+    "dataFile": "data/sao-paulo-showdown.js?v=20261218082443",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -34,28 +34,28 @@ window.RIFTBOUND_EVENTS = [
     "winnerImg": "assets/legends/diana-scorn-of-the-moon.webp",
     "featured": [
       {
+        "legend": "Diana, Scorn of the Moon",
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Nasus, Curator of the Sands",
+        "short": "Nasus",
+        "img": "assets/legends/nasus-curator-of-the-sands.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
         "legend": "Akali, Rogue Assassin",
         "short": "Akali",
         "img": "assets/legends/akali-rogue-assassin.webp",
         "tag": "Secret OP",
         "neon": "#c77dff",
         "deep": "#6d28d9"
-      },
-      {
-        "legend": "Diana, Scorn of the Moon",
-        "short": "Diana",
-        "img": "assets/legends/diana-scorn-of-the-moon.webp",
-        "tag": "Meta Punisher",
-        "neon": "#ff2fb3",
-        "deep": "#a21caf"
-      },
-      {
-        "legend": "Vex, Gloomist",
-        "short": "Vex",
-        "img": "assets/legends/vex-gloomist.webp",
-        "tag": "Closer",
-        "neon": "#00ffc3",
-        "deep": "#0f766e"
       }
     ],
     "top": [
@@ -84,9 +84,9 @@ window.RIFTBOUND_EVENTS = [
       "<b>Most played</b> Diana 7.1% · Evelynn 6.4% · Nasus 6.2%",
       "<b>Winner</b> Romani (Diana)",
       "<b>Best win rate vs the field</b> Diana 62.0% (50 pilots)",
+      "<b>Meta Staple</b> Diana",
+      "<b>Meta Staple</b> Nasus",
       "<b>Secret OP</b> Akali",
-      "<b>Meta Punisher</b> Diana",
-      "<b>Closer</b> Vex",
       "<b>Mirror King</b> 00000000007, Diana 3-0"
     ],
     "summary": "Diana led the field at 7.1%; Romani won it with Diana.",
@@ -105,7 +105,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 28,
     "winner": "ASC A Turtle",
     "winnerLegend": "Kennen, Heart of the Tempest",
-    "dataFile": "data/continental-north-america.js?v=20261218000656",
+    "dataFile": "data/continental-north-america.js?v=20261218082351",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -125,28 +125,28 @@ window.RIFTBOUND_EVENTS = [
     "winnerImg": "assets/legends/kennen-heart-of-the-tempest.webp",
     "featured": [
       {
+        "legend": "Vex, Gloomist",
+        "short": "Vex",
+        "img": "assets/legends/vex-gloomist.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Sett, The Boss",
+        "short": "Sett",
+        "img": "assets/legends/sett-the-boss.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
         "legend": "Azir, Emperor of the Sands",
         "short": "Azir",
         "img": "assets/legends/azir-emperor-of-the-sands.webp",
         "tag": "Secret OP",
         "neon": "#c77dff",
         "deep": "#6d28d9"
-      },
-      {
-        "legend": "Fiora, Grand Duelist",
-        "short": "Fiora",
-        "img": "assets/legends/fiora-grand-duelist.webp",
-        "tag": "Meta Punisher",
-        "neon": "#ff2fb3",
-        "deep": "#a21caf"
-      },
-      {
-        "legend": "Kennen, Heart of the Tempest",
-        "short": "Kennen",
-        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
-        "tag": "Closer",
-        "neon": "#00ffc3",
-        "deep": "#0f766e"
       }
     ],
     "top": [
@@ -175,9 +175,9 @@ window.RIFTBOUND_EVENTS = [
       "<b>Most played</b> Nasus 13.9% · Irelia 10.5% · Vex 9.9%",
       "<b>Winner</b> ASC A Turtle (Kennen)",
       "<b>Best win rate vs the field</b> Rek&#x27;Sai 63.7% (11 pilots)",
+      "<b>Meta Staple</b> Vex",
+      "<b>Meta Staple</b> Sett",
       "<b>Secret OP</b> Azir",
-      "<b>Meta Punisher</b> Fiora",
-      "<b>Closer</b> Kennen",
       "<b>Mirror King</b> Javier D, Nasus 3-0"
     ],
     "summary": "Nasus led the field at 13.9%; ASC A Turtle won it with Kennen. Rek'Sai had the best win rate vs the field (63.7% from 11 pilots)."
@@ -195,7 +195,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 38,
     "winner": "nabadac23",
     "winnerLegend": "Rengar, Pridestalker",
-    "dataFile": "data/osijek-showdown.js?v=20261218000737",
+    "dataFile": "data/osijek-showdown.js?v=20261218082442",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -218,17 +218,9 @@ window.RIFTBOUND_EVENTS = [
         "legend": "Nasus, Curator of the Sands",
         "short": "Nasus",
         "img": "assets/legends/nasus-curator-of-the-sands.webp",
-        "tag": "Meta Punisher",
-        "neon": "#ff2fb3",
-        "deep": "#a21caf"
-      },
-      {
-        "legend": "Rengar, Pridestalker",
-        "short": "Rengar",
-        "img": "assets/legends/rengar-pridestalker.webp",
-        "tag": "Closer",
-        "neon": "#00ffc3",
-        "deep": "#0f766e"
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
       },
       {
         "legend": "Akali, Rogue Assassin",
@@ -237,6 +229,14 @@ window.RIFTBOUND_EVENTS = [
         "tag": "Meta Staple",
         "neon": "#ffe600",
         "deep": "#a16207"
+      },
+      {
+        "legend": "Rengar, Pridestalker",
+        "short": "Rengar",
+        "img": "assets/legends/rengar-pridestalker.webp",
+        "tag": "Closer",
+        "neon": "#00ffc3",
+        "deep": "#0f766e"
       }
     ],
     "top": [
@@ -265,9 +265,9 @@ window.RIFTBOUND_EVENTS = [
       "<b>Most played</b> Nasus 6.1% · Kennen 5.5% · Akali 5.5%",
       "<b>Winner</b> nabadac23 (Rengar)",
       "<b>Best win rate vs the field</b> Rengar 61.1% (7 pilots)",
-      "<b>Meta Punisher</b> Nasus",
-      "<b>Closer</b> Rengar",
+      "<b>Meta Staple</b> Nasus",
       "<b>Meta Staple</b> Akali",
+      "<b>Closer</b> Rengar",
       "<b>Mirror King</b> kxeno, Kennen 1-2"
     ],
     "summary": "Nasus led the field at 6.1%; nabadac23 won it with Rengar. Rengar had the best win rate vs the field (61.1% from 7 pilots).",
@@ -286,7 +286,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 42,
     "winner": "PoW Kapi",
     "winnerLegend": "Ornn, Fire Below the Mountain",
-    "dataFile": "data/budapest-showdown.js?v=20261218000736",
+    "dataFile": "data/budapest-showdown.js?v=20261218082442",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -306,28 +306,28 @@ window.RIFTBOUND_EVENTS = [
     "winnerImg": "assets/legends/ornn-fire-below-the-mountain.webp",
     "featured": [
       {
+        "legend": "Nasus, Curator of the Sands",
+        "short": "Nasus",
+        "img": "assets/legends/nasus-curator-of-the-sands.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Vex, Gloomist",
+        "short": "Vex",
+        "img": "assets/legends/vex-gloomist.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
         "legend": "Kennen, Heart of the Tempest",
         "short": "Kennen",
         "img": "assets/legends/kennen-heart-of-the-tempest.webp",
         "tag": "Secret OP",
         "neon": "#c77dff",
         "deep": "#6d28d9"
-      },
-      {
-        "legend": "Vex, Gloomist",
-        "short": "Vex",
-        "img": "assets/legends/vex-gloomist.webp",
-        "tag": "Meta Punisher",
-        "neon": "#ff2fb3",
-        "deep": "#a21caf"
-      },
-      {
-        "legend": "Irelia, Blade Dancer",
-        "short": "Irelia",
-        "img": "assets/legends/irelia-blade-dancer.webp",
-        "tag": "Closer",
-        "neon": "#00ffc3",
-        "deep": "#0f766e"
       }
     ],
     "top": [
@@ -356,9 +356,9 @@ window.RIFTBOUND_EVENTS = [
       "<b>Most played</b> Evelynn 7.3% · Nasus 5.6% · Vex 5.4%",
       "<b>Winner</b> PoW Kapi (Ornn)",
       "<b>Best win rate vs the field</b> Irelia 66.3% (10 pilots)",
+      "<b>Meta Staple</b> Nasus",
+      "<b>Meta Staple</b> Vex",
       "<b>Secret OP</b> Kennen",
-      "<b>Meta Punisher</b> Vex",
-      "<b>Closer</b> Irelia",
       "<b>Mirror King</b> HXN Tats, Irelia 2-1"
     ],
     "summary": "Evelynn led the field at 7.3%; PoW Kapi won it with Ornn. Irelia had the best win rate vs the field (66.3% from 10 pilots).",
@@ -377,7 +377,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 42,
     "winner": "Andre Ryan See",
     "winnerLegend": "Evelynn, Agony's Embrace",
-    "dataFile": "data/manila-showdown.js?v=20261218000736",
+    "dataFile": "data/manila-showdown.js?v=20261218082442",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -397,17 +397,17 @@ window.RIFTBOUND_EVENTS = [
     "winnerImg": "assets/legends/evelynn-agony-s-embrace.webp",
     "featured": [
       {
-        "legend": "Evelynn, Agony's Embrace",
-        "short": "Evelynn",
-        "img": "assets/legends/evelynn-agony-s-embrace.webp",
-        "tag": "Closer",
-        "neon": "#00ffc3",
-        "deep": "#0f766e"
-      },
-      {
         "legend": "Vex, Gloomist",
         "short": "Vex",
         "img": "assets/legends/vex-gloomist.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Evelynn, Agony's Embrace",
+        "short": "Evelynn",
+        "img": "assets/legends/evelynn-agony-s-embrace.webp",
         "tag": "Meta Staple",
         "neon": "#ffe600",
         "deep": "#a16207"
@@ -447,8 +447,8 @@ window.RIFTBOUND_EVENTS = [
       "<b>Most played</b> Vex 6.2% · Rengar 5.6% · Riven 5.2%",
       "<b>Winner</b> Andre Ryan See (Evelynn)",
       "<b>Best win rate vs the field</b> Lillia 60.8% (24 pilots)",
-      "<b>Closer</b> Evelynn",
       "<b>Meta Staple</b> Vex",
+      "<b>Meta Staple</b> Evelynn",
       "<b>Unproven</b> Master Yi (Bladesman)",
       "<b>Mirror King</b> TAC CaraCute, Lillia 2-0-1"
     ],
@@ -468,7 +468,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 28,
     "winner": "ASC Evansrhim",
     "winnerLegend": "Kennen, Heart of the Tempest",
-    "dataFile": "data/continental-europe.js?v=20261218000734",
+    "dataFile": "data/continental-europe.js?v=20261218082440",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -558,7 +558,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 43,
     "winner": "MERC Koopastar",
     "winnerLegend": "Riven, The Exile",
-    "dataFile": "data/orlando-showdown.js?v=20261218000736",
+    "dataFile": "data/orlando-showdown.js?v=20261218082441",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -586,20 +586,20 @@ window.RIFTBOUND_EVENTS = [
         "deep": "#b45309"
       },
       {
+        "legend": "Kennen, Heart of the Tempest",
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
         "legend": "Jayce, Defender of Tomorrow",
         "short": "Jayce",
         "img": "assets/legends/jayce-defender-of-tomorrow.webp",
         "tag": "Secret OP",
         "neon": "#c77dff",
         "deep": "#6d28d9"
-      },
-      {
-        "legend": "Kennen, Heart of the Tempest",
-        "short": "Kennen",
-        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
-        "tag": "Meta Punisher",
-        "neon": "#ff2fb3",
-        "deep": "#a21caf"
       }
     ],
     "top": [
@@ -629,8 +629,8 @@ window.RIFTBOUND_EVENTS = [
       "<b>Winner</b> MERC Koopastar (Riven)",
       "<b>Best win rate vs the field</b> Jayce 62.9% (10 pilots)",
       "<b>Meta Monster</b> Riven",
+      "<b>Meta Staple</b> Kennen",
       "<b>Secret OP</b> Jayce",
-      "<b>Meta Punisher</b> Kennen",
       "<b>Mirror King</b> CATL TsimpleT, Kennen 4-0"
     ],
     "summary": "Riven led the field at 16.7%, a Meta Monster; MERC Koopastar won it with Riven. Jayce had the best win rate vs the field (62.9% from 10 pilots).",
@@ -649,7 +649,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 46,
     "winner": "Nam Dang",
     "winnerLegend": "Riven, The Exile",
-    "dataFile": "data/sacramento-showdown.js?v=20261218000735",
+    "dataFile": "data/sacramento-showdown.js?v=20261218082441",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -669,20 +669,12 @@ window.RIFTBOUND_EVENTS = [
     "winnerImg": "assets/legends/riven-the-exile.webp",
     "featured": [
       {
-        "legend": "LeBlanc, Deceiver",
-        "short": "LeBlanc",
-        "img": "assets/legends/leblanc-deceiver.webp",
-        "tag": "Secret OP",
-        "neon": "#c77dff",
-        "deep": "#6d28d9"
-      },
-      {
         "legend": "Riven, The Exile",
         "short": "Riven",
         "img": "assets/legends/riven-the-exile.webp",
-        "tag": "Closer",
-        "neon": "#00ffc3",
-        "deep": "#0f766e"
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
       },
       {
         "legend": "Kennen, Heart of the Tempest",
@@ -691,6 +683,14 @@ window.RIFTBOUND_EVENTS = [
         "tag": "Meta Staple",
         "neon": "#ffe600",
         "deep": "#a16207"
+      },
+      {
+        "legend": "LeBlanc, Deceiver",
+        "short": "LeBlanc",
+        "img": "assets/legends/leblanc-deceiver.webp",
+        "tag": "Secret OP",
+        "neon": "#c77dff",
+        "deep": "#6d28d9"
       }
     ],
     "top": [
@@ -719,9 +719,9 @@ window.RIFTBOUND_EVENTS = [
       "<b>Most played</b> Riven 13.3% · Kennen 7.7% · Kai&#x27;Sa 4.7%",
       "<b>Winner</b> Nam Dang (Riven)",
       "<b>Best win rate vs the field</b> Riven 61.8% (96 pilots)",
-      "<b>Secret OP</b> LeBlanc",
-      "<b>Closer</b> Riven",
+      "<b>Meta Staple</b> Riven",
       "<b>Meta Staple</b> Kennen",
+      "<b>Secret OP</b> LeBlanc",
       "<b>Mirror King</b> Nam Dang, Riven 6-0"
     ],
     "summary": "Riven led the field at 13.3%; Nam Dang won it with Riven.",
@@ -740,7 +740,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 36,
     "winner": "Soul",
     "winnerLegend": "Diana, Scorn of the Moon",
-    "dataFile": "data/melbourne-showdown.js?v=20261218000735",
+    "dataFile": "data/melbourne-showdown.js?v=20261218082440",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -760,28 +760,28 @@ window.RIFTBOUND_EVENTS = [
     "winnerImg": "assets/legends/diana-scorn-of-the-moon.webp",
     "featured": [
       {
+        "legend": "Riven, The Exile",
+        "short": "Riven",
+        "img": "assets/legends/riven-the-exile.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Diana, Scorn of the Moon",
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
         "legend": "Kennen, Heart of the Tempest",
         "short": "Kennen",
         "img": "assets/legends/kennen-heart-of-the-tempest.webp",
         "tag": "Secret OP",
         "neon": "#c77dff",
         "deep": "#6d28d9"
-      },
-      {
-        "legend": "Riven, The Exile",
-        "short": "Riven",
-        "img": "assets/legends/riven-the-exile.webp",
-        "tag": "Meta Punisher",
-        "neon": "#ff2fb3",
-        "deep": "#a21caf"
-      },
-      {
-        "legend": "Diana, Scorn of the Moon",
-        "short": "Diana",
-        "img": "assets/legends/diana-scorn-of-the-moon.webp",
-        "tag": "Closer",
-        "neon": "#00ffc3",
-        "deep": "#0f766e"
       }
     ],
     "top": [
@@ -810,9 +810,9 @@ window.RIFTBOUND_EVENTS = [
       "<b>Most played</b> Riven 8.4% · Lillia 8.4% · Seraphine 5.4%",
       "<b>Winner</b> Soul (Diana)",
       "<b>Best win rate vs the field</b> Kennen 68.7% (8 pilots)",
+      "<b>Meta Staple</b> Riven",
+      "<b>Meta Staple</b> Diana",
       "<b>Secret OP</b> Kennen",
-      "<b>Meta Punisher</b> Riven",
-      "<b>Closer</b> Diana",
       "<b>Mirror King</b> his sion, Riven 2-0-1"
     ],
     "summary": "Riven led the field at 8.4%; Soul won it with Diana. Kennen had the best win rate vs the field (68.7% from 8 pilots).",
@@ -831,7 +831,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 40,
     "winner": "EDG Rico1997",
     "winnerLegend": "Irelia, Blade Dancer",
-    "dataFile": "data/sydney.js?v=20261218000614",
+    "dataFile": "data/sydney.js?v=20261218082306",
     "set": "Unleashed",
     "postBans": null,
     "banNote": null,
@@ -852,28 +852,28 @@ window.RIFTBOUND_EVENTS = [
     "winnerImg": "assets/legends/irelia-blade-dancer.webp",
     "featured": [
       {
+        "legend": "Irelia, Blade Dancer",
+        "short": "Irelia",
+        "img": "assets/legends/irelia-blade-dancer.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Master Yi, Wuju Bladesman",
+        "short": "Master Yi (Bladesman)",
+        "img": "assets/legends/master-yi-wuju-bladesman.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
         "legend": "Poppy, Keeper of the Hammer",
         "short": "Poppy",
         "img": "assets/legends/poppy-keeper-of-the-hammer.webp",
         "tag": "Secret OP",
         "neon": "#c77dff",
         "deep": "#6d28d9"
-      },
-      {
-        "legend": "Irelia, Blade Dancer",
-        "short": "Irelia",
-        "img": "assets/legends/irelia-blade-dancer.webp",
-        "tag": "Meta Punisher",
-        "neon": "#ff2fb3",
-        "deep": "#a21caf"
-      },
-      {
-        "legend": "Diana, Scorn of the Moon",
-        "short": "Diana",
-        "img": "assets/legends/diana-scorn-of-the-moon.webp",
-        "tag": "Closer",
-        "neon": "#00ffc3",
-        "deep": "#0f766e"
       }
     ],
     "top": [
@@ -902,9 +902,9 @@ window.RIFTBOUND_EVENTS = [
       "<b>Most played</b> LeBlanc 7.0% · Irelia 6.4% · Master Yi (Bladesman) 5.9%",
       "<b>Winner</b> EDG Rico1997 (Irelia)",
       "<b>Best win rate vs the field</b> Sivir 62.9% (23 pilots)",
+      "<b>Meta Staple</b> Irelia",
+      "<b>Meta Staple</b> Master Yi (Bladesman)",
       "<b>Secret OP</b> Poppy",
-      "<b>Meta Punisher</b> Irelia",
-      "<b>Closer</b> Diana",
       "<b>Mirror King</b> Ryuuchu, Irelia 3-0"
     ],
     "summary": "LeBlanc led the field at 7.0%; EDG Rico1997 won it with Irelia. Sivir had the best win rate vs the field (62.9% from 23 pilots)."
@@ -965,4 +965,4 @@ window.RIFTBOUND_SETS = [
     "light": "#be123c"
   }
 ];
-window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261218000737";
+window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261218082443";
