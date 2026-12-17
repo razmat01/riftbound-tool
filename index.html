@@ -125,7 +125,16 @@ table.t tr.dim td{color:var(--faint)}table.t tr.dim td b{color:var(--faint)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb .ini{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
 .thumb.noimg img{display:none}.thumb.noimg .ini{display:flex}
 .rk{font-weight:800;color:var(--muted)}.rk.top{color:var(--gold)}
-.lg{font-weight:600}.tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700}
+.lg{font-weight:600}
+.nw{white-space:nowrap}
+/* Metal Best Of crown: gold = Regional Qualifier, silver = Regional Championship; sits inline after the last word of the legend name */
+.crown{display:inline-block;width:13px;height:11px;margin-left:4px;vertical-align:-1px;line-height:0;cursor:help}
+.crown svg{display:block;width:100%;height:100%;overflow:visible}
+.crown .cb{fill:var(--cf);stroke:var(--cs);stroke-width:.7;stroke-linejoin:round}.crown .ch{fill:#fff;opacity:.32}
+.crown.gold{--cf:#f5c443;--cs:#b8860b;filter:drop-shadow(0 0 2px rgba(245,196,67,.45))}
+.crown.silver{--cf:#cfd7e6;--cs:#8793a8;filter:drop-shadow(0 0 2px rgba(207,215,230,.4))}
+[data-theme=light] .crown.gold{--cf:#d49a1a;--cs:#8a5a00;filter:none}
+[data-theme=light] .crown.silver{--cf:#7a869a;--cs:#4b566a;filter:none}.tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700}
 .tag.yes{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}.tag.no{background:var(--panel2);color:var(--muted)}
 .res{display:inline-block;min-width:22px;text-align:center;border-radius:5px;font-weight:700;font-size:11px;padding:1px 5px}
 .res.W{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}.res.L{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}.res.D{background:var(--panel2);color:var(--muted)}
@@ -513,8 +522,8 @@ a.evc:hover,a.evc:focus-visible{text-decoration:none;transform:translateY(-4px) 
 </main>
 <div id="tip"></div>
 <script>const D=null;</script>
-<script src="events.js?v=20261217152350"></script>
-<script src="upcoming.js?v=20261217152350"></script>
+<script src="events.js?v=20261217164109"></script>
+<script src="upcoming.js?v=20261217164109"></script>
 <script>
 function RB_APP(D){
 "use strict";
@@ -537,6 +546,11 @@ function save(){try{localStorage.setItem('rb-state-'+D.slug,JSON.stringify({l1:S
 // ---------- art ----------
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function initials(i){var b=LG[i].n.split(',')[0].replace(/[^A-Za-z' ]/g,'').split(/\s+/).filter(Boolean);return ((b[0]||'?')[0]+(b[1]?b[1][0]:(b[0]||'?')[1]||'')).toUpperCase()}
+var CROWN_TIP='Metal Best Of card available';
+function crownHTML(i){var L=LG[i];if(!L||!L.metal)return '';var q=/qualifier/i.test(D.eventType||'');
+  return '<span class="crown '+(q?'gold':'silver')+'" role="img" aria-label="'+CROWN_TIP+'" data-tip="'+CROWN_TIP+'"><svg viewBox="0 0 16 12" aria-hidden="true" focusable="false"><path class="cb" d="M1.4 3.4L4.8 6.4 8 1.6l3.2 4.8 3.4-3-1.4 6.2H2.8z"/><path class="cb" d="M2.9 10.3h10.2v1.5H2.9z"/><path class="ch" d="M8 1.6l3.2 4.8L8 9.6 4.8 6.4z"/></svg></span>'}
+/* legend name + crown; the crown is glued to the last word so it never wraps onto its own line */
+function lgNameHTML(i,short){var n=short?LG[i].s:LG[i].n,c=crownHTML(i);if(!c)return esc(n);var k=n.lastIndexOf(' ');return (k<0?'':esc(n.slice(0,k+1)))+'<span class="nw">'+esc(n.slice(k+1))+c+'</span>'}
 function artHTML(i,cls){var L=LG[i],h=hue(L.n),src=L.img||L.url;return '<div class="'+cls+'"><img loading="lazy" alt="'+esc(L.n)+'" src="'+esc(src)+'" data-fb="'+esc(L.img?L.url:'')+'" onerror="window.__artErr(this)"><span class="ini" style="background:linear-gradient(135deg,hsl('+h+' 45% 38%),hsl('+((h+50)%360)+' 50% 22%))">'+initials(i)+'</span></div>'}
 window.__artErr=function(img){var fb=img.getAttribute('data-fb');if(fb){img.setAttribute('data-fb','');img.src=fb}else img.parentNode.classList.add('noimg')};
 // ---------- aggregation (same definitions as the Excel workbook) ----------
@@ -782,7 +796,7 @@ function renderRankings(){var A=agg(S.ev);$('basis').value=S.basis;$('minp').val
   var TF=$('rk-tag').value,TB=tagInfo(A).by;if(TF)rows=rows.filter(function(x){return TF==='*'?!!TB[x.i]:(TB[x.i]||[]).some(function(z){return z.tag===TF})});
   if(!rows.length)h+='<tr><td colspan="20" class="muted" style="padding:18px">No legends with this tag at this event.</td></tr>';
   rows.forEach(function(x,k){var i=x.i,dim=useElig&&x.pilots<S.minP;
-   h+='<tr class="'+(dim?'dim':'')+'"><td class="c"><span class="rk'+(k<3&&!dim?' top':'')+'">'+(k+1)+'</span></td><td class="c">'+artHTML(i,'thumb')+'</td><td><div class="lgc"><span class="mth">'+artHTML(i,'thumb')+'</span><div class="lgt"><span class="mrk">'+(k+1)+'</span><span class="lg lgf">'+esc(LG[i].n)+'</span><span class="lg lgs">'+esc(LG[i].s)+'</span><div class="mtags">'+tagPills(A,i)+'</div></div></div></td><td class="tags">'+tagPills(A,i)+'</td>'+
+   h+='<tr class="'+(dim?'dim':'')+'"><td class="c"><span class="rk'+(k<3&&!dim?' top':'')+'">'+(k+1)+'</span></td><td class="c">'+artHTML(i,'thumb')+'</td><td><div class="lgc"><span class="mth">'+artHTML(i,'thumb')+'</span><div class="lgt"><span class="mrk">'+(k+1)+'</span><span class="lg lgf">'+lgNameHTML(i,false)+'</span><span class="lg lgs">'+lgNameHTML(i,true)+'</span><div class="mtags">'+tagPills(A,i)+'</div></div></div></td><td class="tags">'+tagPills(A,i)+'</td>'+
    '<td class="n">'+x.pilots+'</td><td class="n">'+pct(x.share)+'</td>'+
    '<td class="n '+(x.delta>0?'good':x.delta<0?'bad':'muted')+'">'+(x.delta==null?'<span class="muted">—</span>':(x.delta>0?'+':'')+x.delta.toFixed(1)+' pp')+'</td>'+
    '<td class="n">'+(x.avg==null?'—':x.avg.toFixed(2))+'</td><td class="n">'+(x.bp?rec(x.bp):'—')+'</td><td class="n">'+wld(x.w,x.l,x.d)+'</td><td class="n">'+wld(x.fw,x.fl,x.fd)+'</td><td class="n">'+x.w+'</td>'+
@@ -831,10 +845,10 @@ function renderMatchups(){var A=agg(S.ev),qv=$('mu-q').value.trim().toLowerCase(
   rows.sort(function(a,b){return b[2]-a[2]||a[0]-b[0]||a[1]-b[1]});
   $('mu-count').textContent=rows.length+' pairings';
   $('mu').innerHTML='<thead><tr><th class="c">#</th><th class="n">Legend A</th><th class="n">A win %</th><th class="n">A wins</th><th class="c">Draws</th><th class="c">Matches</th><th>B wins</th><th>B win %</th><th>Legend B</th><th>Verdict</th></tr></thead><tbody>'+rows.map(function(r,k){var i=r[0],j=r[1],g=r[2];
-   if(i===j){var dm=A.Dr[i*NL+i]/2;return '<tr><td class="c muted">'+(k+1)+'</td><td class="n lg">'+esc(LG[i].n)+'</td><td class="n muted">—</td><td class="n muted">—</td><td class="c">'+dm+'</td><td class="c"><b>'+g+'</b></td><td class="muted">—</td><td class="muted">—</td><td class="lg">'+esc(LG[j].n)+'</td><td class="ver muted">Mirror match</td></tr>'}
+   if(i===j){var dm=A.Dr[i*NL+i]/2;return '<tr><td class="c muted">'+(k+1)+'</td><td class="n lg">'+lgNameHTML(i,false)+'</td><td class="n muted">—</td><td class="n muted">—</td><td class="c">'+dm+'</td><td class="c"><b>'+g+'</b></td><td class="muted">—</td><td class="muted">—</td><td class="lg">'+lgNameHTML(j,false)+'</td><td class="ver muted">Mirror match</td></tr>'}
    var wa=A.W[i*NL+j],wb=A.W[j*NL+i],d=A.Dr[i*NL+j],ca=wa>wb?'good':wa<wb?'bad':'muted',cb=wb>wa?'good':wb<wa?'bad':'muted';
    var ver=wa===wb?'<span class="muted">Even</span>':'<b>'+esc(LG[wa>wb?i:j].s)+'</b> favoured · '+pct(Math.max(wa,wb)/g,0);
-   return '<tr><td class="c muted">'+(k+1)+'</td><td class="n lg">'+esc(LG[i].n)+'</td><td class="n '+ca+'"><b>'+pct(wa/g,0)+'</b></td><td class="n '+ca+'">'+wa+'</td><td class="c muted">'+d+'</td><td class="c"><b>'+g+'</b></td><td class="'+cb+'">'+wb+'</td><td class="'+cb+'"><b>'+pct(wb/g,0)+'</b></td><td class="lg">'+esc(LG[j].n)+'</td><td class="ver">'+ver+'</td></tr>'}).join('')+'</tbody>'}
+   return '<tr><td class="c muted">'+(k+1)+'</td><td class="n lg">'+lgNameHTML(i,false)+'</td><td class="n '+ca+'"><b>'+pct(wa/g,0)+'</b></td><td class="n '+ca+'">'+wa+'</td><td class="c muted">'+d+'</td><td class="c"><b>'+g+'</b></td><td class="'+cb+'">'+wb+'</td><td class="'+cb+'"><b>'+pct(wb/g,0)+'</b></td><td class="lg">'+lgNameHTML(j,false)+'</td><td class="ver">'+ver+'</td></tr>'}).join('')+'</tbody>'}
 // ---------- matrix ----------
 function cellColor(v){var p=Math.round(Math.min(1,Math.abs(v-0.5)*2.2)*100);return 'color-mix(in srgb,'+(v>=0.5?'var(--good)':'var(--bad)')+' '+p+'%,var(--panel2))'}
 function renderMatrix(){var A=agg(S.ev);$('mx-min').value=S.minG;$('mx-ord').value=S.mxOrd;
