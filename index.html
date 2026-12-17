@@ -67,16 +67,38 @@ table.t td i,#tip i,.cmp td i,.hl span i,.verdict i{font-style:normal;font-size:
 .c1{color:var(--c1)}.c2{color:var(--c2)}.muted{color:var(--muted)}.good{color:var(--good)}.bad{color:var(--bad)}
 /* dashboard */
 .dash{display:grid;grid-template-columns:280px minmax(0,1fr) 280px;gap:18px;align-items:start}
-/* Matchup scope switcher (This Event / All <meta> / All Events): small segmented pills at the top of Dashboard, Matchups and Winrate Matrix */
-.scopebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 14px;min-width:0}.scopebar[hidden]{display:none}
-.scopebar .sg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);max-width:100%}
-.scopebar button{background:none;border:0;border-radius:999px;color:var(--muted);font:600 11.5px/1.25 var(--font);padding:4px 11px;cursor:pointer;white-space:nowrap}
-.scopebar button:hover{color:var(--txt)}.scopebar button:focus-visible{outline:2px solid var(--gold);outline-offset:0}
-.scopebar button.on{background:var(--panel);color:var(--txt);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent),0 1px 2px rgba(0,0,0,.25)}
-.scopebar button.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:1px}
-.scopebar button.busy{opacity:.6;cursor:progress}
+/* Matchup event picker: a small "Events: …" toggle at the top of Dashboard, Matchups and Winrate Matrix that opens a collapsible spread
+   (presets + Confirm on top, Metas checkboxes, scrollable Events checkboxes). Synced across the three tabs. */
+.scopebar{margin:0 0 14px;min-width:0}.scopebar[hidden]{display:none}
+.pk-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+.pk-tg{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:999px;color:var(--muted);font:600 11.5px/1.25 var(--font);padding:5px 12px;cursor:pointer;white-space:nowrap}
+.pk-tg b{color:var(--txt);font-weight:700;overflow:hidden;text-overflow:ellipsis}.pk-tg:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.pk-tg.mix{border-color:color-mix(in srgb,var(--gold) 70%,transparent)}.pk-tg.mix .pk-ic{color:var(--gold)}
+.pk-tg:focus-visible,.pk-pan button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.pk-ch{font-style:normal;font-size:10px;transition:transform .15s}.pk-ch.up{transform:rotate(180deg)}
 .scopebar .sn{font-size:11.5px;color:var(--muted);min-width:0;flex:1 1 220px;line-height:1.35}.scopebar .sn b{color:var(--txt);font-weight:600}
-[data-theme=light] .scopebar button.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 70%,transparent),0 1px 2px rgba(20,27,43,.12)}
+.pk-pan{margin-top:8px;max-width:560px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+[data-theme=light] .pk-pan{box-shadow:0 6px 18px rgba(20,27,43,.10)}
+.pk-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pk-pre{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--panel2)}
+.pk-p{background:none;border:0;border-radius:999px;color:var(--muted);font:600 11.5px/1.25 var(--font);padding:4px 10px;cursor:pointer;white-space:nowrap}
+.pk-p:hover{color:var(--txt)}.pk-p.on{background:var(--panel);color:var(--txt);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent)}
+.pk-hint{font-size:11px;color:var(--bad);margin-left:auto}
+.pk-ok{margin-left:auto;background:var(--gold);color:#141b2b;border:0;border-radius:999px;font:700 12px/1.25 var(--font);padding:6px 16px;cursor:pointer}
+.pk-hint:not([hidden])+.pk-ok{margin-left:0}[data-theme=light] .pk-ok{color:#fff}
+.pk-ok:hover{filter:brightness(1.08)}.pk-ok:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.pk-lb{font:700 10.5px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:10px 0 6px}.pk-lb .pk-cnt{text-transform:none;letter-spacing:0;font-weight:600}
+.pk-metas{display:flex;flex-wrap:wrap;gap:6px}
+.pk-cb{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 7px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:12px;color:var(--txt);cursor:pointer}
+.pk-cb i{font-style:normal;color:var(--muted)}
+.pk-pan input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;margin:0;flex:none;cursor:pointer}
+.pk-evs{max-height:200px;overflow-y:auto;overflow-x:hidden;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.pk-ev{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:7px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12px;min-width:0}
+.pk-ev:last-child{border-bottom:0}.pk-ev:hover{background:var(--hover)}
+.pk-evt{display:inline-flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;flex-wrap:wrap}.pk-evt b{color:var(--txt);font-weight:600}
+.pk-evt em{font-style:normal;font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
+.pk-bd{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px;background:var(--panel);white-space:nowrap}
+.pk-dt{font-size:11px;color:var(--muted);white-space:nowrap;margin-left:auto}
 .side{display:flex;flex-direction:column;gap:12px}
 .side .lsel{width:100%;font-weight:700;font-size:14px;padding:9px 10px}
 .s1 .lsel{border-color:color-mix(in srgb,var(--c1) 55%,var(--line))}.s2 .lsel{border-color:color-mix(in srgb,var(--c2) 55%,var(--line))}
@@ -166,7 +188,7 @@ table.mx tr.hov th.rh{color:var(--gold)}
 .about{max-width:900px}.about li{margin:6px 0;color:var(--txt)}.about .card{margin-bottom:16px}.about code{background:var(--panel2);padding:2px 6px;border-radius:5px;font-size:12px}
 .more{display:block;margin:14px auto 0}
 @media (max-width:1180px){.dash{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:3}.w3,.w4,.w5{grid-column:span 6}}
-@media (max-width:760px){.scopebar .sg{border-radius:12px}.scopebar button{font-size:12px;padding:5px 10px}.scopebar .sn{flex-basis:100%}.dash{grid-template-columns:1fr}.w3,.w4,.w5,.w6{grid-column:span 12}header.top{flex-wrap:wrap}}
+@media (max-width:760px){.pk-tg{font-size:12px;padding:7px 12px}.scopebar .sn{flex-basis:100%}.pk-pan{max-width:none;padding:10px}.pk-p{font-size:12px;padding:6px 10px}.pk-ok{padding:8px 16px}.pk-cb{padding:7px 10px 7px 8px}.pk-ev{padding:9px 10px}.pk-evs{max-height:180px}.pk-dt{margin-left:21px;flex-basis:100%}.dash{grid-template-columns:1fr}.w3,.w4,.w5,.w6{grid-column:span 12}header.top{flex-wrap:wrap}}
 
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:0 0 12px;background:var(--panel2)}.seg button{background:none;border:0;color:var(--muted);font:600 13px var(--font);padding:8px 16px;cursor:pointer}.seg button.on{background:var(--panel);color:var(--txt);box-shadow:inset 0 -2px 0 var(--gold)}
 table.mkt td.mkp{font-weight:600}table.mkt td.mks{white-space:normal;min-width:240px;max-width:430px;line-height:1.55}table.mkt .sp{display:inline-block;margin:0 8px 0 0;white-space:nowrap;color:var(--muted)}table.mkt .sp b{color:var(--txt);font-weight:600}table.mkt td.mkm{white-space:nowrap}
@@ -504,7 +526,7 @@ a.evc:hover,a.evc:focus-visible{text-decoration:none;transform:translateY(-4px) 
 </section>
 <section class="tab" id="tab-rankings">
   <div class="h1">Legend rankings</div><p class="lead" id="rk-lead"></p>
-  <div class="bar-tools"><label>Rank by <select id="basis"></select></label><label>Min pilots <input type="number" id="minp" min="1" max="100"></label><span class="muted" style="font-size:12px" id="basis-note"></span><label style="margin-left:auto">Tag <select id="rk-tag"><option value="">All</option><option value="*">Any tag</option></select></label></div>
+  <div class="bar-tools"><label>Rank by <select id="basis"></select></label><label>Min pilots <input type="number" id="minp" min="1" max="100"></label><label id="minfg-l" hidden title="Win Rate vs Field: legends need this many games vs the field to rank">Min games <input type="number" id="minfg" min="1" max="99"></label><span class="muted" style="font-size:12px" id="basis-note"></span><label style="margin-left:auto">Tag <select id="rk-tag"><option value="">All</option><option value="*">Any tag</option></select></label></div>
   <div class="tbl-wrap"><table class="t" id="rk"></table></div>
   <div class="tagkey" id="rk-key"></div>
 </section>
@@ -535,8 +557,8 @@ a.evc:hover,a.evc:focus-visible{text-decoration:none;transform:translateY(-4px) 
 </main>
 <div id="tip"></div>
 <script>const D=null;</script>
-<script src="events.js?v=20261217172959"></script>
-<script src="upcoming.js?v=20261217172959"></script>
+<script src="events.js?v=20261217181841"></script>
+<script src="upcoming.js?v=20261217181841"></script>
 <script>
 function RB_APP(D){
 "use strict";
@@ -545,22 +567,37 @@ var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var pct=function(x,d){return (x==null||!isFinite(x))?'—':(x*100).toFixed(d==null?1:d)+'%'};
 var ord=function(n){var s=n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');return n+s};
+/* Showdown rules (RB-11): every event that is NOT a Regional Qualifier / Regional Championship (Continental) - Showdowns and other events -
+   counts "conversion" as finishing inside its verified cash prize cutoff (build_html bakes p[3] = inside the cutoff; D.cash = {cutoff, verified,
+   source}) and uses the Showdown tag thresholds, Rankings default (Win Rate vs Field, 8+ games) and wording. RQ / RC keep the original rules untouched. */
+function sdType(t){return !!t&&!/qualifier|championship|continental/i.test(t)}
+function isSD(){return D.scope?!!D.sdAll:(sdType(D.eventType)&&!!D.cash)}
+function cashN(){return D.cash&&D.cash.cutoff?D.cash.cutoff:null}
+function cashLbl(){var n=cashN();return n?'Top '+n:'each event\'s cash prize cutoff'}
+function noD2Swiss(){return !D.scope&&D.m.length>0&&D.m.every(function(r){return r[2]===1||r[10]===1})}
+function topCutN(){var n=0;D.pilots.forEach(function(p){if(p[4])n++});return n||8}
+function stageSplit(){return isSD()&&noD2Swiss()}
+function splitLbl(k){return stageSplit()?(k===1?'Swiss':'Top '+topCutN()):'Day '+k}
+function convLbl(){return isSD()?'Cash Cutoff conversion':'Day 2 conversion'}
+var SD0=isSD();
 var HAS64=D.pilots.some(function(p){return p[10]});
 var BASES=['Conversion Rate','Win Rate','Best Of','Most Played','Avg Points'].concat(HAS64?['Top 64']:[]);
+function basisName(b){return SD0&&b==='Win Rate'?'Win Rate vs Field':b}
 if(!HAS64){var sty=document.createElement('style');sty.textContent='#rk th:nth-child(17),#rk td:nth-child(17),#rk th:nth-child(18),#rk td:nth-child(18){display:none}';document.head.appendChild(sty)}
 var BASIS_NOTE={'Conversion Rate':'Share of the legend\'s pilots who made Day 2 (18+ points after round @D1). Brackets show (made-missed) pilots.','Win Rate':'Match win % vs other legends (W / (W+L+D)); mirrors and Unknown opponents excluded.','Best Of':'Best final placing; ties broken by that pilot\'s points, then the legend\'s 2nd-best finish.','Most Played':'Number of pilots on the legend.','Avg Points':'Mean match points per pilot (3 per win incl. byes, 1 per draw).','Top 64':'Pilots in the top 64 after round 13, then Top 8, then pilots.'};
+var SD_NOTE={'Conversion Rate':'Share of the legend\'s pilots who finished inside the cash prize cutoff (@CUT). Brackets show (made-missed) pilots.','Win Rate':'Match win % vs other legends (W / (W+L+D)); mirrors and Unknown opponents excluded. Legends need @MG+ games vs the field to rank (Min games); fewer sit below.'};
 var q=new URLSearchParams(location.search);
-var S={boMode:'best',ev:-1,l1:0,l2:Math.min(1,NL-1),minG:(/Championship|Continental/i.test(D.eventType||'')?1:5),basis:'Conversion Rate',minP:1,tab:'dashboard',sortCol:null,sortDir:-1,daN:300,mxOrd:'play'};
+var S={boMode:'best',ev:-1,l1:0,l2:Math.min(1,NL-1),minG:(/Championship|Continental/i.test(D.eventType||'')?1:5),basis:SD0?'Win Rate':'Conversion Rate',minP:1,minFG:SD0?8:0,bset:0,tab:'dashboard',sortCol:null,sortDir:-1,daN:300,mxOrd:'play'};
 function lgIdx(v){if(v==null)return -1;var n=v.toLowerCase();for(var i=0;i<NL;i++)if(LG[i].n.toLowerCase()===n||LG[i].s.toLowerCase()===n)return i;for(i=0;i<NL;i++)if(LG[i].n.toLowerCase().indexOf(n)===0)return i;return -1}
-try{var st=JSON.parse(localStorage.getItem('rb-state-'+D.slug)||'{}');['l1','l2','basis'].forEach(function(k){if(st[k]!=null)S[k]=st[k]})}catch(e){}
+try{var st=JSON.parse(localStorage.getItem('rb-state-'+D.slug)||'{}');['l1','l2'].concat(!SD0||st.bset?['basis']:[]).forEach(function(k){if(st[k]!=null)S[k]=st[k]});if(SD0&&st.bset)S.bset=1}catch(e){}
 if(S.l1>=NL)S.l1=0;if(S.l2>=NL)S.l2=Math.min(1,NL-1);
 if(lgIdx(q.get('l1'))>=0)S.l1=lgIdx(q.get('l1'));if(lgIdx(q.get('l2'))>=0)S.l2=lgIdx(q.get('l2'));if(q.get('basis')&&BASES.indexOf(q.get('basis'))>=0)S.basis=q.get('basis');
-function save(){try{var b1=S.l1,b2=S.l2;if(typeof BASECTX!=='undefined'&&BASECTX&&CTX!==BASECTX){b1=baseIdx(LG[S.l1]&&LG[S.l1].n,-1);b2=baseIdx(LG[S.l2]&&LG[S.l2].n,-1);var o=JSON.parse(localStorage.getItem('rb-state-'+D.slug)||'{}');if(b1<0)b1=o.l1==null?0:o.l1;if(b2<0)b2=o.l2==null?1:o.l2}localStorage.setItem('rb-state-'+D.slug,JSON.stringify({l1:b1,l2:b2,basis:S.basis}))}catch(e){}}
+function save(){try{var b1=S.l1,b2=S.l2;if(typeof BASECTX!=='undefined'&&BASECTX&&CTX!==BASECTX){b1=baseIdx(LG[S.l1]&&LG[S.l1].n,-1);b2=baseIdx(LG[S.l2]&&LG[S.l2].n,-1);var o=JSON.parse(localStorage.getItem('rb-state-'+D.slug)||'{}');if(b1<0)b1=o.l1==null?0:o.l1;if(b2<0)b2=o.l2==null?1:o.l2}localStorage.setItem('rb-state-'+D.slug,JSON.stringify(SD0?{l1:b1,l2:b2,basis:S.basis,bset:S.bset}:{l1:b1,l2:b2,basis:S.basis}))}catch(e){}}
 // ---------- art ----------
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function initials(i){var b=LG[i].n.split(',')[0].replace(/[^A-Za-z' ]/g,'').split(/\s+/).filter(Boolean);return ((b[0]||'?')[0]+(b[1]?b[1][0]:(b[0]||'?')[1]||'')).toUpperCase()}
 var CROWN_TIP='Metal Best Of card available';
-function crownHTML(i){var L=LG[i];if(!L||!L.metal)return '';var q=/qualifier/i.test(D.eventType||'');
+function crownHTML(i){var L=LG[i];if(!L||!L.metal)return '';var q=/qualifier|showdown/i.test(D.eventType||'');
   return '<span class="crown '+(q?'gold':'silver')+'" role="img" aria-label="'+CROWN_TIP+'" data-tip="'+CROWN_TIP+'"><svg viewBox="0 0 16 12" aria-hidden="true" focusable="false"><path class="cb" d="M1.4 3.4L4.8 6.4 8 1.6l3.2 4.8 3.4-3-1.4 6.2H2.8z"/><path class="cb" d="M2.9 10.3h10.2v1.5H2.9z"/><path class="ch" d="M8 1.6l3.2 4.8L8 9.6 4.8 6.4z"/></svg></span>'}
 /* legend name + crown; the crown is glued to the last word so it never wraps onto its own line */
 function lgNameHTML(i,short){var n=short?LG[i].s:LG[i].n,c=crownHTML(i);if(!c)return esc(n);var k=n.lastIndexOf(' ');return (k<0?'':esc(n.slice(0,k+1)))+'<span class="nw">'+esc(n.slice(k+1))+c+'</span>'}
@@ -595,7 +632,7 @@ function h2h(ev,a,b){var o={t:[0,0,0,0],d1:[0,0,0,0],d2:[0,0,0,0],mir:a===b};
   if(r[4]===a&&r[6]===b)s=r[7]===0?0:r[7]===1?2:1;else if(r[4]===b&&r[6]===a)s=r[7]===0?2:r[7]===1?0:1;if(s===null)continue;var dd=r[2]===1?o.d1:o.d2;o.t[s]++;o.t[3]++;dd[s]++;dd[3]++}return o}
 function sortKey(x,basis,minP){var el=x.pilots>=minP;switch(basis){
   case 'Conversion Rate':return el&&x.pilots>0?x.conv:-1;
-  case 'Win Rate':return el&&x.fm>0?x.fwr:-1;
+  case 'Win Rate':return el&&x.fm>0&&x.fm>=(S.minFG||0)?x.fwr:-1;
   case 'Best Of':return x.bestRank>0?-x.bestRank*1e6+(x.best?x.best[6]:0)*100-Math.min(x.second||0,9999)/1e4:-1e15;
   case 'Most Played':return x.pilots;
   case 'Avg Points':return el?(x.avg||0):-1;
@@ -626,6 +663,29 @@ var TAGS=[
  ['Ultra Poo','A real crowd played it and nobody made Day 2','#b8651f','#5c2e0e'],
  ['Secret Ugandan Meta???','Poo overall, but the best Meta Staple crusher of the Poos','#ff7a59','#b91c1c'],
  ['Average Andy','A solid crowd, middling conversion (10%+), and no other tag','#b8bec8','#6b7280']];
+/* Showdown definitions (shown instead of the above on Showdowns / non-RQ-RC events): @CUT = cash prize cutoff, @POO / @CROWD = pilot floors */
+var TAGDEF_SD={'Secret OP':'Niche (under 4% of the field), but 2+ pilots made the cash prize cutoff (@CUT) and it converts far above the event rate (1.5× baseline)',
+ 'Meta Monster':'At least 15% of the field and makes the cash prize cutoff (@CUT) far above the event rate (1.5× baseline)',
+ 'Meta Staple':'Well played (4%+) and makes the cash prize cutoff (@CUT) far above the event rate (1.5× baseline)',
+ 'Bait':'Well played (3%+) but converts far below the event rate (0.6× baseline), or none of its pilots made the cash prize cutoff',
+ 'Pilot Dependant':'Niche, converts far below the event rate, but one pilot still finished top 16',
+ 'Secret Sauce':'Niche, converts far below the event rate, yet 2+ pilots in the top 16 or a top 8. Or a tiny deck whose only cash pilot made top 8',
+ 'Overhyped':'Heavily played, but wins under 50% of its matches against the field',
+ 'Meta Shitter':'At least 15% of the field, wins under 50% of its matches against the field, and makes the cash prize cutoff below the event rate',
+ 'Meta Punisher':'Beats the dominant meta at 55%+ over 15+ games (10+ vs a single dominant legend) and has a pilot inside the cash prize cutoff',
+ 'Closer':'Turns cash finishes into top 8s far more often than the field (3+ cash finishes, 2+ top 8s, 1.5× the event rate), or has a top 8 that won the event',
+ 'Griefer':'Wins a lot (+3pp) and converts far above the event rate with 3+ cash finishes, but no top 8 and fewer than 3 top-16 finishes',
+ 'So Close':'Same as Griefer but with 3+ top-16 finishes: everything but the top 8',
+ 'Grinder':'Draws far more often than the field (1.5× the event draw rate, 45+ matches)',
+ 'Unproven':'Very few players (2.5% or less), but solid results over 18+ matches (win % and conversion above the event, 1+ cash finish) that are not carried by one pilot, with no other standout tag',
+ 'Poo':'Converts under half the event rate with enough pilots (@POO+) that it is not just bad luck',
+ 'Ultra Poo':'A real crowd played it (@CROWD+ pilots, so 0 cash finishes is under a 1-in-10 fluke) and nobody made the cash prize cutoff',
+ 'Secret Ugandan Meta???':'Poo overall, but the best Meta Staple crusher of the Poos (50%+ win rate vs them)',
+ 'Average Andy':'A solid crowd (2.5%+), middling conversion (0.5×–1.5× the event rate), and no other tag'};
+var SDP={poo:'?',crowd:'?'};
+function tagDef(t){if(!isSD()||!TAGDEF_SD[t])return TAGDEF[t];return TAGDEF_SD[t].replace('@CUT',cashLbl()).replace('@POO',SDP.poo).replace('@CROWD',SDP.crowd)}
+/* Showdown pilot floors: smallest crowd where 0 cash finishes at the baseline rate would be a <=1-in-4 (Poo) / <=1-in-10 (Ultra Poo) fluke */
+function sdFloor(ev,p,min){if(!(ev>0))return Infinity;if(ev>=1)return min;return Math.max(min,Math.ceil(Math.log(p)/Math.log(1-ev)))}
 var TAGCOL={},TAGDEF={},TAGDEEP={};TAGS.forEach(function(t){TAGCOL[t[0]]=t[2];TAGDEF[t[0]]=t[1];TAGDEEP[t[0]]=t[3]});
 var TAG_STAPLE=0.04,TAG_NICHE=0.04,TAG_BAIT=0.03,TAG_OVER=0.05,TAG_MODERATE=0.025,TAG_POO_CONV=0.07,TAG_SO_D2=3,TAG_CLOSER_D2=3,TAG_GRIEF_WR=0.03,TAG_GRIND_G=30,TAG_CROWD=0.01,TAG_MP_WR=0.55,TAG_MP_G=12,TAG_UG_N=3,TAG_UG_G=8,TAG_MIN=3,TAG_SMALL=8,TAG_PP=0.05,TAG_PP_SMALL=0.10,TAG_TOP=50,TAG_T20=20,TAG_T64=64,TAG_SET_PP=5,TAG_DRAW_X=1.5,TAG_CLOSER_X=1.5,TAG_MONSTER=0.15,TAG_SHIT_WR=0.50,TAG_DOM1=0.20,TAG_DOM_CORE=0.30,TAG_MP_G1=8,TAG_SS_LOW=0.02,TAG_GRIND_P=0.015,TAG_GRIND_MIN=10,TAG_UNP_SHARE=0.025,TAG_UNP_G=10,TAG_UNP_PP=0.04,TAG_UNP_ONE=0.5,TAG_ANDY_CONV=0.10;
 function pwrAll(x){return x.w+x.l>0?x.w/(x.w+x.l):null}
@@ -634,26 +694,30 @@ function tagInfo(A){if(A.tags)return A.tags;
   used.forEach(function(x){tot+=x.pilots;d2+=x.day2;t8+=x.top8;dd+=x.d;mm+=x.w+x.l+x.d});
   var evConv=tot?d2/tot:0,evClose=d2?t8/d2:0,evDraw=mm?dd/mm:0,res={};
   var topAll=used.slice().sort(function(a,b){return b.pilots-a.pilots||a.i-b.i});
-  function add(i,tag,why){(res[i]=res[i]||[]).push({tag:tag,tip:'<b>'+tag+'</b> · <span class=muted>'+TAGDEF[tag]+'</span><div class=tipd>'+why+'</div>'})}
+  function add(i,tag,why){(res[i]=res[i]||[]).push({tag:tag,tip:'<b>'+tag+'</b> · <span class=muted>'+tagDef(tag)+'</span><div class=tipd>'+why+'</div>'})}
   var shareTxt=function(x){return x.pilots+' pilots · '+pct(x.share)+' of the field'},d2Txt=function(x){return x.day2+' of '+x.pilots};
-  var evW=0,evL=0;used.forEach(function(x){evW+=x.w;evL+=x.l});var evPw=evW+evL?evW/(evW+evL):0.5,crowd=Math.max(4,Math.ceil(TAG_CROWD*tot));
-  var poo={};A.L.forEach(function(x){if(x.pilots>=TAG_MIN&&x.conv<TAG_POO_CONV)poo[x.i]=(x.day2===0&&x.pilots>=crowd)?'Ultra Poo':'Poo'});
-  var msSet={};A.L.forEach(function(x){if(x.pilots>=TAG_MIN&&x.share>=TAG_MONSTER&&x.fwr!=null){var pp0=x.pilots<TAG_SMALL?TAG_PP_SMALL:TAG_PP;if((!poo[x.i]&&x.conv>=evConv+pp0)||(+(x.fwr*100).toFixed(1)<TAG_SHIT_WR*100&&x.conv<evConv))msSet[x.i]=1}});
+  var sd=isSD(),CL=sd?'Cash Prize Cutoff':'Day 2',N16=16;
+  var evW=0,evL=0;used.forEach(function(x){evW+=x.w;evL+=x.l});var evPw=evW+evL?evW/(evW+evL):0.5,crowd=sd?sdFloor(evConv,0.1,8):Math.max(4,Math.ceil(TAG_CROWD*tot)),pooMin=sd?sdFloor(evConv,0.25,6):TAG_MIN,pooLine=sd?0.5*evConv:TAG_POO_CONV;
+  if(sd){SDP.poo=pooMin;SDP.crowd=crowd}
+  /* far above / far below the event rate: RQ/RC = ±5pp (±10pp under 8 pilots); Showdown = ×1.5 / ×0.6 of the cash-cutoff baseline (×2.0 / ×0.4 under 8 pilots) */
+  var hiF=function(x,small){return sd?x.conv>=evConv*(small?2.0:1.5):x.conv>=evConv+(small?TAG_PP_SMALL:TAG_PP)},loF=function(x,small){return sd?x.conv<=evConv*(small?0.4:0.6):x.conv<=evConv-(small?TAG_PP_SMALL:TAG_PP)};
+  var poo={};A.L.forEach(function(x){if(x.pilots>=pooMin&&x.conv<pooLine)poo[x.i]=(x.day2===0&&x.pilots>=crowd)?'Ultra Poo':'Poo'});
+  var msSet={};A.L.forEach(function(x){if(x.pilots>=TAG_MIN&&x.share>=TAG_MONSTER&&x.fwr!=null){if((!poo[x.i]&&hiF(x,x.pilots<TAG_SMALL))||(+(x.fwr*100).toFixed(1)<TAG_SHIT_WR*100&&x.conv<evConv))msSet[x.i]=1}});
   var proxy=D.rankProxy?'<br><span class=muted>Ranks 9+ use the standings after the last reported round</span>':'';
   A.L.forEach(function(x){if(x.pilots<TAG_MIN)return;var i=x.i,small=x.pilots<TAG_SMALL,pp=small?TAG_PP_SMALL:TAG_PP,isPoo=!!poo[i],niche=x.share<TAG_NICHE;
-    var hiC=x.conv>=evConv+pp,loC=x.conv<=evConv-pp,rk=function(n){return x.pil.filter(function(p){return p[5]>0&&p[5]<=n}).length};
-    var t8=x.top8,t20=rk(TAG_T20),t50=rk(TAG_TOP),t64=HAS64?x.top64:rk(TAG_T64),pw=pwrAll(x);
-    var convTxt2='Day 2: '+pct(x.conv)+' ('+d2Txt(x)+') vs '+pct(evConv)+' event rate';
+    var hiC=hiF(x,small),loC=loF(x,small),rk=function(n){return x.pil.filter(function(p){return p[5]>0&&p[5]<=n}).length};
+    var t8=x.top8,t20=rk(sd?N16:TAG_T20),t50=rk(sd?N16:TAG_TOP),TN=sd?N16:TAG_T20,t64=HAS64?x.top64:rk(TAG_T64),pw=pwrAll(x);
+    var convTxt2=CL+': '+pct(x.conv)+' ('+d2Txt(x)+') vs '+pct(evConv)+' event rate';
     var isMonster=!isPoo&&x.share>=TAG_MONSTER&&hiC,isStaple=!isPoo&&!isMonster&&x.share>=TAG_STAPLE&&hiC,isShit=x.share>=TAG_MONSTER&&!isMonster&&x.fwr!=null&&+(x.fwr*100).toFixed(1)<TAG_SHIT_WR*100&&x.conv<evConv,won=x.pil.some(function(p){return p[5]===1}),closerA=x.day2>=TAG_CLOSER_D2&&t8>=2&&x.top8/x.day2>=TAG_CLOSER_X*evClose,closer=!isPoo&&(closerA||(t8>=1&&won));
     if(isMonster)add(i,'Meta Monster',shareTxt(x)+'<br>'+convTxt2);
     else if(isStaple)add(i,'Meta Staple',shareTxt(x)+'<br>'+convTxt2);
-    else if(!isPoo&&niche&&hiC&&x.day2>=TAG_SO_D2)add(i,'Secret OP',shareTxt(x)+'<br>'+convTxt2);
+    else if(!isPoo&&niche&&hiC&&x.day2>=(sd?2:TAG_SO_D2))add(i,'Secret OP',shareTxt(x)+'<br>'+convTxt2);
     var baitShare=x.share>=TAG_BAIT;
     if(baitShare&&loC)add(i,'Bait',shareTxt(x)+'<br>'+convTxt2);
-    else if(baitShare&&t64===0)add(i,'Bait',shareTxt(x)+'<br>No pilots in the top 64'+(HAS64?'':proxy));
-    else if(!isPoo&&niche&&loC&&(t20>=2||t8>=1))add(i,'Secret Sauce',shareTxt(x)+'<br>'+convTxt2+'<br>Top 20 finishes: '+t20+' · top 8s: '+t8+proxy);
-    else if(!isPoo&&x.share<=TAG_SS_LOW&&x.day2===1&&t8>=1&&x.conv>=evConv)add(i,'Secret Sauce',shareTxt(x)+'<br>'+convTxt2+'<br>Its only Day 2 pilot made the top 8'+proxy);
-    else if(niche&&loC&&t50>=1)add(i,'Pilot Dependant',shareTxt(x)+'<br>'+convTxt2+'<br>Top 50 finishes: '+t50+proxy);
+    else if(baitShare&&(sd?x.day2===0:t64===0))add(i,'Bait',shareTxt(x)+(sd?'<br>No pilots made the Cash Prize Cutoff ('+cashLbl()+')':'<br>No pilots in the top 64'+(HAS64?'':proxy)));
+    else if(!isPoo&&niche&&loC&&(t20>=2||t8>=1))add(i,'Secret Sauce',shareTxt(x)+'<br>'+convTxt2+'<br>Top '+TN+' finishes: '+t20+' · top 8s: '+t8+proxy);
+    else if(!isPoo&&x.share<=TAG_SS_LOW&&x.day2===1&&t8>=1&&x.conv>=evConv)add(i,'Secret Sauce',shareTxt(x)+'<br>'+convTxt2+'<br>Its only '+(sd?'cash':'Day 2')+' pilot made the top 8'+proxy);
+    else if(niche&&loC&&t50>=1)add(i,'Pilot Dependant',shareTxt(x)+'<br>'+convTxt2+'<br>Top '+(sd?N16:TAG_TOP)+' finishes: '+t50+proxy);
     if(isShit)add(i,'Meta Shitter',shareTxt(x)+'<br>Win % vs field: '+pct(x.fwr)+' ('+wld(x.fw,x.fl,x.fd)+')<br>'+convTxt2);
     else if(x.share>=TAG_OVER&&x.fwr!=null&&+(x.fwr*100).toFixed(1)<50&&!isStaple&&!isMonster&&!closer)add(i,'Overhyped',shareTxt(x)+'<br>Win % vs field: '+pct(x.fwr)+' ('+wld(x.fw,x.fl,x.fd)+')');
     var oth=topAll.filter(function(o){return o.i!==i}),conc=false,opp=[],W=0,Lo=0,Dr=0,pos=0,parts=[];
@@ -661,27 +725,27 @@ function tagInfo(A){if(A.tags)return A.tags;
       if(conc){var big=oth.filter(function(o){return o.share>=TAG_MONSTER});if(big.length)opp=big.slice(0,3);else{var cum=0;for(var q=0;q<Math.min(3,oth.length);q++){opp.push(oth[q]);cum+=oth[q].share;if(cum>=TAG_DOM_CORE)break}}}
       else opp=oth.slice(0,3)}
     opp.forEach(function(o){var w=A.W[i*NL+o.i],l=A.W[o.i*NL+i],d=A.Dr[i*NL+o.i];W+=w;Lo+=l;Dr+=d;if(w>l)pos++;parts.push(esc(LG[o.i].s)+' '+wld(w,l,d))});
-    var g=W+Lo+Dr,need=Math.ceil(opp.length/2);if(!isPoo&&x.day2>=1&&opp.length>0&&(conc||opp.length===3)&&g>=(opp.length===1?TAG_MP_G1:TAG_MP_G)&&W/g>=TAG_MP_WR&&pos>=need)add(i,'Meta Punisher',(conc?'Vs the dominant '+(opp.length===1?'legend':opp.length+' legends'):'Vs the 3 most-played')+': '+wld(W,Lo,Dr)+' · '+pct(W/g)+' over '+g+' games<br>'+parts.join(' · ')+'<br>'+x.day2+' Day 2 pilot'+(x.day2===1?'':'s'));
-    if(closer)add(i,'Closer',closerA?'Top 8s from Day 2: '+x.top8+' of '+x.day2+' ('+pct(x.top8/x.day2)+') vs '+pct(evClose)+' event rate':'Won the event · '+t8+' top 8'+(t8===1?'':'s')+proxy);
-    if(!isPoo&&x.day2>=TAG_CLOSER_D2&&t8===0&&hiC&&pw!=null&&pw>=evPw+TAG_GRIEF_WR)add(i,t20>=3?'So Close':'Griefer','Win %: '+pct(pw)+' ('+wld(x.w,x.l,x.d)+') vs '+pct(evPw)+' event average<br>'+convTxt2+'<br>No top 8 · '+t20+' top 20 finish'+(t20===1?'':'es')+proxy);
+    var g=W+Lo+Dr,need=Math.ceil(opp.length/2);if(!isPoo&&x.day2>=1&&opp.length>0&&(conc||opp.length===3)&&g>=(opp.length===1?(sd?10:TAG_MP_G1):(sd?15:TAG_MP_G))&&W/g>=TAG_MP_WR&&pos>=need)add(i,'Meta Punisher',(conc?'Vs the dominant '+(opp.length===1?'legend':opp.length+' legends'):'Vs the 3 most-played')+': '+wld(W,Lo,Dr)+' · '+pct(W/g)+' over '+g+' games<br>'+parts.join(' · ')+'<br>'+x.day2+(sd?' cash pilot':' Day 2 pilot')+(x.day2===1?'':'s'));
+    if(closer)add(i,'Closer',closerA?'Top 8s from '+(sd?'cash finishes':'Day 2')+': '+x.top8+' of '+x.day2+' ('+pct(x.top8/x.day2)+') vs '+pct(evClose)+' event rate':'Won the event · '+t8+' top 8'+(t8===1?'':'s')+proxy);
+    if(!isPoo&&x.day2>=TAG_CLOSER_D2&&t8===0&&hiC&&pw!=null&&pw>=evPw+TAG_GRIEF_WR)add(i,t20>=3?'So Close':'Griefer','Win %: '+pct(pw)+' ('+wld(x.w,x.l,x.d)+') vs '+pct(evPw)+' event average<br>'+convTxt2+'<br>No top 8 · '+t20+' top '+TN+' finish'+(t20===1?'':'es')+proxy);
     var dl=x.delta;if(dl!=null){if(dl>=TAG_SET_PP)add(i,'Rising','Play share '+pct(x.share)+', '+dl.toFixed(1)+' percentage points above its set average');else if(dl<=-TAG_SET_PP)add(i,'Fading','Play share '+pct(x.share)+', '+Math.abs(dl).toFixed(1)+' percentage points below its set average')}
-    var mt=x.w+x.l+x.d;if((mt>=TAG_GRIND_G||(x.pilots>=Math.ceil(TAG_GRIND_P*tot)&&mt>=TAG_GRIND_MIN))&&evDraw>0&&x.d/mt>=TAG_DRAW_X*evDraw)add(i,'Grinder','Draw rate: '+pct(x.d/mt)+' ('+x.d+' of '+mt+' matches) vs '+pct(evDraw)+' event average');
+    var mt=x.w+x.l+x.d;if((sd?mt>=45:(mt>=TAG_GRIND_G||(x.pilots>=Math.ceil(TAG_GRIND_P*tot)&&mt>=TAG_GRIND_MIN)))&&evDraw>0&&x.d/mt>=TAG_DRAW_X*evDraw)add(i,'Grinder','Draw rate: '+pct(x.d/mt)+' ('+x.d+' of '+mt+' matches) vs '+pct(evDraw)+' event average');
   });
   A.L.forEach(function(x){if(x.pilots<TAG_MIN||poo[x.i]||x.share>TAG_UNP_SHARE)return;var mt=x.w+x.l+x.d,pw=pwrAll(x);
-    if(mt<TAG_UNP_G||pw==null||x.day2<2||x.conv<evConv||pw<evPw+TAG_UNP_PP)return;
+    if(mt<(sd?18:TAG_UNP_G)||pw==null||x.day2<(sd?1:2)||x.conv<evConv||pw<evPw+TAG_UNP_PP)return;
     if((res[x.i]||[]).some(function(z){return ['Secret OP','Secret Sauce','Pilot Dependant','Meta Staple','Meta Monster','Meta Shitter','Bait','Overhyped','Griefer','So Close','Closer'].indexOf(z.tag)>=0}))return;
     var best=null;x.pil.forEach(function(p){if(!best||p[7]>best[7])best=p});if(x.w<=0||best[7]/x.w>TAG_UNP_ONE)return;
-    add(x.i,'Unproven',shareTxt(x)+'<br>Win %: '+pct(pw)+' ('+wld(x.w,x.l,x.d)+') vs '+pct(evPw)+' event average<br>Day 2: '+pct(x.conv)+' ('+d2Txt(x)+') vs '+pct(evConv)+' event rate<br>Best pilot has '+best[7]+' of its '+x.w+' wins, so no single player carries it')});
+    add(x.i,'Unproven',shareTxt(x)+'<br>Win %: '+pct(pw)+' ('+wld(x.w,x.l,x.d)+') vs '+pct(evPw)+' event average<br>'+CL+': '+pct(x.conv)+' ('+d2Txt(x)+') vs '+pct(evConv)+' event rate<br>Best pilot has '+best[7]+' of its '+x.w+' wins, so no single player carries it')});
   A.L.forEach(function(x){var k=poo[x.i];if(!k)return;var pw=pwrAll(x);
-    if(k==='Ultra Poo')add(x.i,'Ultra Poo',shareTxt(x)+', none made Day 2'+(pw!=null?'<br>Win %: '+pct(pw)+' ('+wld(x.w,x.l,x.d)+')':''));
-    else add(x.i,'Poo',shareTxt(x)+'<br>Day 2: '+pct(x.conv)+' ('+d2Txt(x)+')'+(pw!=null?'<br>Win %: '+pct(pw)+' ('+wld(x.w,x.l,x.d)+')':''))});
-  A.L.forEach(function(x){if(x.pilots>=TAG_MIN&&x.share>=TAG_MODERATE&&x.conv>=TAG_ANDY_CONV&&x.conv<evConv+TAG_PP&&!res[x.i])add(x.i,'Average Andy',shareTxt(x)+'<br>Day 2: '+pct(x.conv)+' ('+d2Txt(x)+') vs '+pct(evConv)+' event rate<br>Win %: '+(pwrAll(x)==null?'—':pct(pwrAll(x))))});
+    if(k==='Ultra Poo')add(x.i,'Ultra Poo',shareTxt(x)+', none made '+(sd?'the Cash Prize Cutoff':'Day 2')+(pw!=null?'<br>Win %: '+pct(pw)+' ('+wld(x.w,x.l,x.d)+')':''));
+    else add(x.i,'Poo',shareTxt(x)+'<br>'+CL+': '+pct(x.conv)+' ('+d2Txt(x)+')'+(pw!=null?'<br>Win %: '+pct(pw)+' ('+wld(x.w,x.l,x.d)+')':''))});
+  A.L.forEach(function(x){if(x.pilots>=TAG_MIN&&x.share>=TAG_MODERATE&&(sd?(x.conv>=0.5*evConv&&x.conv<1.5*evConv):(x.conv>=TAG_ANDY_CONV&&x.conv<evConv+TAG_PP))&&!res[x.i])add(x.i,'Average Andy',shareTxt(x)+'<br>'+CL+': '+pct(x.conv)+' ('+d2Txt(x)+') vs '+pct(evConv)+' event rate<br>Win %: '+(pwrAll(x)==null?'—':pct(pwrAll(x))))});
   var stp=A.L.filter(function(x){return (res[x.i]||[]).some(function(z){return z.tag==='Meta Staple'||z.tag==='Meta Monster'})}).map(function(x){return x.i}),ug=null;
   if(stp.length>=TAG_UG_N)Object.keys(poo).forEach(function(k){var i=+k,W=0,Lo=0,Dr=0,beat=0,parts=[];
     stp.forEach(function(s){if(s===i)return;var w=A.W[i*NL+s],l=A.W[s*NL+i],d=A.Dr[i*NL+s];W+=w;Lo+=l;Dr+=d;if(w>0)beat++;parts.push(esc(LG[s].s)+' '+wld(w,l,d))});
-    var g=W+Lo+Dr;if(beat>=TAG_UG_N&&g>=TAG_UG_G){var wr=W/g;if(!ug||wr>ug.wr||(wr===ug.wr&&g>ug.g))ug={i:i,wr:wr,g:g,W:W,L:Lo,D:Dr,beat:beat,parts:parts}}});
+    var g=W+Lo+Dr;if(beat>=TAG_UG_N&&g>=TAG_UG_G&&(!sd||W/g>=0.5)){var wr=W/g;if(!ug||wr>ug.wr||(wr===ug.wr&&g>ug.g))ug={i:i,wr:wr,g:g,W:W,L:Lo,D:Dr,beat:beat,parts:parts}}});
   if(ug)add(ug.i,'Secret Ugandan Meta???','Vs Meta Staples: '+wld(ug.W,ug.L,ug.D)+' · '+pct(ug.wr)+' over '+ug.g+' games, beat '+ug.beat+' of '+stp.length+'<br>'+ug.parts.join(' · '));
-  A.tags={by:res,ugStaples:stp.length,crowd:crowd,evPw:evPw,avgShare:avgShare,evConv:evConv,evClose:evClose,evDraw:evDraw};return A.tags}
+  A.tags={by:res,ugStaples:stp.length,crowd:crowd,sd:sd,pooMin:pooMin,evPw:evPw,avgShare:avgShare,evConv:evConv,evClose:evClose,evDraw:evDraw};return A.tags}
 function pillHTML(tag,tip){return '<span class="pill'+(tag==='Unproven'?' unp':tag==='Meta Monster'?' mon':tag==='Meta Staple'?' stp':'')+'" style="--tc:'+TAGCOL[tag]+';--tl:'+TAGDEEP[tag]+'"'+(tip?' data-tip="'+tip.replace(/"/g,'&quot;')+'"':'')+'>'+tag+'</span>'}
 function tagPills(A,i,max){var t=tagInfo(A).by[i];if(!t)return '';if(!max||t.length<=max)return t.map(function(z){return pillHTML(z.tag,z.tip)}).join('');
   var rest=t.slice(max);return t.slice(0,max).map(function(z){return pillHTML(z.tag,z.tip)}).join('')+'<span class="pill pmore" data-tip="'+rest.map(function(z){return z.tip}).join('<hr style=&quot;border:0;border-top:1px solid rgba(128,128,128,.3);margin:6px 0&quot;>').replace(/"/g,'&quot;')+'">+'+rest.length+'</span>'}
@@ -689,13 +753,14 @@ function tagPills(A,i,max){var t=tagInfo(A).by[i];if(!t)return '';if(!max||t.len
 // conversion = Day 2 qualifiers / pilots; counts shown as (made-missed)
 function cnt(x){return '<span class="cnt">('+x.day2+'-'+(x.pilots-x.day2)+')</span>'}
 function convTxt(x,d){return x.pilots?pct(x.conv,d)+' '+cnt(x):'—'}
-function convTip(x){return esc(LG[x.i].n)+': '+x.day2+' of '+x.pilots+' pilots made Day 2 ('+(x.pilots-x.day2)+' missed)'}
+function convTip(x){return esc(LG[x.i].n)+': '+x.day2+' of '+x.pilots+' pilots made '+(isSD()?'the Cash Prize Cutoff':'Day 2')+' ('+(x.pilots-x.day2)+' missed)'}
 
 // ---------- UI shell ----------
 if(D.__headless){window.RB_LAST={agg:agg,tagInfo:tagInfo,mirrorKings:mirrorKings,LG:LG,pwrAll:pwrAll,TAGS:TAGS};return}
 var TABS=[['dashboard','Dashboard'],['rankings','Legend Rankings'],['bestof','Best Of Decks'],['matchups','Matchups'],['matrix','Winrate Matrix'],['data','Data'],['about','About']];
 $('tabs').innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
 $('tabs').onclick=function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-t'))};
+if(stageSplit()){var dd0=$('da-d');dd0.options[1].text='Swiss';dd0.options[2].text='Top '+topCutN();dd0.parentNode.firstChild.textContent='Stage '}
 function go(t){if(!TABS.some(function(x){return x[0]===t}))t='dashboard';S.tab=t;
   [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
   [].forEach.call(document.querySelectorAll('.tab'),function(s){s.classList.toggle('on',s.id==='tab-'+t)});
@@ -710,10 +775,11 @@ var alpha=null;function fillLegendOpts(){var al=LG.map(function(l,i){return i}).
 fillLegendOpts();
 $('l1').onchange=function(){S.l1=+this.value;S.w1=LG[S.l1].n;save();render()};$('l2').onchange=function(){S.l2=+this.value;S.w2=LG[S.l2].n;save();render()};
 $('swap').onclick=function(){var t=S.l1;S.l1=S.l2;S.l2=t;t=S.w1;S.w1=S.w2;S.w2=t;save();render()};
-// ---------- matchup scopes: This Event / All <meta> / All Events ----------
+// ---------- matchup event picker: any ticked subset of events (presets This Event / This Meta / All Events) ----------
 /* Site only: events.js gives every event a metaKey/metaLabel; data/_matchup_scopes.js (built by build_html.write_matchup_scopes) merges every
-   loaded event. Clicking a scope swaps the dataset used by the Dashboard, Matchups and Winrate Matrix tabs (legend picks kept by name);
-   Rankings, Best Of, Data and About always show this event. A standalone single-event HTML has no RB_SITE, so the bar stays hidden. */
+   loaded event. Confirming a ticked set of events in the picker sums them on the fly and swaps the dataset used by the Dashboard, Matchups
+   and Winrate Matrix tabs (legend picks kept by name); only the current event alone uses its native data (with Metal Best Of crowns);
+   Rankings, Best Of, Data and About always show this event. A standalone single-event HTML has no RB_SITE, so the picker stays hidden. */
 var BASECTX={D:D,NL:NL,LG:LG,PL:PL,EVN:EVN,CACHE:CACHE,HAS64:HAS64},CTX=BASECTX,SCOPE='event',SCX={},MU_TABS={dashboard:1,matchups:1,matrix:1};
 function BASECTX_SLUG(){return BASECTX.D.slug}
 S.w1=LG[S.l1]?LG[S.l1].n:null;S.w2=LG[S.l2]?LG[S.l2].n:null;
@@ -723,41 +789,87 @@ function idxIn(n,def){if(n)for(var i=0;i<LG.length;i++)if(LG[i].n===n)return i;r
 function setCtx(c){if(c===CTX)return;CTX=c;D=c.D;NL=c.NL;LG=c.LG;PL=c.PL;EVN=c.EVN;CACHE=c.CACHE;HAS64=c.HAS64;
   var d1=0,d2=Math.min(1,NL-1);S.l1=idxIn(S.w1,d1);S.l2=idxIn(S.w2,S.l1===d2?d1:d2);fillLegendOpts()}
 function ctxFor(t){return (MU_TABS[t]&&SCOPE!=='event'&&SCX[SCOPE])?SCX[SCOPE]:BASECTX}
-function makeCtx(all,key){var sc=all.scopes[key];if(!sc)return null;var EI={},used={},lm={},legs=[];
-  sc.events.forEach(function(e,k){EI[e]=k});
+function makeCtx(all,slugs){var EI={},idx=[],used={},lm={},legs=[];
+  all.events.forEach(function(e,i){if(slugs.indexOf(e.slug)>=0)idx.push(i)});if(!idx.length)return null;
+  idx.forEach(function(e,k){EI[e]=k});
   all.m.forEach(function(r){if(EI[r[0]]!=null){if(r[4]>=0)used[r[4]]=1;if(r[6]>=0)used[r[6]]=1}});
   all.pilots.forEach(function(p){if(EI[p[0]]!=null&&p[2]>=0)used[p[2]]=1});
   all.legends.forEach(function(l,i){if(used[i]){lm[i]=legs.length;legs.push({n:l.n,s:l.s,url:l.url,img:l.img,set:l.set})}});
   var LX=function(i){return i>=0&&lm[i]!=null?lm[i]:-1};
   var m=[],pil=[];all.m.forEach(function(r){var e=EI[r[0]];if(e==null)return;var x=r.slice();x[0]=e;x[4]=LX(r[4]);x[6]=LX(r[6]);m.push(x)});
   all.pilots.forEach(function(p){var e=EI[p[0]];if(e==null)return;var x=p.slice();x[0]=e;x[2]=LX(p[2]);pil.push(x)});
-  var evs=sc.events.map(function(i){return all.events[i]});
-  var d={title:sc.label,slug:BASECTX.D.slug,events:evs,legends:legs,players:all.players,m:m,pilots:pil,site:{},decks:{},about:[],day1Rounds:null,eventType:'',scope:sc};
-  return {D:d,NL:legs.length,LG:legs,PL:all.players,EVN:evs.length,CACHE:{},HAS64:evs.every(function(e){return e.hasTop64}),scope:sc,key:key}}
-function scopeBtns(){if(!SI)return [];var b=[['event','This Event']];
-  if(SI.metaKey)b.push([SI.metaKey,'All '+SI.metaLabel+' ('+SI.metaCount+')']);b.push(['all','All Events ('+SI.allCount+')']);return b}
-function scopeNote(){if(SCOPE==='event'||!SCX[SCOPE])return '';var sc=SCX[SCOPE].scope;
-  return 'Combining <b>'+sc.eventCount+' event'+(sc.eventCount===1?'':'s')+'</b> · '+sc.matches.toLocaleString()+' matches · '+sc.pilots.toLocaleString()+' pilots: '+sc.eventNames.map(esc).join(', ')+
-    '<span class="muted"> · Day 1 / Day 2 = each event\'s own split · crowns hidden (metal pools are per event)</span>'}
-function scopeBar(busy){var bars=document.querySelectorAll('[data-scope-bar]'),btns=scopeBtns();
-  [].forEach.call(bars,function(el){if(!btns.length){el.hidden=true;el.innerHTML='';return}el.hidden=false;
-    el.innerHTML='<div class="sg" role="group" aria-label="Matchup data scope">'+btns.map(function(b){var on=b[0]===SCOPE;
-      return '<button type="button" data-scope="'+esc(b[0])+'" class="'+(on?'on':'')+(busy===b[0]?' busy':'')+'" aria-pressed="'+on+'">'+esc(b[1])+'</button>'}).join('')+'</div>'+
-      '<span class="sn" data-scope-note>'+(busy?'Loading combined data…':scopeNote())+'</span>';
-    el.onclick=function(ev){var t=ev.target.closest('button[data-scope]');if(t)setScope(t.getAttribute('data-scope'))}})}
-function setScope(k){if(k===SCOPE&&(k==='event'||SCX[k]))return;
-  if(k==='event'){SCOPE='event';render();return}
-  if(SCX[k]){SCOPE=k;render();return}
-  var bar=document.querySelector('[data-scope-bar]');scopeBar(k);
-  RB_SITE.loadScopes(function(all){if(!bar||!document.body.contains(bar))return;var c=makeCtx(all,k);if(!c){scopeBar();return}SCX[k]=c;SCOPE=k;render()})}
-window.RB_SCOPE={get:function(){return SCOPE},set:setScope,info:function(){return SI},ctx:function(){return CTX===BASECTX?null:CTX.scope},legends:function(){return [LG[S.l1]&&LG[S.l1].n,LG[S.l2]&&LG[S.l2].n]}};
+  var evs=idx.map(function(i){return all.events[i]});
+  var sc={label:selLabel(slugs),events:idx,eventCount:idx.length,eventNames:evs.map(function(e){return e.name}),eventSlugs:evs.map(function(e){return e.slug}),matches:m.length,pilots:pil.length};
+  var d={title:sc.label,slug:BASECTX.D.slug,events:evs,legends:legs,players:all.players,m:m,pilots:pil,site:{},decks:{},about:[],day1Rounds:null,eventType:'',sdAll:evs.every(function(e){return sdType(e.eventType)}),scope:sc};
+  return {D:d,NL:legs.length,LG:legs,PL:all.players,EVN:evs.length,CACHE:{},HAS64:evs.every(function(e){return e.hasTop64}),scope:sc,key:selKey(slugs)}}
+/* event picker state: SEL = applied event slugs (newest first), PEND = ticks while the panel is open, POPEN = panel open (shared by all 3 bars) */
+var SEL=SI?[SI.current]:[],PEND=null,POPEN=false,PBUSY=false;
+function evBySlug(s){if(SI)for(var i=0;i<SI.events.length;i++)if(SI.events[i].slug===s)return SI.events[i];return null}
+function normSel(a){var h={};(a||[]).forEach(function(s){h[s]=1});return SI?SI.events.filter(function(e){return h[e.slug]}).map(function(e){return e.slug}):[]}
+function selKey(a){return normSel(a).join(',')}
+function sameSet(a,b){return selKey(a)===selKey(b)}
+function isNative(a){a=normSel(a);return a.length===1&&a[0]===SI.current}
+function metaSlugs(k){for(var i=0;i<SI.metas.length;i++)if(SI.metas[i].key===k)return SI.metas[i].slugs.slice();return []}
+function allSlugs(){return SI.events.map(function(e){return e.slug})}
+function presetSel(p){return p==='event'?[SI.current]:p==='meta'?metaSlugs(SI.metaKey):allSlugs()}
+function selLabel(a){a=normSel(a);if(!a.length)return 'None';if(isNative(a))return 'This Event';
+  if(a.length===SI.events.length)return 'All Events ('+a.length+')';
+  for(var i=0;i<SI.metas.length;i++)if(sameSet(a,SI.metas[i].slugs))return 'All '+SI.metas[i].label+' ('+a.length+')';
+  if(a.length===1){var e=evBySlug(a[0]);return e?e.name:'1 selected'}return a.length+' selected'}
+function selSum(a){var r={m:0,p:0,n:0};normSel(a).forEach(function(s){var e=evBySlug(s);if(e){r.n++;r.m+=e.matches;r.p+=e.pilots}});return r}
+function scopeNote(){if(!SI||isNative(SEL))return '';if(PBUSY)return 'Loading combined data…';var t=selSum(SEL);
+  return (t.n>1?'Combining <b>'+t.n+' events</b>':'Showing <b>'+esc(selLabel(SEL))+'</b>')+' · '+t.m.toLocaleString()+' matches · '+t.p.toLocaleString()+' pilots'+
+    '<span class="muted"> · Day 1 / Day 2 = each event\'s own split'+(normSel(SEL).some(function(s){var e=evBySlug(s);return e&&sdType(e.eventType)})?' · Showdowns count their cash prize cutoff as conversion':'')+' · crowns hidden (metal pools are per event)</span>'}
+var PK_ICON='<svg class="pk-ic" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 3h12l-4.6 5.3V13l-2.8 1.4V8.3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+function pickerPanel(){var cur=SI.current;
+  return '<div class="pk-pan" role="group" aria-label="Choose events to include">'+
+    '<div class="pk-hd"><div class="pk-pre" role="group" aria-label="Quick select">'+[['event','This Event'],['meta','This Meta'],['all','All Events']].map(function(p){
+        return '<button type="button" class="pk-p" data-pre="'+p[0]+'">'+p[1]+'</button>'}).join('')+'</div>'+
+      '<span class="pk-hint" data-pk-hint hidden>Select at least 1 event</span><button type="button" class="pk-ok" data-pk-ok>Confirm</button></div>'+
+    '<div class="pk-lb">Metas</div><div class="pk-metas">'+SI.metas.map(function(mt){
+        return '<label class="pk-cb"><input type="checkbox" data-meta="'+esc(mt.key)+'"><span>'+esc(mt.label)+' <i>('+mt.slugs.length+')</i></span></label>'}).join('')+'</div>'+
+    '<div class="pk-lb">Events <span class="pk-cnt" data-pk-cnt></span></div><div class="pk-evs">'+SI.events.map(function(e){
+        return '<label class="pk-ev'+(e.slug===cur?' cur':'')+'"><input type="checkbox" data-ev="'+esc(e.slug)+'"><span class="pk-evt"><b>'+esc(e.name)+'</b>'+(e.slug===cur?'<em>current</em>':'')+
+          '<span class="pk-bd">'+esc(e.metaLabel)+'</span></span><span class="pk-dt">'+esc(e.date)+' · '+e.matches.toLocaleString()+' matches</span></label>'}).join('')+'</div></div>'}
+function syncPanel(){if(!POPEN||!PEND)return;var h={};PEND.forEach(function(s){h[s]=1});
+  [].forEach.call(document.querySelectorAll('[data-scope-bar] .pk-pan'),function(p){
+    [].forEach.call(p.querySelectorAll('input[data-ev]'),function(c){c.checked=!!h[c.getAttribute('data-ev')]});
+    [].forEach.call(p.querySelectorAll('input[data-meta]'),function(c){var ms=metaSlugs(c.getAttribute('data-meta')),n=ms.filter(function(s){return h[s]}).length;
+      c.checked=n>0&&n===ms.length;c.indeterminate=n>0&&n<ms.length});
+    [].forEach.call(p.querySelectorAll('button[data-pre]'),function(b){var on=PEND.length>0&&sameSet(PEND,presetSel(b.getAttribute('data-pre')));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    var ok=p.querySelector('[data-pk-ok]');ok.disabled=!PEND.length;p.querySelector('[data-pk-hint]').hidden=PEND.length>0;
+    p.querySelector('[data-pk-cnt]').textContent='('+PEND.length+' of '+SI.events.length+' ticked)'})}
+function scopeBar(){var bars=document.querySelectorAll('[data-scope-bar]');
+  [].forEach.call(bars,function(el){if(!SI||!SI.events||!SI.events.length){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+    el.innerHTML='<div class="pk-row"><button type="button" class="pk-tg'+(isNative(SEL)?'':' mix')+'" data-pk-toggle aria-expanded="'+POPEN+'">'+PK_ICON+'<span>Events:</span> <b data-pk-label>'+esc(selLabel(SEL))+
+      '</b><i class="pk-ch'+(POPEN?' up':'')+'">▾</i></button><span class="sn" data-scope-note>'+scopeNote()+'</span></div>'+(POPEN?pickerPanel():'');
+    el.onclick=function(ev){var t=ev.target.closest('button');if(!t||!el.contains(t))return;
+      if(t.hasAttribute('data-pk-toggle')){if(POPEN){POPEN=false;PEND=null}else{POPEN=true;PEND=SEL.slice()}scopeBar();syncPanel();return}
+      if(t.hasAttribute('data-pre')){PEND=normSel(presetSel(t.getAttribute('data-pre')));syncPanel();return}
+      if(t.hasAttribute('data-pk-ok')){if(PEND&&PEND.length)applySel(PEND)}};
+    el.onchange=function(ev){var c=ev.target;if(!PEND)return;var h={};PEND.forEach(function(s){h[s]=1});
+      if(c.hasAttribute('data-ev'))h[c.getAttribute('data-ev')]=c.checked;
+      else if(c.hasAttribute('data-meta'))metaSlugs(c.getAttribute('data-meta')).forEach(function(s){h[s]=c.checked});
+      PEND=normSel(Object.keys(h).filter(function(s){return h[s]}));syncPanel()}});
+  syncPanel()}
+function applySel(a){a=normSel(a);if(!a.length)return;SEL=a;POPEN=false;PEND=null;
+  if(isNative(a)){SCOPE='event';render();return}
+  var k=selKey(a);SCOPE=k;if(SCX[k]){render();return}
+  var bar=document.querySelector('[data-scope-bar]');PBUSY=true;scopeBar();
+  RB_SITE.loadScopes(function(all){PBUSY=false;if(!bar||!document.body.contains(bar))return;var c=makeCtx(all,a);
+    if(!c){SEL=[SI.current];SCOPE='event';render();return}SCX[k]=c;if(SCOPE===k)render()})}
+function setScope(k){if(!SI)return;if(Array.isArray(k))return applySel(k);
+  applySel(k==='event'?[SI.current]:k==='all'?allSlugs():k==='meta'?metaSlugs(SI.metaKey):metaSlugs(k))}
+window.RB_SCOPE={get:function(){return SCOPE},set:setScope,select:applySel,selection:function(){return SEL.slice()},label:function(){return selLabel(SEL)},info:function(){return SI},
+  ctx:function(){return CTX===BASECTX?null:CTX.scope},legends:function(){return [LG[S.l1]&&LG[S.l1].n,LG[S.l2]&&LG[S.l2].n]}};
 $('ming').onchange=function(){S.minG=Math.max(1,+this.value||1);save();render()};
 $('charts').addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('ming-copy')){S.minG=Math.max(1,+e.target.value||1);save();render()}});
 $('bo-mode').onclick=function(e){var b=e.target.closest('button');if(!b)return;S.boMode=b.getAttribute('data-m');renderBestOf();stick()};
 $('rk-tag').onchange=function(){renderRankings()};
 $('rk-tag').innerHTML+=TAGS.map(function(tg){return '<option>'+tg[0]+'</option>'}).join('');
-$('basis').innerHTML=BASES.map(function(b){return '<option>'+b+'</option>'}).join('');
-$('basis').onchange=function(){S.basis=this.value;S.sortCol=null;save();render()};
+$('basis').innerHTML=BASES.map(function(b){return '<option value="'+b+'">'+basisName(b)+'</option>'}).join('');
+$('basis').onchange=function(){S.basis=this.value;S.bset=1;S.sortCol=null;save();render()};
+if(SD0){$('minfg-l').hidden=false;$('minfg').onchange=function(){S.minFG=Math.max(1,+this.value||1);render()}}
 $('minp').onchange=function(){S.minP=Math.max(1,+this.value||1);save();render()};
 ['mu-q','mu-min','mu-mir'].forEach(function(id){$(id).oninput=function(){renderMatchups()}});
 $('mx-min').onchange=function(){S.minG=Math.max(1,+this.value||1);save();render()};$('mx-ord').onchange=function(){S.mxOrd=this.value;renderMatrix()};
@@ -787,7 +899,7 @@ function hl(A,i,side){var x=A.L[i],o=oppList(A,i),q=o.filter(function(z){return 
   var nm=function(z){return z?esc(LG[z.j].s)+' <span class="muted">'+pct(z.wr,0)+' · '+z.g+'g</span>':'<span class="muted">—</span>'};
   return '<h3><span class="'+side+'">'+esc(LG[i].s)+'</span> highlights</h3>'+(tagPills(A,i)?'<div class="hltags">'+tagPills(A,i)+'</div>':'')+
    row('Pilots',x.pilots+' <span class="muted">#'+x.popRank+' of '+NL+'</span>')+row('Record vs field',wld(x.fw,x.fl,x.fd)+' <span class="muted">'+pct(x.fwr,1)+'</span>')+
-   row('Day 2 conversion',convTxt(x,0))+row('Best finish',x.best?ord(x.best[5])+' <span class="muted">'+esc(PL[x.best[1]])+'</span>':'—')+
+   row(convLbl(),convTxt(x,0))+row('Best finish',x.best?ord(x.best[5])+' <span class="muted">'+esc(PL[x.best[1]])+'</span>':'—')+
    row('Best matchup',nm(best))+row('Toughest matchup',nm(worst))+row('Most played vs',most?esc(LG[most.j].s)+' <span class="muted">'+most.g+'g</span>':'—')}
 function cmpRow(label,a,b,fmt,higher,sa,sb){var ca='',cb='';if(a!=null&&b!=null&&a!==b){var aw=higher?a>b:a<b;ca=aw?'win1':'dim';cb=aw?'dim':'win2'}
   return '<tr><td class="'+ca+'">'+(a==null?'—':fmt(a))+(sa?' '+sa:'')+'</td><td class="m">'+label+'</td><td class="'+cb+'">'+(b==null?'—':fmt(b))+(sb?' '+sb:'')+'</td></tr>'}
@@ -801,8 +913,8 @@ function donut(v){var t=v[3];if(v.mir===undefined&&S.l1===S.l2&&t){var n=v[3],de
    '<div class="legend-k"><div><i style="background:var(--c1)"></i>'+esc(LG[S.l1].s)+' wins · '+v[0]+'</div><div><i style="background:var(--draw)"></i>Draws · '+v[1]+'</div><div><i style="background:var(--c2)"></i>'+esc(LG[S.l2].s)+' wins · '+v[2]+'</div></div></div>'}
 function dayCols(o){var mx=Math.max(1,o.d1[0],o.d1[1],o.d1[2],o.d2[0],o.d2[1],o.d2[2]),cols=['var(--c1)','var(--draw)','var(--c2)'],names=[LG[S.l1].s+' wins','Draws',LG[S.l2].s+' wins'];
   var g=function(d,lab){return '<div class="cgroup">'+[0,1,2].map(function(k){return '<div class="col" data-tip="'+lab+' · '+esc(names[k])+': '+d[k]+'" style="height:'+(d[k]/mx*100)+'%;background:'+cols[k]+'"><em>'+d[k]+'</em></div>'}).join('')+'</div>'};
-  return '<div class="cols" style="margin-top:22px">'+g(o.d1,'Day 1')+g(o.d2,'Day 2')+'</div><div class="clabels"><div>Day 1 · '+o.d1[3]+' matches</div><div>Day 2 · '+o.d2[3]+' matches</div></div>'}
-function pairBars(x1,x2){var mets=[['Win % vs field',x1.fwr,x2.fwr],['Day 2 conversion',x1.conv,x2.conv,cnt(x1),cnt(x2),convTip(x1),convTip(x2)],].concat(HAS64?[['Top 64 rate',x1.t64p,x2.t64p]]:[]).concat([['Play share',x1.share,x2.share]]);
+  return '<div class="cols" style="margin-top:22px">'+g(o.d1,splitLbl(1))+g(o.d2,splitLbl(2))+'</div><div class="clabels"><div>'+splitLbl(1)+' · '+o.d1[3]+' matches</div><div>'+splitLbl(2)+' · '+o.d2[3]+' matches</div></div>'}
+function pairBars(x1,x2){var mets=[['Win % vs field',x1.fwr,x2.fwr],[convLbl(),x1.conv,x2.conv,cnt(x1),cnt(x2),convTip(x1),convTip(x2)],].concat(HAS64?[['Top 64 rate',x1.t64p,x2.t64p]]:[]).concat([['Play share',x1.share,x2.share]]);
   return '<div class="pbars">'+mets.map(function(m){var mx=Math.max(m[1]||0,m[2]||0,m[0]==='Play share'?0.0001:0.5);var sc=m[0]==='Play share'?mx*1.15:1;
    return '<div><div class="pm">'+m[0]+'</div>'+[[m[1],'var(--c1)',m[3],m[5]],[m[2],'var(--c2)',m[4],m[6]]].map(function(z){return '<div class="pb"'+(z[3]?' data-tip="'+z[3]+'"':'')+'><div class="tr"><i style="width:'+((z[0]||0)/sc*100)+'%;background:'+z[1]+'"></i></div><b>'+pct(z[0],m[0]==='Play share'?1:0)+(z[2]?' '+z[2]:'')+'</b></div>'}).join('')+'</div>'}).join('')+'</div>'}
 function hbars(A,i,kind,color){var q=oppList(A,i).filter(function(z){return z.g>=S.minG});
@@ -817,15 +929,15 @@ function renderDash(){var A=agg(S.ev),a=S.l1,b=S.l2,x1=A.L[a],x2=A.L[b];
   $('l1').value=a;$('l2').value=b;$('ming').value=S.minG;
   $('art1').innerHTML=artHTML(a,'art');$('art2').innerHTML=artHTML(b,'art');
   var o=h2h(S.ev,a,b),mir=a===b;
-  $('tiles').innerHTML=tile('HEAD TO HEAD · OVERALL',o.t,mir)+'<div style="height:12px"></div>'+'<div class="t2">'+tile('DAY 1',o.d1,mir)+tile('DAY 2',o.d2,mir)+'</div>';
+  $('tiles').innerHTML=tile('HEAD TO HEAD · OVERALL',o.t,mir)+'<div style="height:12px"></div>'+'<div class="t2">'+tile(splitLbl(1).toUpperCase(),o.d1,mir)+tile(splitLbl(2).toUpperCase(),o.d2,mir)+'</div>';
   var v=o.t;$('verdict').innerHTML=mir?'Mirror match: always 50/50 <span class="muted" style="font-weight:500">· '+v[3]+' games, '+v[0]+' decisive, '+v[1]+' draw'+(v[1]===1?'':'s')+' · every win for one pilot is a loss for the other</span>':!v[3]?'<span class="muted">No matches between these legends yet</span>':v[0]>v[2]?'<span class="c1">'+esc(LG[a].s)+'</span> leads '+v[0]+' – '+v[2]:v[2]>v[0]?'<span class="c2">'+esc(LG[b].s)+'</span> leads '+v[2]+' – '+v[0]:'Dead even '+v[0]+' – '+v[2];
   var I=function(n){return String(n)},P1=function(n){return pct(n,1)},P0=function(n){return pct(n,0)};
   $('cmp').innerHTML=cmpRow('Pilots',x1.pilots,x2.pilots,I,true)+cmpRow('Play share',x1.share,x2.share,P1,true)+cmpRow('Win % vs field',x1.fwr,x2.fwr,P1,true)+'<tr><td>'+wld(x1.fw,x1.fl,x1.fd)+'</td><td class="m">W-L-D</td><td>'+wld(x2.fw,x2.fl,x2.fd)+'</td></tr>'+
-   cmpRow('Day 2 conversion',x1.conv,x2.conv,P1,true,cnt(x1),cnt(x2))+cmpRow('Avg points',x1.avg,x2.avg,function(n){return n.toFixed(2)},true)+(HAS64?cmpRow('Top 64',x1.top64,x2.top64,I,true):cmpRow('Top 8',x1.top8,x2.top8,I,true))+cmpRow('Best finish',x1.bestRank||null,x2.bestRank||null,function(n){return ord(n)},false);
+   cmpRow(convLbl(),x1.conv,x2.conv,P1,true,cnt(x1),cnt(x2))+cmpRow('Avg points',x1.avg,x2.avg,function(n){return n.toFixed(2)},true)+(HAS64?cmpRow('Top 64',x1.top64,x2.top64,I,true):cmpRow('Top 8',x1.top8,x2.top8,I,true))+cmpRow('Best finish',x1.bestRank||null,x2.bestRank||null,function(n){return ord(n)},false);
   $('hl1').innerHTML=hl(A,a,'c1');$('hl2').innerHTML=hl(A,b,'c2');
   var s1=esc(LG[a].s),s2=esc(LG[b].s);
   $('charts').innerHTML='<div class="card w4"><h3>Head to head</h3>'+donut(v)+'</div>'+
-   '<div class="card w4"><h3>By day</h3>'+dayCols(o)+'</div>'+
+   '<div class="card w4"><h3>'+(stageSplit()?'By stage':'By day')+'</h3>'+dayCols(o)+'</div>'+
    '<div class="card w4"><h3><span class="c1">'+s1+'</span> vs <span class="c2">'+s2+'</span> · against the field</h3>'+pairBars(x1,x2)+'</div>'+
    '<div class="card w3"><h3><span class="c1">'+s1+'</span> · best matchups'+mgCtl()+'</h3>'+hbars(A,a,'best','var(--c1)')+'</div>'+
    '<div class="card w3"><h3><span class="c1">'+s1+'</span> · toughest</h3>'+hbars(A,a,'worst','color-mix(in srgb,var(--c1) 55%,var(--panel2))')+'</div>'+
@@ -841,15 +953,15 @@ var RCOLS=[['#','c',null],['','c',null],['Legend','',function(x){return LG[x.i].
  ['Avg Pts','n',function(x){return x.avg}],['Best','n',function(x){return x.bp?x.bp[6]:null}],['Results','n',function(x){return x.w}],['Record vs field','n',function(x){return x.fw}],['Wins','n',function(x){return x.w}],
  ['Win %','n',function(x){return x.pwr}],['Win % vs field','n',function(x){return x.fwr}],['Day 2','n',function(x){return x.day2}],['Conversion','n',function(x){return x.conv}],['Top 64','n',function(x){return x.top64}],['Top 64 %','n',function(x){return x.t64p}],['Top 8','n',function(x){return x.top8}],
  ['Best finish','c',function(x){return x.bestRank?-x.bestRank:null}]];
-function renderRankings(){var A=agg(S.ev);$('basis').value=S.basis;$('minp').value=S.minP;$('basis-note').textContent=BASIS_NOTE[S.basis].replace('@D1',D.day1Rounds||8);
+function renderRankings(){var A=agg(S.ev);$('basis').value=S.basis;$('minp').value=S.minP;$('minfg').value=S.minFG;$('basis-note').textContent=(SD0&&SD_NOTE[S.basis]?SD_NOTE[S.basis]:BASIS_NOTE[S.basis]).replace('@D1',D.day1Rounds||8).replace('@CUT',cashLbl()).replace('@MG',S.minFG);
   var rows=ranked(A,S.basis,S.minP);
   if(S.sortCol!=null){var f=RCOLS[S.sortCol][2];rows=A.L.slice().sort(function(a,b){var va=f(a),vb=f(b);if(va==null&&vb==null)return a.i-b.i;if(va==null)return 1;if(vb==null)return -1;return (va<vb?-1:va>vb?1:0)*S.sortDir||a.i-b.i})}
   $('rk-lead').textContent=(S.ev>=0?D.events[S.ev].name:(EVN>1?'All events':D.title))+' · '+A.totalP.toLocaleString()+' pilots with a legend · click a column header to sort by it, or pick a ranking basis.';
   var useElig=['Conversion Rate','Win Rate','Avg Points'].indexOf(S.basis)>=0&&S.sortCol==null;
-  var h='<thead><tr>'+RCOLS.map(function(c,k){var ar=S.sortCol===k?' <span class="ar">'+(S.sortDir<0?'▼':'▲')+'</span>':'';return '<th class="'+c[1]+(c[2]?' s':'')+'" data-k="'+k+'"'+(RSHORT[c[0]]?' title="'+c[0]+'"':'')+'>'+(RSHORT[c[0]]||c[0])+ar+'</th>'}).join('')+'</tr></thead><tbody>';
+  var h='<thead><tr>'+RCOLS.map(function(c,k){var ar=S.sortCol===k?' <span class="ar">'+(S.sortDir<0?'▼':'▲')+'</span>':'';return '<th class="'+c[1]+(c[2]?' s':'')+'" data-k="'+k+'"'+(RSHORT[c[0]]?' title="'+c[0]+'"':'')+'>'+(c[0]==='Day 2'&&SD0?'Cash Prize Cutoff':(RSHORT[c[0]]||c[0]))+ar+'</th>'}).join('')+'</tr></thead><tbody>';
   var TF=$('rk-tag').value,TB=tagInfo(A).by;if(TF)rows=rows.filter(function(x){return TF==='*'?!!TB[x.i]:(TB[x.i]||[]).some(function(z){return z.tag===TF})});
   if(!rows.length)h+='<tr><td colspan="20" class="muted" style="padding:18px">No legends with this tag at this event.</td></tr>';
-  rows.forEach(function(x,k){var i=x.i,dim=useElig&&x.pilots<S.minP;
+  rows.forEach(function(x,k){var i=x.i,dim=useElig&&(x.pilots<S.minP||(S.basis==='Win Rate'&&SD0&&x.fm<S.minFG));
    h+='<tr class="'+(dim?'dim':'')+'"><td class="c"><span class="rk'+(k<3&&!dim?' top':'')+'">'+(k+1)+'</span></td><td class="c">'+artHTML(i,'thumb')+'</td><td><div class="lgc"><span class="mth">'+artHTML(i,'thumb')+'</span><div class="lgt"><span class="mrk">'+(k+1)+'</span><span class="lg lgf">'+lgNameHTML(i,false)+'</span><span class="lg lgs">'+lgNameHTML(i,true)+'</span><div class="mtags">'+tagPills(A,i)+'</div></div></div></td><td class="tags">'+tagPills(A,i)+'</td>'+
    '<td class="n">'+x.pilots+'</td><td class="n">'+pct(x.share)+'</td>'+
    '<td class="n '+(x.delta>0?'good':x.delta<0?'bad':'muted')+'">'+(x.delta==null?'<span class="muted">—</span>':(x.delta>0?'+':'')+x.delta.toFixed(1)+' pp')+'</td>'+
@@ -858,7 +970,7 @@ function renderRankings(){var A=agg(S.ev);$('basis').value=S.basis;$('minp').val
    '<td class="n">'+x.top64+'</td><td class="n">'+pct(x.t64p)+'</td><td class="n">'+(x.top8||'<span class="muted">0</span>')+'</td>'+
    '<td class="c">'+(x.bestRank?ord(x.bestRank):'—')+'</td></tr>'});
   $('rk').innerHTML=h+'</tbody>';
-  var TI=tagInfo(A);$('rk-key').innerHTML=TAGS.map(function(tg){return '<span>'+pillHTML(tg[0])+tg[1]+'</span>'}).join('');
+  var TI=tagInfo(A);$('rk-key').innerHTML=TAGS.map(function(tg){return '<span>'+pillHTML(tg[0])+tagDef(tg[0])+'</span>'}).join('');
   }
 $('rk').onclick=function(e){var th=e.target.closest('th.s');if(!th)return;var k=+th.getAttribute('data-k');if(S.sortCol===k)S.sortDir=-S.sortDir;else{S.sortCol=k;S.sortDir=RCOLS[k][1]===''?1:-1}renderRankings()};
 // ---------- best of ----------
@@ -880,7 +992,7 @@ function renderMirror(){var evs=S.ev>=0?[S.ev]:D.events.map(function(e,i){return
    return (evs.length>1?'<h3 style="margin:18px 0 8px">'+esc(D.events[ev].name)+'</h3>':'')+'<div class="tbl-wrap"><table class="t mkt"><thead><tr><th class="c">#</th><th></th><th>Legend</th><th>Pilot</th><th class="c">Mirror record</th><th>Event record</th><th>Decklist</th><th>Record vs each legend faced</th></tr></thead><tbody>'+
    K.map(function(s,k){var p=s.p,sp=s.spread.map(function(o){return '<span class="sp"><b>'+(o.l<0?'Unknown':esc(LG[o.l].s))+'</b> '+o.w+'-'+o.lo+(o.d?'-'+o.d:'')+'</span>'}).join(' ');
     return '<tr><td class="c"><span class="rk'+(k<3?' top':'')+'">'+(k+1)+'</span></td><td class="c">'+artHTML(s.leg,'thumb')+'</td><td class="lg">'+esc(LG[s.leg].n)+'</td><td class="mkp">'+esc(PL[s.pid])+'</td>'+
-     '<td class="c mkm"><b>'+wld(s.w,s.l,s.d)+'</b> <span class="muted">'+pct(s.wr,0)+'</span></td><td class="mko">'+wld(p[7],p[8],p[9])+' <span class="muted">· '+(p[5]>0?ord(p[5]):'—')+'</span> <span class="tag '+(p[3]?'yes">Day 2':'no">Day 1 only')+'</span></td><td class="mkl">'+link(s)+'</td><td class="mks">'+sp+'</td></tr>'}).join('')+'</tbody></table></div>'}).join('')+
+     '<td class="c mkm"><b>'+wld(s.w,s.l,s.d)+'</b> <span class="muted">'+pct(s.wr,0)+'</span></td><td class="mko">'+wld(p[7],p[8],p[9])+' <span class="muted">· '+(p[5]>0?ord(p[5]):'—')+'</span> <span class="tag '+(p[3]?'yes">'+(SD0?'Cash':'Day 2'):'no">'+(SD0?'Missed cash':'Day 1 only'))+'</span></td><td class="mkl">'+link(s)+'</td><td class="mks">'+sp+'</td></tr>'}).join('')+'</tbody></table></div>'}).join('')+
    '<p class="lead" style="margin-top:12px;font-size:12px">One pilot per legend: the best mirror-match record (wins ÷ mirror matches), needing 3+ mirror matches; ties go to more mirror wins, then the better event record. The last column is that pilot\'s own record against each legend they faced (W-L, with -D when there were draws). Decklists are riftdecks.com pages matched by pilot name; "No list available" means none was found for that pilot.</p>'}
 function renderBestOf(){var md=S.boMode==='mirror';[].forEach.call(document.querySelectorAll('#bo-mode button'),function(b){b.classList.toggle('on',b.getAttribute('data-m')===(md?'mirror':'best'))});
   $('bo').style.display=md?'none':'';$('mk').style.display=md?'':'none';
@@ -890,7 +1002,7 @@ function renderBestOf(){var md=S.boMode==='mirror';[].forEach.call(document.quer
   $('bo').innerHTML=evs.map(function(ev){var A=agg(ev);var rows=A.L.filter(function(x){return x.bestRank>0}).sort(function(a,b){return a.bestRank-b.bestRank||b.best[6]-a.best[6]||(a.second||99999)-(b.second||99999)});
    var link=function(p){var u=D.decks[ev+'|'+p[1]];return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">View list ↗</a>':'<span class="nolist">No list available</span>'};
    var fin=function(p){return p?'<b>'+ord(p[5])+'</b> '+esc(PL[p[1]])+' <span class="muted">('+rec(p)+')</span>':'<span class="muted">—</span>'};
-   return (evs.length>1?'<h3 style="margin:18px 0 8px">'+esc(D.events[ev].name)+'</h3>':'')+'<div class="tbl-wrap"><table class="t"><thead><tr><th class="c">#</th><th></th><th>Legend</th><th class="c">Best</th><th>Pilot</th><th class="c">Record</th><th class="c">Day 2</th><th>Decklist</th><th>2nd best finish</th><th>Decklist</th><th>3rd best finish</th><th>Decklist</th></tr></thead><tbody>'+
+   return (evs.length>1?'<h3 style="margin:18px 0 8px">'+esc(D.events[ev].name)+'</h3>':'')+'<div class="tbl-wrap"><table class="t"><thead><tr><th class="c">#</th><th></th><th>Legend</th><th class="c">Best</th><th>Pilot</th><th class="c">Record</th><th class="c">'+(SD0?'Cash':'Day 2')+'</th><th>Decklist</th><th>2nd best finish</th><th>Decklist</th><th>3rd best finish</th><th>Decklist</th></tr></thead><tbody>'+
    rows.map(function(x,k){var r=x.pil.filter(function(p){return p[5]>0}),p=r[0];return '<tr><td class="c"><span class="rk'+(k<3?' top':'')+'">'+(k+1)+'</span></td><td class="c">'+artHTML(x.i,'thumb')+'</td><td class="lg">'+esc(LG[x.i].n)+'</td><td class="c"><b>'+ord(p[5])+'</b></td><td>'+esc(PL[p[1]])+'</td><td class="c">'+rec(p)+'</td><td class="c"><span class="tag '+(p[3]?'yes">Yes':'no">No')+'</span></td><td>'+link(p)+'</td><td>'+fin(r[1])+'</td><td>'+(r[1]?link(r[1]):'')+'</td><td>'+fin(r[2])+'</td><td>'+(r[2]?link(r[2]):'')+'</td></tr>'}).join('')+'</tbody></table></div>'}).join('')+
    '<p class="lead" style="margin-top:12px;font-size:12px">Placements are final standings (top 8 decided by the top cut). Decklists are riftdecks.com pages matched to the pilot by name; "No list available" means riftdecks has no list for that pilot at this event.</p>'}
 // ---------- matchups ----------
@@ -935,7 +1047,10 @@ function renderAbout(){var e=D.events.map(function(x){return '<li><b>'+esc(x.nam
   $('about').innerHTML='<div class="h1">About &amp; sources</div><p class="lead">Generated '+esc(D.generated)+'.</p>'+
   '<div class="card"><h3>Events</h3><ul>'+e+'</ul></div>'+
   '<div class="card"><h3>Build notes</h3><ul>'+D.about.map(function(a){return '<li>'+esc(a.replace(/^EVENT [^:]+:[^:]*?: /,function(m){return m}))+'</li>'}).join('')+'</ul></div>'+
-  '<div class="card"><h3>Definitions</h3><ul><li>Day 1 = rounds 1–'+(D.day1Rounds||8)+'; Day 2 = later Swiss rounds plus the top cut.</li><li>Head-to-head and matchup win % = wins / (wins + losses + draws). Mirror matches count once.</li><li>"Vs field" figures exclude mirrors and opponents with no legend recorded (Unknown).</li><li>Rankings columns follow the yomis-place Legends table; Win % there = pilots\' match wins / (wins + losses), only for legends with 10+ pilots.</li><li>Small samples: matchups under the min games are greyed in the matrix and faded in charts.</li></ul></div>'+
+  '<div class="card"><h3>Definitions</h3><ul>'+(SD0?(stageSplit()?'<li>Swiss = rounds 1–'+(D.day1Rounds||8)+'; Top '+topCutN()+' = the single-elimination top cut (no Day 2 Swiss cut at this event).</li>':'<li>Day 1 = rounds 1–'+(D.day1Rounds||8)+'; Day 2 = later Swiss rounds plus the top cut.</li>')+
+    '<li>Cash Prize Cutoff = finished inside the '+esc(cashLbl())+' of the final standings'+(D.cash&&D.cash.verified?(D.cash.source?' (organiser payout table: <a href="'+esc(D.cash.source)+'" target="_blank" rel="noopener">source ↗</a>)':''):' (<b>unverified</b> fallback until the payout table is confirmed)')+'. Conversion = pilots inside the cash prize cutoff / pilots on the legend; this replaces Day 2 at Showdowns.</li>'+
+    '<li>Showdown tags compare each legend to the event\'s cash-cutoff baseline ('+pct(tagInfo(agg(-1)).evConv)+'): far above = 1.5× baseline, far below = 0.6× (2.0× / 0.4× under 8 pilots); Poo needs '+tagInfo(agg(-1)).pooMin+'+ pilots and Ultra Poo '+tagInfo(agg(-1)).crowd+'+ pilots with 0 cash finishes.</li>'+
+    '<li>Legend Rankings default to Win Rate vs Field with 8+ games vs the field (Min pilots 1).</li>':'<li>Day 1 = rounds 1–'+(D.day1Rounds||8)+'; Day 2 = later Swiss rounds plus the top cut.</li>')+'<li>Head-to-head and matchup win % = wins / (wins + losses + draws). Mirror matches count once.</li><li>"Vs field" figures exclude mirrors and opponents with no legend recorded (Unknown).</li><li>Rankings columns follow the yomis-place Legends table; Win % there = pilots\' match wins / (wins + losses), only for legends with 10+ pilots.</li><li>Small samples: matchups under the min games are greyed in the matrix and faded in charts.</li></ul></div>'+
   '<div class="card"><h3>Sources</h3><ul><li>Match results, standings and legend stats: '+(D.events.some(function(x){return x.provider&&x.provider!=='rift.yomis-place.de'})?D.events.filter(function(x){return x.provider}).map(function(x){return '<a href="'+esc(x.source)+'" target="_blank" rel="noopener">'+esc(x.provider)+'</a>'}).join(', ')+' (round-by-round pairings and standings from the official UVS / playriftbound event data)':'<a href="https://rift.yomis-place.de" target="_blank" rel="noopener">rift.yomis-place.de</a>')+'</li><li>Decklists: <a href="https://riftdecks.com" target="_blank" rel="noopener">riftdecks.com</a></li><li>Card art: official Riftbound card images (cmsassets.rgpub.io), embedded as small copies so they work offline.</li></ul></div>'}
 // ---------- render ----------
 function render(){var t=S.tab;setCtx(ctxFor(t));scopeBar();if(t==='dashboard')renderDash();else if(t==='rankings')renderRankings();else if(t==='bestof')renderBestOf();else if(t==='matchups')renderMatchups();else if(t==='matrix')renderMatrix();else if(t==='data')renderData();else renderAbout()}
@@ -1245,13 +1360,18 @@ function Globe(){
 (function(){
 var EVS=(window.RIFTBOUND_EVENTS||[]).slice(),REG={},WAIT={},SNAP=document.body.innerHTML,ctl=null,cur=null,K=window.RB_HOMEKIT||{};
 window.__rbRegisterEvent=function(slug,data){REG[slug]=data;var w=WAIT[slug]||[];delete WAIT[slug];w.forEach(function(f){f(data)})};
-/* matchup scopes: data/_matchup_scopes.js (window.RIFTBOUND_SCOPES_FILE) is loaded on the first scope click and kept for the visit */
+/* matchup scopes: data/_matchup_scopes.js (window.RIFTBOUND_SCOPES_FILE) is loaded the first time the event picker combines events and kept for the visit */
 var SCOPES=null,SWAIT=[];
 window.__rbRegisterScopes=function(d){SCOPES=d;var w=SWAIT;SWAIT=[];w.forEach(function(f){f(d)})};
 function scopeInfo(slug){var e=bySlug(slug);if(!e||!window.RIFTBOUND_SCOPES_FILE)return null;
-  var same=e.metaKey?EVS.filter(function(x){return x.metaKey===e.metaKey}):[];
-  return {metaKey:e.metaKey||null,metaLabel:e.metaLabel||null,metaCount:same.length,metaNames:same.map(function(x){return x.shortName||x.title}),
-          allCount:EVS.length,allNames:EVS.map(function(x){return x.shortName||x.title})}}
+  /* event picker: every event in events.js (newest first) + one bucket per meta (ordered by its newest event); built from events.js alone so
+     the picker opens instantly; the per-event match data (data/_matchup_scopes.js) is only fetched when a combined selection is confirmed */
+  var evs=EVS.map(function(x){return {slug:x.slug,name:x.shortName||x.title,title:x.title,metaKey:x.metaKey||'unknown',metaLabel:x.metaLabel||x.metaKey||'Other',
+    date:x.dateLabel||x.date||'',dateSort:x.dateSort||'',matches:x.matches||0,pilots:x.pilots||0,eventType:x.eventType||''}});
+  evs.sort(function(a,b){return a.dateSort<b.dateSort?1:a.dateSort>b.dateSort?-1:0});
+  var metas=[],mi={};evs.forEach(function(x){if(mi[x.metaKey]==null){mi[x.metaKey]=metas.length;metas.push({key:x.metaKey,label:x.metaLabel,slugs:[]})}metas[mi[x.metaKey]].slugs.push(x.slug)});
+  var same=e.metaKey?EVS.filter(function(x){return x.metaKey===e.metaKey}):[e];
+  return {current:slug,events:evs,metas:metas,metaKey:e.metaKey||'unknown',metaLabel:e.metaLabel||null,metaCount:same.length,allCount:EVS.length}}
 function loadScopes(cb){if(SCOPES)return cb(SCOPES);SWAIT.push(cb);if(SWAIT.length>1)return;
   var s=document.createElement('script');s.src=window.RIFTBOUND_SCOPES_FILE;s.async=true;
   s.onerror=function(){SWAIT=[];alert('Could not load the combined matchup data ('+window.RIFTBOUND_SCOPES_FILE+')')};document.head.appendChild(s)}

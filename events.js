@@ -14,7 +14,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 28,
     "winner": "ASC A Turtle",
     "winnerLegend": "Kennen, Heart of the Tempest",
-    "dataFile": "data/continental-north-america.js?v=20261217172921",
+    "dataFile": "data/continental-north-america.js?v=20261217181804",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -104,7 +104,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 28,
     "winner": "ASC Evansrhim",
     "winnerLegend": "Kennen, Heart of the Tempest",
-    "dataFile": "data/continental-europe.js?v=20261217172959",
+    "dataFile": "data/continental-europe.js?v=20261217181841",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -194,7 +194,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 36,
     "winner": "Soul",
     "winnerLegend": "Diana, Scorn of the Moon",
-    "dataFile": "data/melbourne-showdown.js?v=20261217172959",
+    "dataFile": "data/melbourne-showdown.js?v=20261217181841",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -214,6 +214,14 @@ window.RIFTBOUND_EVENTS = [
     "winnerImg": "assets/legends/diana-scorn-of-the-moon.webp",
     "featured": [
       {
+        "legend": "Kennen, Heart of the Tempest",
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "tag": "Secret OP",
+        "neon": "#c77dff",
+        "deep": "#6d28d9"
+      },
+      {
         "legend": "Riven, The Exile",
         "short": "Riven",
         "img": "assets/legends/riven-the-exile.webp",
@@ -228,14 +236,6 @@ window.RIFTBOUND_EVENTS = [
         "tag": "Closer",
         "neon": "#00ffc3",
         "deep": "#0f766e"
-      },
-      {
-        "legend": "Lillia, Bashful Bloom",
-        "short": "Lillia",
-        "img": "assets/legends/lillia-bashful-bloom.webp",
-        "tag": "Overhyped",
-        "neon": "#ff8a00",
-        "deep": "#c2410c"
       }
     ],
     "top": [
@@ -264,9 +264,9 @@ window.RIFTBOUND_EVENTS = [
       "<b>Most played</b> Riven 8.4% · Lillia 8.4% · Seraphine 5.4%",
       "<b>Winner</b> Soul (Diana)",
       "<b>Best win rate vs the field</b> Kennen 68.7% (8 pilots)",
+      "<b>Secret OP</b> Kennen",
       "<b>Meta Punisher</b> Riven",
       "<b>Closer</b> Diana",
-      "<b>Overhyped</b> Lillia",
       "<b>Mirror King</b> his sion, Riven 2-0-1"
     ],
     "summary": "Riven led the field at 8.4%; Soul won it with Diana. Kennen had the best win rate vs the field (68.7% from 8 pilots)."
@@ -284,7 +284,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 40,
     "winner": "EDG Rico1997",
     "winnerLegend": "Irelia, Blade Dancer",
-    "dataFile": "data/sydney.js?v=20261217172840",
+    "dataFile": "data/sydney.js?v=20261217181724",
     "set": "Unleashed",
     "postBans": null,
     "banNote": null,
@@ -418,4 +418,4 @@ window.RIFTBOUND_SETS = [
     "light": "#be123c"
   }
 ];
-window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261217172959";
+window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261217181841";
