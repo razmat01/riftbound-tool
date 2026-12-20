@@ -17,7 +17,7 @@ header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:
 #evbtn .evn{overflow:hidden;text-overflow:ellipsis;min-width:0}#evbtn .chev{flex:none;width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 #evbtn[aria-expanded=true] .chev{transform:translateY(1px) rotate(-135deg)}
 @media (min-width:761px){.brand:has(#evbtn){flex:none}#evbtn{max-width:none}#evbtn .evn{overflow:visible}}
-#evmenu{position:fixed;z-index:60;min-width:320px;max-width:min(420px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:6px;display:none}
+#evmenu{position:fixed;z-index:60;min-width:320px;max-width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 84px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:6px;display:none}
 #evmenu.open{display:block}#evmenu .evh{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px 4px}
 #evmenu button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:9px 10px 9px 12px;border-radius:7px;border-left:3px solid transparent}
 #evmenu button:hover,#evmenu button:focus-visible{background:var(--panel2)}#evmenu button.on{border-left-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--panel))}
@@ -634,8 +634,8 @@ a.evc.tier-gold .bd span.pc{background:rgba(255,210,100,.18);border-color:rgba(2
 </main>
 <div id="tip"></div>
 <script>const D=null;</script>
-<script src="events.js?v=20261218082443"></script>
-<script src="upcoming.js?v=20261218082443"></script>
+<script src="events.js?v=20261221095223"></script>
+<script src="upcoming.js?v=20261221095223"></script>
 <script>
 function RB_APP(D){
 "use strict";

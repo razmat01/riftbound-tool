@@ -819,6 +819,96 @@ window.RIFTBOUND_EVENTS = [
     "startUtc": "2026-10-23T23:00:00.000Z"
   },
   {
+    "slug": "los-angeles",
+    "shortName": "LA Regional",
+    "title": "Regional Qualifier: Los Angeles",
+    "date": "Sat, Sep 26, 2026",
+    "dateSort": "2026-09-26",
+    "location": "Los Angeles · 1201 S Figueroa St, Los Angeles, CA 90015, USA",
+    "city": "Los Angeles, USA",
+    "pilots": 1962,
+    "matches": 6813,
+    "legends": 44,
+    "winner": "DSG Prismaticism",
+    "winnerLegend": "Rengar, Pridestalker",
+    "dataFile": "data/los-angeles.js?v=20261221095223",
+    "set": "Vendetta",
+    "postBans": null,
+    "banNote": null,
+    "eventType": "Regional Qualifier",
+    "metalSets": [
+      "Spiritforged",
+      "Unleashed",
+      "Vendetta"
+    ],
+    "metalSource": "https://playriftbound.com/en-us/news/organizedplay/all-eyes-on-los-angeles/",
+    "region": "North America",
+    "lat": 34.0403,
+    "lon": -118.2696,
+    "dateLabel": "Sep 25–27, 2026",
+    "metaKey": "vendetta",
+    "metaLabel": "Vendetta",
+    "winnerImg": "assets/legends/rengar-pridestalker.webp",
+    "featured": [
+      {
+        "legend": "Irelia, Blade Dancer",
+        "short": "Irelia",
+        "img": "assets/legends/irelia-blade-dancer.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Kennen, Heart of the Tempest",
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Ornn, Fire Below the Mountain",
+        "short": "Ornn",
+        "img": "assets/legends/ornn-fire-below-the-mountain.webp",
+        "tag": "Secret OP",
+        "neon": "#c77dff",
+        "deep": "#6d28d9"
+      }
+    ],
+    "top": [
+      {
+        "short": "Irelia",
+        "img": "assets/legends/irelia-blade-dancer.webp",
+        "share": 0.0984
+      },
+      {
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "share": 0.0841
+      },
+      {
+        "short": "Jayce",
+        "img": "assets/legends/jayce-defender-of-tomorrow.webp",
+        "share": 0.078
+      },
+      {
+        "short": "LeBlanc",
+        "img": "assets/legends/leblanc-deceiver.webp",
+        "share": 0.0759
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Irelia 9.8% · Kennen 8.4% · Jayce 7.8%",
+      "<b>Winner</b> DSG Prismaticism (Rengar)",
+      "<b>Best win rate vs the field</b> Kennen 62.9% (165 pilots)",
+      "<b>Meta Staple</b> Irelia",
+      "<b>Meta Staple</b> Kennen",
+      "<b>Secret OP</b> Ornn",
+      "<b>Mirror King</b> Arya, Kennen 4-0"
+    ],
+    "summary": "Irelia led the field at 9.8%; DSG Prismaticism won it with Rengar. Kennen had the best win rate vs the field (62.9% from 165 pilots)."
+  },
+  {
     "slug": "sydney",
     "shortName": "Sydney Regional",
     "title": "Regional Qualifier: Sydney",
@@ -965,4 +1055,4 @@ window.RIFTBOUND_SETS = [
     "light": "#be123c"
   }
 ];
-window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261218082443";
+window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261221095223";
