@@ -999,6 +999,96 @@ window.RIFTBOUND_EVENTS = [
     "summary": "Kennen led the field at 11.5%; Gorica won it with Akali."
   },
   {
+    "slug": "barcelona",
+    "shortName": "Barcelona Regional",
+    "title": "Regional Qualifier: Barcelona",
+    "date": "Sat, Aug 22, 2026",
+    "dateSort": "2026-08-22",
+    "location": "Barcelona · Av. de la Reina Maria Cristina, s/n, Sants-Montjuïc, 08004 Barcelona, Spain",
+    "city": "Barcelona, Spain",
+    "pilots": 2133,
+    "matches": 7501,
+    "legends": 41,
+    "winner": "MICE TheManLand",
+    "winnerLegend": "Ornn, Fire Below the Mountain",
+    "dataFile": "data/barcelona.js?v=20261221161822",
+    "set": "Vendetta",
+    "postBans": null,
+    "banNote": null,
+    "eventType": "Regional Qualifier",
+    "metalSets": [
+      "Spiritforged",
+      "Unleashed",
+      "Vendetta"
+    ],
+    "metalSource": "https://playriftbound.com/en-us/news/organizedplay/all-eyes-on-barcelona/",
+    "region": "Europe",
+    "lat": 41.3739,
+    "lon": 2.1511,
+    "dateLabel": "Aug 21–23, 2026",
+    "metaKey": "vendetta",
+    "metaLabel": "Vendetta",
+    "winnerImg": "assets/legends/ornn-fire-below-the-mountain.webp",
+    "featured": [
+      {
+        "legend": "Kennen, Heart of the Tempest",
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Master Yi, Wuju Bladesman",
+        "short": "Master Yi (Bladesman)",
+        "img": "assets/legends/master-yi-wuju-bladesman.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Azir, Emperor of the Sands",
+        "short": "Azir",
+        "img": "assets/legends/azir-emperor-of-the-sands.webp",
+        "tag": "Secret OP",
+        "neon": "#c77dff",
+        "deep": "#6d28d9"
+      }
+    ],
+    "top": [
+      {
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "share": 0.1266
+      },
+      {
+        "short": "Master Yi (Bladesman)",
+        "img": "assets/legends/master-yi-wuju-bladesman.webp",
+        "share": 0.0933
+      },
+      {
+        "short": "Irelia",
+        "img": "assets/legends/irelia-blade-dancer.webp",
+        "share": 0.0774
+      },
+      {
+        "short": "Rek'Sai",
+        "img": "assets/legends/rek-sai-void-burrower.webp",
+        "share": 0.0511
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Kennen 12.7% · Master Yi (Bladesman) 9.3% · Irelia 7.7%",
+      "<b>Winner</b> MICE TheManLand (Ornn)",
+      "<b>Best win rate vs the field</b> Kennen 60.6% (270 pilots)",
+      "<b>Meta Staple</b> Kennen",
+      "<b>Meta Staple</b> Master Yi (Bladesman)",
+      "<b>Secret OP</b> Azir",
+      "<b>Mirror King</b> DSG Prismaticism, Rengar 3-0"
+    ],
+    "summary": "Kennen led the field at 12.7%; MICE TheManLand won it with Ornn."
+  },
+  {
     "slug": "sydney",
     "shortName": "Sydney Regional",
     "title": "Regional Qualifier: Sydney",
@@ -1145,4 +1235,4 @@ window.RIFTBOUND_SETS = [
     "light": "#be123c"
   }
 ];
-window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261221110508";
+window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261221161822";
