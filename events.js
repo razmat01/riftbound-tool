@@ -909,6 +909,96 @@ window.RIFTBOUND_EVENTS = [
     "summary": "Irelia led the field at 9.8%; DSG Prismaticism won it with Rengar. Kennen had the best win rate vs the field (62.9% from 165 pilots)."
   },
   {
+    "slug": "singapore",
+    "shortName": "Singapore Regional",
+    "title": "Regional Qualifier: Singapore",
+    "date": "Sat, Sep 5, 2026",
+    "dateSort": "2026-09-05",
+    "location": "Singapore · 1 Expo Dr, Singapore 486150",
+    "city": "Singapore",
+    "pilots": 1893,
+    "matches": 6813,
+    "legends": 43,
+    "winner": "Gorica",
+    "winnerLegend": "Akali, Rogue Assassin",
+    "dataFile": "data/singapore.js?v=20261221110508",
+    "set": "Vendetta",
+    "postBans": null,
+    "banNote": null,
+    "eventType": "Regional Qualifier",
+    "metalSets": [
+      "Spiritforged",
+      "Unleashed",
+      "Vendetta"
+    ],
+    "metalSource": "https://playriftbound.com/en-us/news/organizedplay/all-eyes-on-singapore/",
+    "region": "APAC",
+    "lat": 1.3347,
+    "lon": 103.9615,
+    "dateLabel": "Sep 4–6, 2026",
+    "metaKey": "vendetta",
+    "metaLabel": "Vendetta",
+    "winnerImg": "assets/legends/akali-rogue-assassin.webp",
+    "featured": [
+      {
+        "legend": "Kennen, Heart of the Tempest",
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Azir, Emperor of the Sands",
+        "short": "Azir",
+        "img": "assets/legends/azir-emperor-of-the-sands.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Jayce, Defender of Tomorrow",
+        "short": "Jayce",
+        "img": "assets/legends/jayce-defender-of-tomorrow.webp",
+        "tag": "Secret OP",
+        "neon": "#c77dff",
+        "deep": "#6d28d9"
+      }
+    ],
+    "top": [
+      {
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "share": 0.1152
+      },
+      {
+        "short": "Irelia",
+        "img": "assets/legends/irelia-blade-dancer.webp",
+        "share": 0.0755
+      },
+      {
+        "short": "Master Yi (Bladesman)",
+        "img": "assets/legends/master-yi-wuju-bladesman.webp",
+        "share": 0.0655
+      },
+      {
+        "short": "Rengar",
+        "img": "assets/legends/rengar-pridestalker.webp",
+        "share": 0.0618
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Kennen 11.5% · Irelia 7.6% · Master Yi (Bladesman) 6.6%",
+      "<b>Winner</b> Gorica (Akali)",
+      "<b>Best win rate vs the field</b> Kennen 60.0% (218 pilots)",
+      "<b>Meta Staple</b> Kennen",
+      "<b>Meta Staple</b> Azir",
+      "<b>Secret OP</b> Jayce",
+      "<b>Mirror King</b> Prohell, Kennen 3-0"
+    ],
+    "summary": "Kennen led the field at 11.5%; Gorica won it with Akali."
+  },
+  {
     "slug": "sydney",
     "shortName": "Sydney Regional",
     "title": "Regional Qualifier: Sydney",
@@ -1055,4 +1145,4 @@ window.RIFTBOUND_SETS = [
     "light": "#be123c"
   }
 ];
-window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261221095223";
+window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261221110508";

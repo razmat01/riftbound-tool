@@ -39,7 +39,7 @@ main{max-width:1680px;margin:0 auto;padding:22px 24px 60px}
 .card h3{margin:0 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .card h3 .c1{color:var(--c1)}.card h3 .c2{color:var(--c2)}
 .bar-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 14px}
-.bar-tools label{color:var(--muted);font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center}
+.bar-tools label{color:var(--muted);font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center}.bar-tools label[hidden]{display:none}
 .h1{font-size:20px;font-weight:700;margin:0 0 4px}.lead{color:var(--muted);margin:0 0 16px;font-size:13px}
 .pill{display:inline-block;vertical-align:middle;margin:1px 3px 1px 0;padding:0 5px;border-radius:10px;font:700 9.5px/15px var(--font);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;text-shadow:none;text-align:left;background:var(--tc);color:#0b0b12;border:1px solid color-mix(in srgb,var(--tc) 65%,#000);cursor:default}
 [data-theme=dark] .pill{box-shadow:0 0 3px color-mix(in srgb,var(--tc) 35%,transparent)}
@@ -51,6 +51,9 @@ main{max-width:1680px;margin:0 auto;padding:22px 24px 60px}
 [data-theme=light] .pill.stp{background:linear-gradient(90deg,#b45309 0%,#a16207 55%,#854d0e 100%);color:#fff;border-color:#713f12;box-shadow:0 1px 2px rgba(113,63,18,.45),inset 0 1px 0 rgba(255,255,255,.28)}
 [data-theme] .pill.mon{background:linear-gradient(100deg,#fff200 0%,#ffb000 28%,#ff3b5c 62%,#ff0a6c 100%) 0 0/220% 100%;color:#0b0b12;font-weight:800;border:1px solid #fff;box-shadow:0 0 0 1px rgba(255,59,92,.65),0 0 7px #ff9d00,0 0 14px rgba(255,10,108,.6),inset 0 1px 0 rgba(255,255,255,.6);animation:monshine 3.2s ease-in-out infinite alternate}
 [data-theme=light] .pill.mon{background:linear-gradient(100deg,#b45309 0%,#c2410c 30%,#be123c 65%,#7f1d1d 100%) 0 0/220% 100%;color:#fff;border-color:#450a0a;box-shadow:0 0 0 1px rgba(190,18,60,.5),0 2px 5px rgba(190,18,60,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+[data-theme] .pill.win{background:linear-gradient(95deg,#fff3a1 0%,#ffd700 45%,#f59e0b 100%);color:#0b0b12;font-weight:800;border:1px solid #fff8c4;box-shadow:0 0 5px rgba(255,215,0,.6),inset 0 1px 0 rgba(255,255,255,.65)}
+[data-theme=light] .pill.win{background:linear-gradient(95deg,#d97706 0%,#b45309 55%,#92400e 100%);color:#fff;border-color:#78350f;box-shadow:0 1px 3px rgba(146,64,14,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.pill.win svg{width:9px;height:9px;vertical-align:-1px;margin-right:2px;fill:currentColor}
 @keyframes monshine{from{background-position:0 0}to{background-position:100% 0}}
 @media (prefers-reduced-motion:reduce){[data-theme] .pill.mon{animation:none}}
 .pill.pmore{--tc:#2a3142;--tl:#e5e7eb;color:var(--txt);border-color:var(--line);box-shadow:none}
@@ -634,8 +637,8 @@ a.evc.tier-gold .bd span.pc{background:rgba(255,210,100,.18);border-color:rgba(2
 </main>
 <div id="tip"></div>
 <script>const D=null;</script>
-<script src="events.js?v=20261221095223"></script>
-<script src="upcoming.js?v=20261221095223"></script>
+<script src="events.js?v=20261221110508"></script>
+<script src="upcoming.js?v=20261221110508"></script>
 <script>
 function RB_APP(D){
 "use strict";
@@ -658,18 +661,18 @@ function splitLbl(k){return stageSplit()?(k===1?'Swiss':'Top '+topCutN()):'Day '
 function convLbl(){return isSD()?'Cash Cutoff conversion':'Day 2 conversion'}
 var SD0=isSD();
 var HAS64=D.pilots.some(function(p){return p[10]});
-var BASES=['Conversion Rate','Win Rate','Best Of','Most Played','Avg Points'].concat(HAS64?['Top 64']:[]);
+var BASES=['Most Played','Conversion Rate','Win Rate','Best Of','Avg Points'].concat(HAS64?['Top 64']:[]);
 function basisName(b){return SD0&&b==='Win Rate'?'Win Rate vs Field':b}
 if(!HAS64){var sty=document.createElement('style');sty.textContent='#rk th:nth-child(17),#rk td:nth-child(17),#rk th:nth-child(18),#rk td:nth-child(18){display:none}';document.head.appendChild(sty)}
 var BASIS_NOTE={'Conversion Rate':'Share of the legend\'s pilots who made Day 2 (18+ points after round @D1). Brackets show (made-missed) pilots.','Win Rate':'Match win % vs other legends (W / (W+L+D)); mirrors and Unknown opponents excluded.','Best Of':'Best final placing; ties broken by that pilot\'s points, then the legend\'s 2nd-best finish.','Most Played':'Number of pilots on the legend.','Avg Points':'Mean match points per pilot (3 per win incl. byes, 1 per draw).','Top 64':'Pilots in the top 64 after round 13, then Top 8, then pilots.'};
 var SD_NOTE={'Conversion Rate':'Share of the legend\'s pilots who finished inside the cash prize cutoff (@CUT). Brackets show (made-missed) pilots.','Win Rate':'Match win % vs other legends (W / (W+L+D)); mirrors and Unknown opponents excluded. Legends need @MG+ games vs the field to rank (Min games); fewer sit below.'};
 var q=new URLSearchParams(location.search);
-var S={boMode:'best',ev:-1,l1:0,l2:Math.min(1,NL-1),minG:(/Championship|Continental/i.test(D.eventType||'')?1:5),basis:SD0?'Win Rate':'Conversion Rate',minP:1,minFG:SD0?8:0,bset:0,tab:'dashboard',sortCol:null,sortDir:-1,daN:300,mxOrd:'play'};
+var S={boMode:'best',ev:-1,l1:0,l2:Math.min(1,NL-1),minG:(/Championship|Continental/i.test(D.eventType||'')?1:5),basis:'Most Played',minP:1,minFG:SD0?8:0,bset:0,tab:'dashboard',sortCol:null,sortDir:-1,daN:300,mxOrd:'play'};
 function lgIdx(v){if(v==null)return -1;var n=v.toLowerCase();for(var i=0;i<NL;i++)if(LG[i].n.toLowerCase()===n||LG[i].s.toLowerCase()===n)return i;for(i=0;i<NL;i++)if(LG[i].n.toLowerCase().indexOf(n)===0)return i;return -1}
-try{var st=JSON.parse(localStorage.getItem('rb-state-'+D.slug)||'{}');['l1','l2'].concat(!SD0||st.bset?['basis']:[]).forEach(function(k){if(st[k]!=null)S[k]=st[k]});if(SD0&&st.bset)S.bset=1}catch(e){}
+try{var st=JSON.parse(localStorage.getItem('rb-state-'+D.slug)||'{}');['l1','l2'].concat(st.bset===2?['basis']:[]).forEach(function(k){if(st[k]!=null)S[k]=st[k]});if(st.bset===2)S.bset=2}catch(e){}
 if(S.l1>=NL)S.l1=0;if(S.l2>=NL)S.l2=Math.min(1,NL-1);
 if(lgIdx(q.get('l1'))>=0)S.l1=lgIdx(q.get('l1'));if(lgIdx(q.get('l2'))>=0)S.l2=lgIdx(q.get('l2'));if(q.get('basis')&&BASES.indexOf(q.get('basis'))>=0)S.basis=q.get('basis');
-function save(){try{var b1=S.l1,b2=S.l2;if(typeof BASECTX!=='undefined'&&BASECTX&&CTX!==BASECTX){b1=baseIdx(LG[S.l1]&&LG[S.l1].n,-1);b2=baseIdx(LG[S.l2]&&LG[S.l2].n,-1);var o=JSON.parse(localStorage.getItem('rb-state-'+D.slug)||'{}');if(b1<0)b1=o.l1==null?0:o.l1;if(b2<0)b2=o.l2==null?1:o.l2}localStorage.setItem('rb-state-'+D.slug,JSON.stringify(SD0?{l1:b1,l2:b2,basis:S.basis,bset:S.bset}:{l1:b1,l2:b2,basis:S.basis}))}catch(e){}}
+function save(){try{var b1=S.l1,b2=S.l2;if(typeof BASECTX!=='undefined'&&BASECTX&&CTX!==BASECTX){b1=baseIdx(LG[S.l1]&&LG[S.l1].n,-1);b2=baseIdx(LG[S.l2]&&LG[S.l2].n,-1);var o=JSON.parse(localStorage.getItem('rb-state-'+D.slug)||'{}');if(b1<0)b1=o.l1==null?0:o.l1;if(b2<0)b2=o.l2==null?1:o.l2}localStorage.setItem('rb-state-'+D.slug,JSON.stringify({l1:b1,l2:b2,basis:S.basis,bset:S.bset}))}catch(e){}}
 // ---------- art ----------
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function initials(i){var b=LG[i].n.split(',')[0].replace(/[^A-Za-z' ]/g,'').split(/\s+/).filter(Boolean);return ((b[0]||'?')[0]+(b[1]?b[1][0]:(b[0]||'?')[1]||'')).toUpperCase()}
@@ -720,6 +723,7 @@ function rec(p){return p?wld(p[7],p[8],p[9]):''}
 
 // ---------- archetype tags (computed per event from the data; a legend can have several) ----------
 var TAGS=[
+ ['Winner','Won the event (1st place finish)','#ffd700','#92400e'],
  ['Secret OP','Niche, but converts to Day 2 far above the event rate','#c77dff','#6d28d9'],
  ['Meta Monster','At least 15% of the field and converts to Day 2 far above the event rate','#ff9d00','#b45309'],
  ['Meta Staple','Well played and converts to Day 2 far above the event rate','#ffe600','#a16207'],
@@ -772,6 +776,7 @@ function tagInfo(A){if(A.tags)return A.tags;
   var evConv=tot?d2/tot:0,evClose=d2?t8/d2:0,evDraw=mm?dd/mm:0,res={};
   var topAll=used.slice().sort(function(a,b){return b.pilots-a.pilots||a.i-b.i});
   function add(i,tag,why){(res[i]=res[i]||[]).push({tag:tag,tip:'<b>'+tag+'</b> · <span class=muted>'+tagDef(tag)+'</span><div class=tipd>'+why+'</div>'})}
+  A.L.forEach(function(x){var wp=x.pil.filter(function(p){return p[5]===1});if(!wp.length)return;var who=wp.map(function(p){var en=(EVN>1&&D.events[p[0]])?' · '+esc(D.events[p[0]].name):'';return '<b>'+esc(PL[p[1]])+'</b> ('+wld(p[7],p[8],p[9])+')'+en}).join('<br>');add(x.i,'Winner','1st place finish'+(wp.length>1?' ('+wp.length+' events)':'')+'<br>'+who)});
   var shareTxt=function(x){return x.pilots+' pilots · '+pct(x.share)+' of the field'},d2Txt=function(x){return x.day2+' of '+x.pilots};
   var sd=isSD(),CL=sd?'Cash Prize Cutoff':'Day 2',N16=16;
   var evW=0,evL=0;used.forEach(function(x){evW+=x.w;evL+=x.l});var evPw=evW+evL?evW/(evW+evL):0.5,crowd=sd?sdFloor(evConv,0.1,8):Math.max(4,Math.ceil(TAG_CROWD*tot)),pooMin=sd?sdFloor(evConv,0.25,6):TAG_MIN,pooLine=sd?0.5*evConv:TAG_POO_CONV;
@@ -823,7 +828,7 @@ function tagInfo(A){if(A.tags)return A.tags;
     var g=W+Lo+Dr;if(beat>=TAG_UG_N&&g>=TAG_UG_G&&(!sd||W/g>=0.5)){var wr=W/g;if(!ug||wr>ug.wr||(wr===ug.wr&&g>ug.g))ug={i:i,wr:wr,g:g,W:W,L:Lo,D:Dr,beat:beat,parts:parts}}});
   if(ug)add(ug.i,'Secret Ugandan Meta???','Vs Meta Staples: '+wld(ug.W,ug.L,ug.D)+' · '+pct(ug.wr)+' over '+ug.g+' games, beat '+ug.beat+' of '+stp.length+'<br>'+ug.parts.join(' · '));
   A.tags={by:res,ugStaples:stp.length,crowd:crowd,sd:sd,pooMin:pooMin,evPw:evPw,avgShare:avgShare,evConv:evConv,evClose:evClose,evDraw:evDraw};return A.tags}
-function pillHTML(tag,tip){return '<span class="pill'+(tag==='Unproven'?' unp':tag==='Meta Monster'?' mon':tag==='Meta Staple'?' stp':'')+'" style="--tc:'+TAGCOL[tag]+';--tl:'+TAGDEEP[tag]+'"'+(tip?' data-tip="'+tip.replace(/"/g,'&quot;')+'"':'')+'>'+tag+'</span>'}
+function pillHTML(tag,tip){return '<span class="pill'+(tag==='Winner'?' win':tag==='Unproven'?' unp':tag==='Meta Monster'?' mon':tag==='Meta Staple'?' stp':'')+'" style="--tc:'+TAGCOL[tag]+';--tl:'+TAGDEEP[tag]+'"'+(tip?' data-tip="'+tip.replace(/"/g,'&quot;')+'"':'')+'>'+(tag==='Winner'?'<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2h8v2h2v2.5c0 1.6-1.1 2.9-2.6 3.3-.5 1-1.3 1.7-2.4 2V13h2.5v1.5h-7V13H7v-1.2c-1.1-.3-1.9-1-2.4-2C3.1 9.4 2 8.1 2 6.5V4h2V2zm-1 3.5V6.5c0 .9.5 1.6 1.3 1.9-.2-.6-.3-1.2-.3-1.9V5.5H3zm10 0h-1V6.5c0 .7-.1 1.3-.3 1.9.8-.3 1.3-1 1.3-1.9V5.5z"/></svg>':'')+tag+'</span>'}
 function tagPills(A,i,max){var t=tagInfo(A).by[i];if(!t)return '';if(!max||t.length<=max)return t.map(function(z){return pillHTML(z.tag,z.tip)}).join('');
   var rest=t.slice(max);return t.slice(0,max).map(function(z){return pillHTML(z.tag,z.tip)}).join('')+'<span class="pill pmore" data-tip="'+rest.map(function(z){return z.tip}).join('<hr style=&quot;border:0;border-top:1px solid rgba(128,128,128,.3);margin:6px 0&quot;>').replace(/"/g,'&quot;')+'">+'+rest.length+'</span>'}
 
@@ -945,7 +950,7 @@ $('bo-mode').onclick=function(e){var b=e.target.closest('button');if(!b)return;S
 $('rk-tag').onchange=function(){renderRankings()};
 $('rk-tag').innerHTML+=TAGS.map(function(tg){return '<option>'+tg[0]+'</option>'}).join('');
 $('basis').innerHTML=BASES.map(function(b){return '<option value="'+b+'">'+basisName(b)+'</option>'}).join('');
-$('basis').onchange=function(){S.basis=this.value;S.bset=1;S.sortCol=null;save();render()};
+$('basis').onchange=function(){S.basis=this.value;S.bset=2;S.sortCol=null;save();render()};
 if(SD0){$('minfg-l').hidden=false;$('minfg').onchange=function(){S.minFG=Math.max(1,+this.value||1);render()}}
 $('minp').onchange=function(){S.minP=Math.max(1,+this.value||1);save();render()};
 ['mu-q','mu-min','mu-mir'].forEach(function(id){$(id).oninput=function(){renderMatchups()}});
@@ -1127,7 +1132,7 @@ function renderAbout(){var e=D.events.map(function(x){return '<li><b>'+esc(x.nam
   '<div class="card"><h3>Definitions</h3><ul>'+(SD0?(stageSplit()?'<li>Swiss = rounds 1–'+(D.day1Rounds||8)+'; Top '+topCutN()+' = the single-elimination top cut (no Day 2 Swiss cut at this event).</li>':'<li>Day 1 = rounds 1–'+(D.day1Rounds||8)+'; Day 2 = later Swiss rounds plus the top cut.</li>')+
     '<li>Cash Prize Cutoff = finished inside the '+esc(cashLbl())+' of the final standings'+(D.cash&&D.cash.verified?(D.cash.source?' (organiser payout table: <a href="'+esc(D.cash.source)+'" target="_blank" rel="noopener">source ↗</a>)':''):' (<b>unverified</b> fallback until the payout table is confirmed)')+'. Conversion = pilots inside the cash prize cutoff / pilots on the legend; this replaces Day 2 at Showdowns.</li>'+
     '<li>Showdown tags compare each legend to the event\'s cash-cutoff baseline ('+pct(tagInfo(agg(-1)).evConv)+'): far above = 1.5× baseline, far below = 0.6× (2.0× / 0.4× under 8 pilots); Poo needs '+tagInfo(agg(-1)).pooMin+'+ pilots and Ultra Poo '+tagInfo(agg(-1)).crowd+'+ pilots with 0 cash finishes.</li>'+
-    '<li>Legend Rankings default to Win Rate vs Field with 8+ games vs the field (Min pilots 1).</li>':'<li>Day 1 = rounds 1–'+(D.day1Rounds||8)+'; Day 2 = later Swiss rounds plus the top cut.</li>')+'<li>Head-to-head and matchup win % = wins / (wins + losses + draws). Mirror matches count once.</li><li>"Vs field" figures exclude mirrors and opponents with no legend recorded (Unknown).</li><li>Rankings columns follow the yomis-place Legends table; Win % there = pilots\' match wins / (wins + losses), only for legends with 10+ pilots.</li><li>Small samples: matchups under the min games are greyed in the matrix and faded in charts.</li></ul></div>'+
+    '<li>Legend Rankings default to Most Played (player count); Win Rate vs Field uses 8+ games vs the field (Min pilots 1).</li>':'<li>Day 1 = rounds 1–'+(D.day1Rounds||8)+'; Day 2 = later Swiss rounds plus the top cut.</li>')+'<li>Head-to-head and matchup win % = wins / (wins + losses + draws). Mirror matches count once.</li><li>"Vs field" figures exclude mirrors and opponents with no legend recorded (Unknown).</li><li>Rankings columns follow the yomis-place Legends table; Win % there = pilots\' match wins / (wins + losses), only for legends with 10+ pilots.</li><li>Small samples: matchups under the min games are greyed in the matrix and faded in charts.</li></ul></div>'+
   '<div class="card"><h3>Sources</h3><ul><li>Match results, standings and legend stats: '+(D.events.some(function(x){return x.provider&&x.provider!=='rift.yomis-place.de'})?D.events.filter(function(x){return x.provider}).map(function(x){return '<a href="'+esc(x.source)+'" target="_blank" rel="noopener">'+esc(x.provider)+'</a>'}).join(', ')+' (round-by-round pairings and standings from the official UVS / playriftbound event data)':'<a href="https://rift.yomis-place.de" target="_blank" rel="noopener">rift.yomis-place.de</a>')+'</li><li>Decklists: <a href="https://riftdecks.com" target="_blank" rel="noopener">riftdecks.com</a></li><li>Card art: official Riftbound card images (cmsassets.rgpub.io), embedded as small copies so they work offline.</li></ul></div>'}
 // ---------- render ----------
 function render(){var t=S.tab;setCtx(ctxFor(t));scopeBar();if(t==='dashboard')renderDash();else if(t==='rankings')renderRankings();else if(t==='bestof')renderBestOf();else if(t==='matchups')renderMatchups();else if(t==='matrix')renderMatrix();else if(t==='data')renderData();else renderAbout()}
