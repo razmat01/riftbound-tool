@@ -102,6 +102,14 @@ table.t td i,#tip i,.cmp td i,.hl span i,.verdict i{font-style:normal;font-size:
 .pk-evt em{font-style:normal;font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
 .pk-bd{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px;background:var(--panel);white-space:nowrap}
 .pk-dt{font-size:11px;color:var(--muted);white-space:nowrap;margin-left:auto}
+/* unreleased-event greying (visual only: boxes stay ticked and clickable) */
+.pk-ev.unrel,.pk-cb.unrel{background:color-mix(in srgb,var(--panel2) 55%,var(--bg));filter:grayscale(1)}
+.pk-ev.unrel .pk-evt b,.pk-cb.unrel>span{color:var(--faint);font-weight:500}
+.pk-ev.unrel .pk-bd,.pk-ev.unrel .pk-dt,.pk-ev.unrel .pk-evt em,.pk-cb.unrel i{color:var(--faint);opacity:.8}
+.pk-ev.unrel input[type=checkbox],.pk-cb.unrel input[type=checkbox]{opacity:.6}
+.pk-ev.unrel:hover{background:var(--hover)}
+[data-theme=light] .pk-ev.unrel,[data-theme=light] .pk-cb.unrel{background:#e6e9ef}
+[data-theme=light] .pk-ev.unrel .pk-evt b,[data-theme=light] .pk-cb.unrel>span{color:#8b93a3}
 .side{display:flex;flex-direction:column;gap:12px}
 .side .lsel{width:100%;font-weight:700;font-size:14px;padding:9px 10px}
 .s1 .lsel{border-color:color-mix(in srgb,var(--c1) 55%,var(--line))}.s2 .lsel{border-color:color-mix(in srgb,var(--c2) 55%,var(--line))}
@@ -581,6 +589,15 @@ a.evc.tier-gold .bd span.pc{background:rgba(255,210,100,.18);border-color:rgba(2
 @media (max-width:760px){.evc .bd span.pc{padding:4px 10px 5px;font-size:12.5px}.evc .bd span.pc b{font-size:18px}}
 @media (min-width:1101px) and (max-width:1500px){.evc .in{padding-right:12px}}
 @media (max-width:420px){.evc .bd{gap:4px}.evc .bd span{padding-left:6px;padding-right:6px}.evc .bd span.pc{padding-left:7px;padding-right:7px;gap:4px}}
+/* 'Current Meta' tag directly under the set logo in the banner of every event played in the current meta (same rule as the globe toggle) */
+.evc .sp .spl{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%;min-width:0}
+.evc .cmtag{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:100%;padding:4px 8px;border-radius:999px;white-space:nowrap;
+  font:800 10px/1 var(--font);letter-spacing:.07em;text-transform:uppercase;color:#ffe9a6;
+  background:linear-gradient(180deg,rgba(255,200,60,.30),rgba(255,180,30,.16));border:1px solid #ffd45c;
+  box-shadow:0 0 0 1px rgba(255,212,92,.22),0 0 14px 1px rgba(255,200,60,.38),inset 0 1px 0 rgba(255,240,190,.25)}
+[data-theme=light] .evc .cmtag{color:#5c3600;background:linear-gradient(180deg,#fff1bf,#ffe08a);border-color:#d98a00;
+  box-shadow:0 0 0 1px rgba(217,138,0,.18),0 2px 8px rgba(217,138,0,.30),inset 0 1px 0 #fffbe8}
+@media (max-width:760px){.evc .sp .spl{align-items:flex-start;gap:5px}.evc .cmtag{padding:3px 7px;font-size:9.5px}}
 </style>
 </head>
 <body>
@@ -637,8 +654,8 @@ a.evc.tier-gold .bd span.pc{background:rgba(255,210,100,.18);border-color:rgba(2
 </main>
 <div id="tip"></div>
 <script>const D=null;</script>
-<script src="events.js?v=20261221161822"></script>
-<script src="upcoming.js?v=20261221161822"></script>
+<script src="events.js?v=20261222083628"></script>
+<script src="upcoming.js?v=20261222083628"></script>
 <script>
 function RB_APP(D){
 "use strict";
@@ -920,7 +937,29 @@ function syncPanel(){if(!POPEN||!PEND)return;var h={};PEND.forEach(function(s){h
       c.checked=n>0&&n===ms.length;c.indeterminate=n>0&&n<ms.length});
     [].forEach.call(p.querySelectorAll('button[data-pre]'),function(b){var on=PEND.length>0&&sameSet(PEND,presetSel(b.getAttribute('data-pre')));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
     var ok=p.querySelector('[data-pk-ok]');ok.disabled=!PEND.length;p.querySelector('[data-pk-hint]').hidden=PEND.length>0;
-    p.querySelector('[data-pk-cnt]').textContent='('+PEND.length+' of '+SI.events.length+' ticked)'})}
+    p.querySelector('[data-pk-cnt]').textContent='('+PEND.length+' of '+SI.events.length+' ticked)'});markUnreleased()}
+/* Unreleased-event greying: on the Dashboard head-to-head, grey (never untick / disable) picker events whose set came out
+   before the newest release set among the two selected legends. Matchups / Matrix have no selected legend, so nothing is greyed there. */
+var SET_RANK={'origins':0,'proving grounds':0,'spiritforged':1,'unleashed':2,'vendetta':3,'radiance':4};
+function legSetRank(l){if(!l||!l.set)return null;var r=SET_RANK[String(l.set).trim().toLowerCase()];return r==null?null:r}
+function evSetRank(e){if(!e)return null;var k=String(e.metaKey||'').toLowerCase();
+  if(k.indexOf('radiance')===0)return 4;if(k.indexOf('vendetta')===0)return 3;if(k.indexOf('unleashed')===0)return 2;
+  if(k.indexOf('spiritforged')===0)return 1;if(k.indexOf('origins')===0||k.indexOf('proving')===0)return 0;return null}
+function evSetName(e){var r=evSetRank(e);return ['Origins','Spiritforged','Unleashed','Vendetta','Radiance'][r]||(e&&e.metaLabel)||''}
+function unrelBasis(){if(!SI||S.tab!=='dashboard')return null;var best=null;
+  [LG[S.l1],LG[S.l2]].forEach(function(l){var r=legSetRank(l);if(r==null)return;
+    if(!best||r>best.rank)best={rank:r,names:[l.s||l.n]};else if(r===best.rank&&best.names.indexOf(l.s||l.n)<0)best.names.push(l.s||l.n)});
+  return best&&best.rank>0?best:null}
+function unrelWhy(b,e){var n=b.names;return (n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]+' weren\'t':n[0]+' wasn\'t')+' released yet for '+evSetName(e)}
+function markUnreleased(){if(!SI)return;var b=unrelBasis(),un={};
+  SI.events.forEach(function(e){var r=evSetRank(e);un[e.slug]=!!(b&&r!=null&&r<b.rank)});
+  [].forEach.call(document.querySelectorAll('[data-scope-bar] .pk-pan'),function(p){
+    [].forEach.call(p.querySelectorAll('input[data-ev]'),function(c){var s=c.getAttribute('data-ev'),row=c.closest('.pk-ev'),u=!!un[s];
+      if(!row)return;row.classList.toggle('unrel',u);
+      if(u){row.setAttribute('title',unrelWhy(b,evBySlug(s)));row.setAttribute('data-unrel','1')}else{row.removeAttribute('title');row.removeAttribute('data-unrel')}});
+    [].forEach.call(p.querySelectorAll('input[data-meta]'),function(c){var ms=metaSlugs(c.getAttribute('data-meta')),lab=c.closest('.pk-cb');
+      var u=!!b&&ms.length>0&&ms.every(function(s){return un[s]});if(!lab)return;lab.classList.toggle('unrel',u);
+      if(u){lab.setAttribute('title',unrelWhy(b,evBySlug(ms[0])));lab.setAttribute('data-unrel','1')}else{lab.removeAttribute('title');lab.removeAttribute('data-unrel')}})})}
 function scopeBar(){var bars=document.querySelectorAll('[data-scope-bar]');
   [].forEach.call(bars,function(el){if(!SI||!SI.events||!SI.events.length){el.hidden=true;el.innerHTML='';return}el.hidden=false;
     el.innerHTML='<div class="pk-row"><button type="button" class="pk-tg'+(isNative(SEL)?'':' mix')+'" data-pk-toggle aria-expanded="'+POPEN+'">'+PK_ICON+'<span>Events:</span> <b data-pk-label>'+esc(selLabel(SEL))+
@@ -1234,13 +1273,21 @@ var SORT='date';try{SORT=localStorage.getItem('rb-home-sort')||'date'}catch(e){}
 function card(e){var s=setOf(e.set);
   var feat=(e.featured||[]).map(function(f){return '<div class="fi"><div class="ln">'+(f.img?'<img loading="lazy" alt="" src="'+esc(f.img)+'">':'')+'<span'+((f.short||'').length>14?' class="lg"':'')+'>'+esc(f.short)+'</span></div>'+pill(f)+'</div>'}).join('');
   return '<a class="evc tier-'+tierOf(e).k+'" href="?event='+esc(e.slug)+'" data-ev="'+esc(e.slug)+'" style="'+setVars(s)+'">'+
-   '<div class="sp">'+(s?(s.logo?logoImg(s,'big'):'<div class="sn">'+esc(s.name)+'</div>'):'')+banBadge(e)+(s&&s.code?'<div class="sc">'+esc(s.code)+'</div>':'')+'</div>'+
+   '<div class="sp'+(isCurMeta(e)?' curmeta':'')+'"'+(isCurMeta(e)?' data-curmeta="1"':'')+'>'+logoBlock(e,s)+banBadge(e)+(s&&s.code?'<div class="sc">'+esc(s.code)+'</div>':'')+'</div>'+
    '<div class="in"><div class="ti">'+titleRow(e)+'</div><div class="dl">'+esc([dateLbl(e),e.city,e.region].filter(Boolean).join(' · '))+'</div>'+
      '<div class="bd">'+(e.eventType?'<span class="ty">'+esc(e.eventType)+'</span>':'')+'<span class="pc"><b>'+n(e.pilots)+'</b> pilots</span><span>'+n(e.matches)+' matches</span></div></div>'+
    '<div class="wn">'+(e.winnerImg?'<img loading="lazy" alt="" src="'+esc(e.winnerImg)+'">':'')+'<div style="min-width:0"><div class="k">Winner</div><b>'+esc(e.winner||'—')+'</b><small>'+esc(String(e.winnerLegend||'').split(',')[0])+'</small></div></div>'+
    '<div class="ft"><div class="k">Featured legends</div><div class="fl">'+feat+'</div></div>'+
    (e.summary?'<div class="sm"><b>Meta snapshot</b>'+esc(e.summary)+'</div>':'')+'</a>'}
 function grpHead(label,s,extra,suffix){var logo=s&&s.logo;return '<div class="grp" style="'+setVars(s)+'">'+(logo?logoImg(s,'sm'):'')+(logo?(suffix?'<span class="gn">'+esc(suffix)+'</span>':''):'<span class="gn">'+esc(label)+'</span>')+(extra?'<small>'+esc(extra)+'</small>':'')+'</div>'}
+// current meta = exact meta (set + pre/post-ban era, i.e. metaKey; falls back to set) of the completed event with the newest date.
+// Same rule as the globe's 'Click Here For Current Meta Only' toggle, so the banner tags follow future meta rotations automatically.
+function curMeta(){var l=null;EVS.forEach(function(e){if((e.metaKey||e.set)&&(!l||(e.dateSort||'')>(l.dateSort||'')))l=e});return l?(l.metaKey||l.set):null}
+var CURMETA=curMeta();
+function isCurMeta(e){return !!(CURMETA&&(e.metaKey||e.set)===CURMETA)}
+function curMetaTag(e){return isCurMeta(e)?'<span class="cmtag" title="Played in the current meta ('+esc(e.metaLabel||e.set||'')+')">Current Meta</span>':''}
+// set logo banner: logo (+ 'Current Meta' tag directly under it for current-meta events) , then the ban badge and set code
+function logoBlock(e,s){var lg=s?(s.logo?logoImg(s,'big'):'<div class="sn">'+esc(s.name)+'</div>'):'';return '<div class="spl">'+lg+curMetaTag(e)+'</div>'}
 function setRank(name){var S=sets();for(var i=0;i<S.length;i++)if(S[i].name===name)return S[i].released||'';return ''}
 function renderList(){
   [].forEach.call(document.querySelectorAll('#seg button'),function(b){var on=b.getAttribute('data-s')===SORT;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
