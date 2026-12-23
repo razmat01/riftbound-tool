@@ -6,6 +6,82 @@
    RIFTBOUND_SETS     name, code, released (YYYY-MM-DD), color (used on dark), light (used on white), logo (picture, optional). */
 window.RIFTBOUND_EVENTS = [
   {
+    "slug": "mexico-city-showdown",
+    "shortName": "Mexico City Showdown",
+    "title": "Showdown Series CDMX Diciembre 2026",
+    "eventType": "Showdown Series",
+    "set": "Radiance",
+    "postBans": true,
+    "banNote": "Radiance ban list, effective Nov 23, 2026",
+    "date": "Sat, Dec 19, 2026",
+    "dateSort": "2026-12-19",
+    "dateLabel": "Dec 19–20, 2026",
+    "location": "Sang Sang · Expo Reforma, Av. Morelos 67, Juárez, Cuauhtémoc, 06600 Ciudad de México, CDMX, México",
+    "city": "Mexico City, Mexico",
+    "region": "North America",
+    "lat": 19.43302,
+    "lon": -99.151825,
+    "dataFile": "data/mexico-city-showdown.js?v=d4e3176bce",
+    "pilots": 469,
+    "matches": 1797,
+    "legends": 46,
+    "winner": "Mudkip",
+    "winnerLegend": "Nasus, Curator of the Sands",
+    "winnerImg": "assets/legends/nasus-curator-of-the-sands.webp",
+    "featured": [
+      {
+        "legend": "Kennen, Heart of the Tempest",
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "tag": "Meta Staple"
+      },
+      {
+        "legend": "LeBlanc, Deceiver",
+        "short": "LeBlanc",
+        "img": "assets/legends/leblanc-deceiver.webp",
+        "tag": "Meta Staple"
+      },
+      {
+        "legend": "Rengar, Pridestalker",
+        "short": "Rengar",
+        "img": "assets/legends/rengar-pridestalker.webp",
+        "tag": "Secret OP"
+      }
+    ],
+    "top": [
+      {
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "share": 0.0597
+      },
+      {
+        "short": "Vex",
+        "img": "assets/legends/vex-gloomist.webp",
+        "share": 0.0597
+      },
+      {
+        "short": "Lillia",
+        "img": "assets/legends/lillia-bashful-bloom.webp",
+        "share": 0.0533
+      },
+      {
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "share": 0.0512
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Kennen 6.0% · Vex 6.0% · Lillia 5.3%",
+      "<b>Winner</b> Mudkip (Nasus)",
+      "<b>Best win rate vs the field</b> Rengar 55.8% (16 pilots)",
+      "<b>Meta Staple</b> Kennen",
+      "<b>Meta Staple</b> LeBlanc",
+      "<b>Secret OP</b> Rengar",
+      "<b>Mirror King</b> LicenciadoReigen, Evelynn 1-2"
+    ],
+    "summary": "Kennen led the field at 6.0%; Mudkip won it with Nasus. Rengar had the best win rate vs the field (55.8% from 16 pilots)."
+  },
+  {
     "slug": "sao-paulo-showdown",
     "shortName": "São Paulo Showdown",
     "title": "Showdown Series: São Paulo (LigaFest)",
@@ -995,6 +1071,234 @@ window.RIFTBOUND_EVENTS = [
       "<b>Mirror King</b> DSG Prismaticism, Rengar 3-0"
     ],
     "summary": "Kennen led the field at 12.7%; MICE TheManLand won it with Ornn."
+  },
+  {
+    "slug": "hartford",
+    "shortName": "Hartford Regional",
+    "title": "Regional Qualifier: Hartford",
+    "eventType": "Regional Qualifier",
+    "set": "Unleashed",
+    "postBans": null,
+    "banNote": null,
+    "date": "Sat, Jun 20, 2026",
+    "dateSort": "2026-06-20",
+    "dateLabel": "Jun 19–21, 2026",
+    "location": "Hartford · 100 Columbus Blvd, Hartford, CT 06103, USA",
+    "city": "Hartford, USA",
+    "region": "North America",
+    "lat": 41.7637,
+    "lon": -72.6734,
+    "dataFile": "data/hartford.js?v=ba09422f7a",
+    "pilots": 1587,
+    "matches": 5815,
+    "legends": 40,
+    "winner": "Factor",
+    "winnerLegend": "Master Yi, Wuju Bladesman",
+    "winnerImg": "assets/legends/master-yi-wuju-bladesman.webp",
+    "featured": [
+      {
+        "legend": "Master Yi, Wuju Bladesman",
+        "short": "Master Yi (Bladesman)",
+        "img": "assets/legends/master-yi-wuju-bladesman.webp",
+        "tag": "Meta Staple"
+      },
+      {
+        "legend": "Diana, Scorn of the Moon",
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "tag": "Meta Staple"
+      },
+      {
+        "legend": "Ezreal, Prodigal Explorer",
+        "short": "Ezreal",
+        "img": "assets/legends/ezreal-prodigal-explorer.webp",
+        "tag": "Secret OP"
+      }
+    ],
+    "top": [
+      {
+        "short": "Master Yi (Bladesman)",
+        "img": "assets/legends/master-yi-wuju-bladesman.webp",
+        "share": 0.1128
+      },
+      {
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "share": 0.0813
+      },
+      {
+        "short": "Irelia",
+        "img": "assets/legends/irelia-blade-dancer.webp",
+        "share": 0.0567
+      },
+      {
+        "short": "LeBlanc",
+        "img": "assets/legends/leblanc-deceiver.webp",
+        "share": 0.0479
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Master Yi (Bladesman) 11.3% · Diana 8.1% · Irelia 5.7%",
+      "<b>Winner</b> Factor (Master Yi (Bladesman))",
+      "<b>Best win rate vs the field</b> Master Yi (Bladesman) 54.9% (179 pilots)",
+      "<b>Meta Staple</b> Master Yi (Bladesman)",
+      "<b>Meta Staple</b> Diana",
+      "<b>Secret OP</b> Ezreal",
+      "<b>Mirror King</b> ASC Evansrhim, Diana 4-0"
+    ],
+    "summary": "Master Yi (Bladesman) led the field at 11.3%; Factor won it with Master Yi (Bladesman)."
+  },
+  {
+    "slug": "utrecht",
+    "shortName": "Utrecht Regional",
+    "title": "Regional Qualifier: Utrecht",
+    "eventType": "Regional Qualifier",
+    "set": "Unleashed",
+    "postBans": null,
+    "banNote": null,
+    "date": "Sat, Jun 13, 2026",
+    "dateSort": "2026-06-13",
+    "dateLabel": "Jun 12–14, 2026",
+    "location": "Utrecht · Jaarbeursplein 6, 3521 AZ Utrecht, Netherlands",
+    "city": "Utrecht, Netherlands",
+    "region": "Europe",
+    "lat": 52.0865,
+    "lon": 5.1066,
+    "dataFile": "data/utrecht.js?v=e35954c90a",
+    "pilots": 1805,
+    "matches": 6463,
+    "legends": 40,
+    "winner": "Squirtle",
+    "winnerLegend": "Azir, Emperor of the Sands",
+    "winnerImg": "assets/legends/azir-emperor-of-the-sands.webp",
+    "featured": [
+      {
+        "legend": "Master Yi, Wuju Bladesman",
+        "short": "Master Yi (Bladesman)",
+        "img": "assets/legends/master-yi-wuju-bladesman.webp",
+        "tag": "Meta Staple"
+      },
+      {
+        "legend": "Diana, Scorn of the Moon",
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "tag": "Meta Staple"
+      },
+      {
+        "legend": "Viktor, Herald of the Arcane",
+        "short": "Viktor",
+        "img": "assets/legends/viktor-herald-of-the-arcane.webp",
+        "tag": "Secret OP"
+      }
+    ],
+    "top": [
+      {
+        "short": "Master Yi (Bladesman)",
+        "img": "assets/legends/master-yi-wuju-bladesman.webp",
+        "share": 0.1014
+      },
+      {
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "share": 0.0964
+      },
+      {
+        "short": "Irelia",
+        "img": "assets/legends/irelia-blade-dancer.webp",
+        "share": 0.0936
+      },
+      {
+        "short": "LeBlanc",
+        "img": "assets/legends/leblanc-deceiver.webp",
+        "share": 0.0632
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Master Yi (Bladesman) 10.1% · Diana 9.6% · Irelia 9.4%",
+      "<b>Winner</b> Squirtle (Azir)",
+      "<b>Best win rate vs the field</b> Master Yi (Bladesman) 58.7% (183 pilots)",
+      "<b>Meta Staple</b> Master Yi (Bladesman)",
+      "<b>Meta Staple</b> Diana",
+      "<b>Secret OP</b> Viktor",
+      "<b>Mirror King</b> wojtek, Master Yi (Bladesman) 5-0"
+    ],
+    "summary": "Master Yi (Bladesman) led the field at 10.1%; Squirtle won it with Azir."
+  },
+  {
+    "slug": "vancouver",
+    "shortName": "Vancouver Regional",
+    "title": "Regional Qualifier: Vancouver",
+    "eventType": "Regional Qualifier",
+    "set": "Unleashed",
+    "postBans": null,
+    "banNote": null,
+    "date": "Sat, May 30, 2026",
+    "dateSort": "2026-05-30",
+    "dateLabel": "May 29–31, 2026",
+    "location": "Vancouver · 1055 Canada Pl, Vancouver, BC V6C 0C3, Canada",
+    "city": "Vancouver, Canada",
+    "region": "North America",
+    "lat": 49.2888,
+    "lon": -123.1111,
+    "dataFile": "data/vancouver.js?v=226ac34b6b",
+    "pilots": 1472,
+    "matches": 5396,
+    "legends": 40,
+    "winner": "CTG Alanzq",
+    "winnerLegend": "Diana, Scorn of the Moon",
+    "winnerImg": "assets/legends/diana-scorn-of-the-moon.webp",
+    "featured": [
+      {
+        "legend": "Irelia, Blade Dancer",
+        "short": "Irelia",
+        "img": "assets/legends/irelia-blade-dancer.webp",
+        "tag": "Meta Staple"
+      },
+      {
+        "legend": "Master Yi, Wuju Bladesman",
+        "short": "Master Yi (Bladesman)",
+        "img": "assets/legends/master-yi-wuju-bladesman.webp",
+        "tag": "Meta Staple"
+      },
+      {
+        "legend": "Annie, Dark Child",
+        "short": "Annie",
+        "img": "assets/legends/annie-dark-child.webp",
+        "tag": "Secret OP"
+      }
+    ],
+    "top": [
+      {
+        "short": "Irelia",
+        "img": "assets/legends/irelia-blade-dancer.webp",
+        "share": 0.0876
+      },
+      {
+        "short": "LeBlanc",
+        "img": "assets/legends/leblanc-deceiver.webp",
+        "share": 0.0686
+      },
+      {
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "share": 0.0639
+      },
+      {
+        "short": "Master Yi (Bladesman)",
+        "img": "assets/legends/master-yi-wuju-bladesman.webp",
+        "share": 0.0611
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Irelia 8.8% · LeBlanc 6.9% · Diana 6.4%",
+      "<b>Winner</b> CTG Alanzq (Diana)",
+      "<b>Best win rate vs the field</b> Jax 55.0% (6 pilots)",
+      "<b>Meta Staple</b> Irelia",
+      "<b>Meta Staple</b> Master Yi (Bladesman)",
+      "<b>Secret OP</b> Annie",
+      "<b>Mirror King</b> justcuz, Irelia 3-0"
+    ],
+    "summary": "Irelia led the field at 8.8%; CTG Alanzq won it with Diana. Jax had the best win rate vs the field (55.0% from 6 pilots)."
   },
   {
     "slug": "sydney",
