@@ -1,6 +1,7 @@
-/* Announced upcoming Riftbound events: grey dots on the Home Page globe. Edit by hand.
-   Fields: name, type (Regional / Continental / World Championship), set (optional), date (label), dateSort (YYYY-MM-DD),
-   city, venue, region, lat, lon. Source: playriftbound.com 'Riftbound 2027 Premier Play' (Oct 2026). */
+/* Announced events: "Next up" on the home page and the small rings on the globe. Edit by hand; plain JSON like events.js.
+   Events disappear from the site by themselves once their date has passed.
+   Fields: name, type, set (optional), date (as shown), dateSort (first day, YYYY-MM-DD), city, venue (may be ""), region, lat, lon.
+   Source: playriftbound.com, "Riftbound 2027 Premier Play" (Oct 2026). */
 window.RIFTBOUND_UPCOMING = [
   {
     "name": "2026 World Championship Showcase",
@@ -45,7 +46,7 @@ window.RIFTBOUND_UPCOMING = [
     "dateSort": "2027-03-05",
     "city": "Auckland, New Zealand",
     "venue": "Auckland Showgrounds",
-    "region": "Oceania",
+    "region": "APAC",
     "lat": -36.884,
     "lon": 174.765
   },
@@ -93,7 +94,7 @@ window.RIFTBOUND_UPCOMING = [
     "dateSort": "2027-06-11",
     "city": "Melbourne, Australia",
     "venue": "Melbourne Showgrounds",
-    "region": "Oceania",
+    "region": "APAC",
     "lat": -37.783,
     "lon": 144.913
   },
