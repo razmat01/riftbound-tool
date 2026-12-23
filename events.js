@@ -2,6 +2,97 @@
    Updated by: python3 build_matchups.py <slug> --use-cache --site-dir site [--short-name ...] [--city ...] */
 window.RIFTBOUND_EVENTS = [
   {
+    "slug": "mexico-city-showdown",
+    "shortName": "Mexico City Showdown",
+    "title": "Showdown Series CDMX Diciembre 2026",
+    "date": "Sat, Dec 19, 2026",
+    "dateSort": "2026-12-19",
+    "location": "Sang Sang · Expo Reforma, Av. Morelos 67, Juárez, Cuauhtémoc, 06600 Ciudad de México, CDMX, México",
+    "city": "Mexico City, Mexico",
+    "pilots": 469,
+    "matches": 1797,
+    "legends": 46,
+    "winner": "Mudkip",
+    "winnerLegend": "Nasus, Curator of the Sands",
+    "dataFile": "data/mexico-city-showdown.js?v=20261222092533",
+    "set": "Radiance",
+    "postBans": true,
+    "banNote": "Radiance ban list, effective Nov 23, 2026",
+    "eventType": "Showdown Series",
+    "metalSets": [
+      "Unleashed",
+      "Vendetta",
+      "Radiance"
+    ],
+    "metalSource": "https://riftboundop.com/showdown-series/",
+    "region": "North America",
+    "lat": 19.43302,
+    "lon": -99.151825,
+    "dateLabel": "Dec 19–20, 2026",
+    "metaKey": "radiance-post-ban",
+    "metaLabel": "Post-Ban Radiance",
+    "winnerImg": "assets/legends/nasus-curator-of-the-sands.webp",
+    "featured": [
+      {
+        "legend": "Kennen, Heart of the Tempest",
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "LeBlanc, Deceiver",
+        "short": "LeBlanc",
+        "img": "assets/legends/leblanc-deceiver.webp",
+        "tag": "Meta Staple",
+        "neon": "#ffe600",
+        "deep": "#a16207"
+      },
+      {
+        "legend": "Rengar, Pridestalker",
+        "short": "Rengar",
+        "img": "assets/legends/rengar-pridestalker.webp",
+        "tag": "Secret OP",
+        "neon": "#c77dff",
+        "deep": "#6d28d9"
+      }
+    ],
+    "top": [
+      {
+        "short": "Kennen",
+        "img": "assets/legends/kennen-heart-of-the-tempest.webp",
+        "share": 0.0597
+      },
+      {
+        "short": "Vex",
+        "img": "assets/legends/vex-gloomist.webp",
+        "share": 0.0597
+      },
+      {
+        "short": "Lillia",
+        "img": "assets/legends/lillia-bashful-bloom.webp",
+        "share": 0.0533
+      },
+      {
+        "short": "Diana",
+        "img": "assets/legends/diana-scorn-of-the-moon.webp",
+        "share": 0.0512
+      }
+    ],
+    "ticker": [
+      "<b>Most played</b> Kennen 6.0% · Vex 6.0% · Lillia 5.3%",
+      "<b>Winner</b> Mudkip (Nasus)",
+      "<b>Best win rate vs the field</b> Nasus 60.6% (18 pilots)",
+      "<b>Meta Staple</b> Kennen",
+      "<b>Meta Staple</b> LeBlanc",
+      "<b>Secret OP</b> Rengar",
+      "<b>Mirror King</b> LicenciadoReigen, Evelynn 1-2"
+    ],
+    "summary": "Kennen led the field at 6.0%; Mudkip won it with Nasus. Nasus had the best win rate vs the field (60.6% from 18 pilots).",
+    "startUtc": "2026-12-19T15:00:00.000Z"
+  },
+  {
     "slug": "sao-paulo-showdown",
     "shortName": "São Paulo Showdown",
     "title": "Showdown Series: São Paulo (LigaFest)",
@@ -14,7 +105,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 43,
     "winner": "Romani",
     "winnerLegend": "Diana, Scorn of the Moon",
-    "dataFile": "data/sao-paulo-showdown.js?v=20261218082443",
+    "dataFile": "data/sao-paulo-showdown.js?v=20261222092533",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -105,7 +196,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 28,
     "winner": "ASC A Turtle",
     "winnerLegend": "Kennen, Heart of the Tempest",
-    "dataFile": "data/continental-north-america.js?v=20261218082351",
+    "dataFile": "data/continental-north-america.js?v=20261222092502",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -195,7 +286,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 38,
     "winner": "nabadac23",
     "winnerLegend": "Rengar, Pridestalker",
-    "dataFile": "data/osijek-showdown.js?v=20261218082442",
+    "dataFile": "data/osijek-showdown.js?v=20261222092532",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -286,7 +377,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 42,
     "winner": "PoW Kapi",
     "winnerLegend": "Ornn, Fire Below the Mountain",
-    "dataFile": "data/budapest-showdown.js?v=20261218082442",
+    "dataFile": "data/budapest-showdown.js?v=20261222092532",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -377,7 +468,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 42,
     "winner": "Andre Ryan See",
     "winnerLegend": "Evelynn, Agony's Embrace",
-    "dataFile": "data/manila-showdown.js?v=20261218082442",
+    "dataFile": "data/manila-showdown.js?v=20261222092531",
     "set": "Radiance",
     "postBans": true,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -468,7 +559,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 28,
     "winner": "ASC Evansrhim",
     "winnerLegend": "Kennen, Heart of the Tempest",
-    "dataFile": "data/continental-europe.js?v=20261218082440",
+    "dataFile": "data/continental-europe.js?v=20261222092529",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -558,7 +649,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 43,
     "winner": "MERC Koopastar",
     "winnerLegend": "Riven, The Exile",
-    "dataFile": "data/orlando-showdown.js?v=20261218082441",
+    "dataFile": "data/orlando-showdown.js?v=20261222092531",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -649,7 +740,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 46,
     "winner": "Nam Dang",
     "winnerLegend": "Riven, The Exile",
-    "dataFile": "data/sacramento-showdown.js?v=20261218082441",
+    "dataFile": "data/sacramento-showdown.js?v=20261222092530",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -740,7 +831,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 36,
     "winner": "Soul",
     "winnerLegend": "Diana, Scorn of the Moon",
-    "dataFile": "data/melbourne-showdown.js?v=20261218082440",
+    "dataFile": "data/melbourne-showdown.js?v=20261222092530",
     "set": "Radiance",
     "postBans": false,
     "banNote": "Radiance ban list, effective Nov 23, 2026",
@@ -831,7 +922,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 44,
     "winner": "DSG Prismaticism",
     "winnerLegend": "Rengar, Pridestalker",
-    "dataFile": "data/los-angeles.js?v=20261221095223",
+    "dataFile": "data/los-angeles.js?v=20261222092538",
     "set": "Vendetta",
     "postBans": null,
     "banNote": null,
@@ -921,7 +1012,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 43,
     "winner": "Gorica",
     "winnerLegend": "Akali, Rogue Assassin",
-    "dataFile": "data/singapore.js?v=20261221110508",
+    "dataFile": "data/singapore.js?v=20261222092544",
     "set": "Vendetta",
     "postBans": null,
     "banNote": null,
@@ -1011,7 +1102,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 41,
     "winner": "MICE TheManLand",
     "winnerLegend": "Ornn, Fire Below the Mountain",
-    "dataFile": "data/barcelona.js?v=20261221161822",
+    "dataFile": "data/barcelona.js?v=20261222092552",
     "set": "Vendetta",
     "postBans": null,
     "banNote": null,
@@ -1101,7 +1192,7 @@ window.RIFTBOUND_EVENTS = [
     "legends": 40,
     "winner": "EDG Rico1997",
     "winnerLegend": "Irelia, Blade Dancer",
-    "dataFile": "data/sydney.js?v=20261218082306",
+    "dataFile": "data/sydney.js?v=20261222092433",
     "set": "Unleashed",
     "postBans": null,
     "banNote": null,
@@ -1235,4 +1326,4 @@ window.RIFTBOUND_SETS = [
     "light": "#be123c"
   }
 ];
-window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261221161822";
+window.RIFTBOUND_SCOPES_FILE = "data/_matchup_scopes.js?v=20261223181314";
