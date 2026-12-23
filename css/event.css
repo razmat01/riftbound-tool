@@ -1,0 +1,1562 @@
+/* Event pages, tab by tab in the order of the tabs. (Title area and tables are shared with other pages: css/parts.css) */
+
+.tab {
+  display: none;
+}
+.tab.open {
+  display: block;
+}
+.tab > .tab-head {
+  margin-top: 20px;
+}
+.footnote {
+  max-width: 96ch;
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+/* ==================== Dashboard ==================== */
+
+/* ---------- the band: the chart is the band itself. --cut = blue share, --draws = grey share, both set by js/tabs/dashboard.js ---------- */
+@property --cut {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.5;
+}
+@property --draws {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.versus {
+  --lean: 39px; /* half the slant: 0.2126 (12 degrees) x half the band's height */
+  --end-blue: calc(var(--cut) * (100% + 2 * var(--lean)) - var(--lean));
+  --start-red: calc((var(--cut) + var(--draws)) * (100% + 2 * var(--lean)) - var(--lean));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr) minmax(190px, auto) minmax(0, 1fr) 236px;
+  gap: 30px;
+  align-items: center;
+  margin: 0 calc(50% - var(--page-width, 100vw) / 2);
+  padding: 20px calc(var(--page-width, 100vw) / 2 - 50%);
+  background: var(--red-side);
+  color: #fff;
+  transition:
+    --cut 0.5s cubic-bezier(0.3, 0.7, 0.2, 1),
+    --draws 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.versus-blue,
+.versus-draws {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.versus-blue {
+  background: var(--blue-side);
+  clip-path: polygon(0 0, calc(var(--end-blue) + var(--lean)) 0, calc(var(--end-blue) - var(--lean)) 100%, 0 100%);
+}
+.versus-draws {
+  background: #60646e;
+  clip-path: polygon(
+    calc(var(--end-blue) + var(--lean)) 0,
+    calc(var(--start-red) + var(--lean)) 0,
+    calc(var(--start-red) - var(--lean)) 100%,
+    calc(var(--end-blue) - var(--lean)) 100%
+  );
+}
+.versus.no-matches {
+  background: #4b4f58;
+}
+.versus.no-matches .versus-blue {
+  background: #5d626c;
+}
+.versus :focus-visible {
+  outline-color: #fff;
+}
+
+/* the two cards */
+.versus-card {
+  all: unset;
+  display: block;
+  cursor: pointer;
+}
+.card-art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 360 / 502;
+  border-radius: 4.6% / 3.3%;
+  background: #17181b;
+}
+.card-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-art .initials {
+  color: #fff;
+  font: 800 44px/1 var(--font-title);
+}
+
+/* name (opens the legend chooser), wins and win rate of each side */
+.versus-side {
+  min-width: 0;
+}
+.versus-side.red {
+  text-align: right;
+}
+.legend-button {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: center;
+  max-width: 100%;
+  margin-left: -14px;
+  padding: 8px 13px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: var(--corner);
+  text-align: left;
+  cursor: pointer;
+}
+.legend-button:hover {
+  border-color: #fff;
+}
+.legend-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.legend-button b {
+  font: 800 clamp(22px, 2.1vw, 31px) / 1.05 var(--font-title);
+}
+.legend-button span {
+  grid-column: 1 / 3;
+  margin-top: 3px;
+  font-size: 16.5px;
+  line-height: 1.2;
+}
+.legend-button .chevron {
+  justify-self: start;
+  width: 15px;
+  height: 15px;
+}
+.red .legend-button {
+  grid-template-columns: 1fr auto;
+  margin: 0 -14px 0 0;
+  text-align: right;
+}
+.red .legend-button .chevron {
+  justify-self: end;
+}
+.versus-wins {
+  display: block;
+  margin: 14px 0 4px;
+  font: 820 clamp(72px, 9vw, 136px) / 0.86 var(--font-title);
+  letter-spacing: -0.03em;
+}
+.versus-rate {
+  font-size: 19px;
+  font-weight: 500;
+}
+
+/* the middle: who leads, how many matches */
+.versus-middle {
+  max-width: 292px;
+  text-align: center;
+}
+.versus-verdict {
+  font: 800 23px/1.12 var(--font-title);
+  text-wrap: balance;
+}
+.versus-facts {
+  margin: 9px 0 16px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.versus-facts span {
+  display: block;
+}
+.versus-facts .versus-note {
+  max-width: 13em;
+  margin: 6px auto 0;
+  font-size: 15px;
+}
+.versus .button {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.versus .button:hover {
+  border-color: #fff;
+}
+
+/* ---------- below the band: best and toughest matchups on both sides, comparison in the middle ---------- */
+.dash-columns {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr) 236px;
+  gap: 44px;
+  align-items: start;
+  padding-top: 26px;
+}
+.side-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 5px;
+  margin: 0 0 20px 2px;
+}
+.red .side-tags {
+  justify-content: flex-end;
+  margin: 0 2px 20px 0;
+}
+.dash-side h3 {
+  margin: 0 0 5px;
+  font-size: 18px;
+}
+.dash-side :is(.matchup-list, .empty) + h3 {
+  margin-top: 22px;
+}
+
+/* Day 1 and Day 2 */
+.days {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 40px;
+}
+.day p {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.day p b {
+  font: 800 18px/1.2 var(--font-title);
+}
+.day p span {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+.day-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(40px, 1fr) auto auto;
+  gap: 9px;
+  align-items: center;
+  margin-top: 3px;
+}
+.day-row > b {
+  font: 800 28px/1.1 var(--font-title);
+}
+.day-row small {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* comparison table: blue values left, red values right, bars grow outwards from the label */
+.compare {
+  width: 100%;
+  margin-top: 26px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.compare caption {
+  padding-bottom: 8px;
+  font: 800 18px/1.2 var(--font-title);
+  text-align: center;
+}
+.compare tbody :is(td, th) {
+  padding: 9px 0 10px;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+.compare thead :is(td, th) {
+  padding: 0;
+}
+.compare th[scope='row'] {
+  color: var(--text-muted);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+.compare .value {
+  position: relative;
+  font-size: 18.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.compare .value.blue {
+  text-align: right;
+}
+.compare .value :is(small, .made-missed) {
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+.compare .value.lower {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.compare .value-bar {
+  position: absolute;
+  bottom: 0;
+  height: 4px;
+  margin: 0;
+  background: var(--side-bar);
+}
+.blue .value-bar {
+  right: 0;
+}
+.red .value-bar {
+  left: 0;
+}
+
+/* ---------- both legends against every legend ---------- */
+.opponents {
+  margin-top: 46px;
+}
+.opponents-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.opponents-head h3 {
+  font-size: 24px;
+}
+.opponents .lead {
+  margin: 5px 0 14px;
+}
+.opponents-list {
+  columns: 2;
+  column-gap: 56px;
+}
+.opponents-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px minmax(0, 1fr);
+  align-items: center;
+  break-inside: avoid;
+  border-top: 1px solid var(--line);
+}
+.opponents-list li.empty {
+  display: block;
+}
+.opponent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0 4px 12px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+/* one side's result against that legend: games, win %, bar */
+.result {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 34px 44px minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  height: 36px;
+}
+.result.red {
+  grid-template-columns: minmax(0, 1fr) 44px 34px;
+}
+.result small {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.result b {
+  font-size: 16.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.result.red b {
+  order: 2;
+  text-align: left;
+}
+.result.red small {
+  order: 3;
+  text-align: right;
+}
+.result-bar {
+  position: relative;
+  display: block;
+  height: 12px;
+}
+.result-bar::before {
+  content: ''; /* the notch at 50% */
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 50%;
+  z-index: 1;
+  width: 1px;
+  background: var(--line-strong);
+}
+.result-bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--side-bar);
+}
+.result.blue .result-bar i {
+  right: 0;
+}
+.result.red .result-bar i {
+  left: 0;
+}
+.result.few .result-bar i {
+  opacity: 0.32;
+}
+.result.few b {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+button.result {
+  cursor: pointer;
+}
+button.result:hover {
+  background: var(--bg-raised);
+}
+button.result:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+.result em {
+  grid-column: 1 / -1;
+  color: var(--text-faint);
+  font-size: 14.5px;
+  font-style: normal;
+  text-align: right;
+}
+.result.red em {
+  text-align: left;
+}
+.opponents-more {
+  display: none !important; /* phones only, see below */
+}
+
+/* ---------- legend chooser ---------- */
+.legend-picker {
+  overflow: hidden;
+  width: min(1060px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(860px, calc(100dvh - 40px));
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+.legend-picker[open] {
+  display: flex;
+  flex-direction: column;
+}
+.legend-picker::backdrop {
+  background: rgba(8, 9, 11, 0.72);
+}
+.legend-picker-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px 14px 22px;
+  border-bottom: 1px solid var(--line);
+  box-shadow: inset 0 4px 0 var(--side-bar);
+}
+.legend-picker-head h2 {
+  margin-right: auto;
+  font-size: 23px;
+}
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(102px, 1fr));
+  gap: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px 18px;
+}
+.legend-picker .empty {
+  padding: 0 22px 22px;
+}
+.legend-grid button {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  padding: 8px 6px 9px;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+}
+.legend-grid button:hover {
+  background: var(--bg-raised);
+}
+.legend-grid button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+.legend-grid .portrait {
+  margin: 0 auto 7px;
+}
+.legend-grid b {
+  display: block;
+  font-size: 15.5px;
+}
+.legend-grid small {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.legend-grid .current .portrait {
+  box-shadow: 0 0 0 3px var(--side-bar);
+}
+.legend-grid .other-side {
+  opacity: 0.45;
+}
+
+/* ---------- Dashboard, small windows ---------- */
+@media (max-width: 1300px) {
+  .versus {
+    --lean: 31px;
+    grid-template-columns: 190px minmax(0, 1fr) minmax(150px, auto) minmax(0, 1fr) 190px;
+    gap: 22px;
+  }
+  .versus-middle {
+    max-width: 236px;
+  }
+  .versus-verdict {
+    font-size: 21px;
+  }
+  .versus-wins {
+    font-size: 8vw;
+  }
+}
+@media (max-width: 1160px) {
+  .dash-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 44px;
+  }
+  .dash-middle {
+    grid-column: 1 / 3;
+    order: -1;
+  }
+  .opponents-list {
+    column-gap: 36px;
+  }
+  .opponents-list li {
+    grid-template-columns: minmax(0, 1fr) 146px minmax(0, 1fr);
+  }
+  .result {
+    grid-template-columns: 30px 40px minmax(0, 1fr);
+  }
+  .result.red {
+    grid-template-columns: minmax(0, 1fr) 40px 30px;
+  }
+}
+/* the middle moves below the two sides */
+@media (max-width: 1080px) {
+  .versus {
+    --lean: 30px;
+    grid-template-rows: auto auto;
+    grid-template-columns: 176px minmax(0, 1fr) minmax(0, 1fr) 176px;
+    gap: 14px 20px;
+  }
+  .versus-card.blue {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .versus-card.red {
+    grid-area: 1 / 4 / 3 / 5;
+  }
+  .versus-side.blue {
+    grid-area: 1 / 2;
+  }
+  .versus-side.red {
+    grid-area: 1 / 3;
+  }
+  .versus-middle {
+    grid-area: 2 / 2 / 3 / 4;
+    max-width: none;
+  }
+  .versus .legend-button {
+    margin: 0;
+  }
+  .versus-wins {
+    margin: 10px 0 3px;
+    font-size: 76px;
+  }
+  .versus-verdict {
+    font-size: 20px;
+  }
+  .versus-facts {
+    display: inline-flex;
+    gap: 14px;
+    margin: 3px 0 9px;
+  }
+  .versus-middle .button {
+    display: flex;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 960px) {
+  .opponents-list {
+    columns: 1;
+  }
+  .picker-slot .wide-text {
+    display: none;
+  }
+}
+
+/* ---------- Dashboard, phones: cards on top with the verdict between them, scores underneath, the cut still running through ---------- */
+@media (max-width: 760px) {
+  .versus {
+    --lean: 26px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px 8px;
+    align-items: start;
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+  .versus-card.blue {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .versus-card.red {
+    grid-area: 1 / 5 / 2 / 7;
+  }
+  .versus-middle {
+    grid-area: 1 / 3 / 2 / 5;
+    align-self: center;
+  }
+  .versus-side.blue {
+    grid-area: 2 / 1 / 3 / 4;
+  }
+  .versus-side.red {
+    grid-area: 2 / 4 / 3 / 7;
+  }
+  .versus-verdict {
+    font-size: 19px;
+  }
+  .versus-facts {
+    display: block;
+    margin: 6px 0 12px;
+    font-size: 15.5px;
+  }
+  .versus-facts .versus-note {
+    font-size: 14px;
+  }
+  .versus .button {
+    height: 40px;
+    padding: 0 11px;
+  }
+  .versus-wins {
+    margin: 11px 0 5px;
+    font-size: 78px;
+  }
+  .versus-rate {
+    font-size: 17px;
+  }
+  .legend-button {
+    column-gap: 6px;
+    padding: 7px 10px 8px;
+  }
+  .legend-button b {
+    font-size: 21px;
+  }
+  .legend-button span {
+    font-size: 14.5px;
+  }
+  .legend-button .chevron {
+    width: 13px;
+    height: 13px;
+  }
+
+  .dash-columns {
+    gap: 26px 20px;
+    padding-top: 20px;
+  }
+  .days {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .compare {
+    margin-top: 22px;
+  }
+  .compare .value {
+    font-size: 17px;
+  }
+  .compare .value small {
+    display: block;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .compare .value .made-missed {
+    font-size: 14px;
+  }
+  .compare th[scope='row'] {
+    padding-right: 6px;
+    padding-left: 6px;
+    font-size: 14.5px;
+  }
+  .compare .link {
+    padding: 4px 0;
+  }
+  .dash-side h3 {
+    font-size: 16.5px;
+  }
+  .side-tags {
+    gap: 6px 4px;
+  }
+  .dash-side .matchup-list button {
+    gap: 8px;
+    padding: 8px 0 10px;
+  }
+  .dash-side .matchup-name {
+    font-size: 15.5px;
+  }
+  .dash-side .matchup-list b {
+    font-size: 16.5px;
+  }
+
+  .opponents {
+    margin-top: 34px;
+  }
+  .opponents-head {
+    display: block;
+    padding-top: 20px;
+  }
+  .opponents-head h3 {
+    font-size: 22px;
+  }
+  .opponents-head .options {
+    display: grid; /* one column per legend */
+    grid-template-columns: repeat(2, minmax(0, max-content));
+  }
+  .opponents-head .options button {
+    display: flex;
+    align-items: center;
+    white-space: normal; /* long names use two lines */
+  }
+  .opponents-list li {
+    grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr);
+  }
+  .opponents-list.short li:nth-child(n + 16) {
+    display: none;
+  }
+  .opponents-list.short + .opponents-more {
+    display: flex !important;
+  }
+  .opponent {
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 4px;
+    font-size: 14px;
+    text-align: center;
+  }
+  .result {
+    grid-template-rows: auto auto;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 0 7px;
+    align-content: center;
+    height: auto;
+    min-height: 56px;
+  }
+  .result.red {
+    grid-template-columns: minmax(0, 1fr) 42px;
+  }
+  .result b {
+    grid-area: 1 / 1;
+    font-size: 17px;
+  }
+  .result small {
+    grid-area: 2 / 1;
+    line-height: 1.1;
+    text-align: right;
+  }
+  .result-bar {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .result.red b {
+    grid-area: 1 / 2;
+  }
+  .result.red small {
+    grid-area: 2 / 2;
+    text-align: left;
+  }
+  .result.red .result-bar {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+
+  /* the legend chooser fills the screen */
+  .legend-picker {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+  }
+  .legend-picker-head {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: calc(env(safe-area-inset-top) + 14px) 14px 12px 16px;
+  }
+  .legend-picker-head h2 {
+    flex: 1;
+    font-size: 21px;
+  }
+  .legend-picker-head input {
+    flex: 1 1 100%;
+    order: 3;
+    width: 100%;
+  }
+  .legend-picker-head .button {
+    width: 42px;
+    padding: 0;
+  }
+  .legend-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 8px 8px 40px;
+  }
+  .legend-grid button {
+    padding: 7px 3px 8px;
+  }
+  .legend-grid .portrait {
+    width: 66px;
+  }
+  .legend-grid b {
+    font-size: 14.5px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 380px) {
+  .opponents-head .options button {
+    padding: 9px;
+    font-size: 14.5px;
+  }
+  .legend-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 360px) {
+  .versus-verdict {
+    font-size: 16px;
+  }
+}
+
+/* ==================== Best Of Decks ==================== */
+.best-table {
+  table-layout: fixed;
+}
+.best-table th:nth-child(1) {
+  width: 44px;
+}
+.best-table th:nth-child(2) {
+  width: 25%;
+}
+.best-table td {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.best-table .legend-name b {
+  font: 800 18px/1.15 var(--font-title);
+}
+.finish > div {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: baseline;
+  line-height: 1.3;
+}
+.finish-place {
+  font: 700 18px/1.1 var(--font-title);
+}
+.finish.first .finish-place {
+  font-size: 21px;
+  font-weight: 800;
+}
+.finish-player {
+  font-size: 16.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.finish p {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  gap: 0 14px;
+}
+.decklist {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.no-decklist {
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+.converted {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.converted.yes {
+  color: var(--good);
+}
+
+/* Mirror Kings */
+.mirror-table td {
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+.king-legend {
+  min-width: 200px;
+}
+.king-player {
+  font-size: 16.5px;
+  font-weight: 600;
+}
+.king-mirror b {
+  font-size: 16.5px;
+}
+.king-mirror small,
+.king-event small {
+  margin-left: 8px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+.king-event {
+  white-space: nowrap;
+}
+.king-event small {
+  margin-right: 12px;
+}
+.table td.king-faced {
+  line-height: 1.2;
+}
+.faced {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 3px 16px 3px 0;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.faced b {
+  color: var(--text);
+  font-weight: 500;
+}
+/* phones: one block per legend instead of a wide table */
+@media (max-width: 760px) {
+  #tab-bestof .table-wrap {
+    overflow: visible;
+  }
+  :is(.best-table, .mirror-table),
+  :is(.best-table, .mirror-table) tbody {
+    display: block;
+  }
+  :is(.best-table, .mirror-table) thead {
+    display: none;
+  }
+  :is(.best-table, .mirror-table) td {
+    display: block;
+    padding: 0 !important;
+    border: 0;
+    background: none !important;
+    text-align: left;
+  }
+  .best-table tr {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    padding: 14px 0 15px;
+    border-top: 1px solid var(--line);
+  }
+  .best-place,
+  .best-legend {
+    align-self: center;
+  }
+  .best-legend .portrait {
+    width: 46px;
+  }
+  .best-table .finish {
+    grid-column: 1 / 3;
+    margin-top: 11px;
+  }
+  .finish > div {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .finish > .muted {
+    display: none;
+  }
+  .finish p {
+    gap: 0 16px;
+    align-items: baseline;
+  }
+  .decklist {
+    display: inline-block;
+    padding: 3px 0;
+  }
+  .mirror-table tr {
+    display: grid;
+    grid-template-areas:
+      'place legend mirror'
+      'player player player'
+      'event event list'
+      'faced faced faced';
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 7px 8px;
+    align-items: center;
+    padding: 14px 0 15px;
+    border-top: 1px solid var(--line);
+  }
+  .king-place {
+    grid-area: place;
+  }
+  .king-legend {
+    grid-area: legend;
+    min-width: 0;
+  }
+  .mirror-table .king-mirror {
+    grid-area: mirror;
+    text-align: right;
+  }
+  .king-mirror small {
+    display: block;
+    margin: 0;
+  }
+  .king-player {
+    grid-area: player;
+  }
+  .king-event {
+    grid-area: event;
+  }
+  .king-list {
+    grid-area: list;
+  }
+  .king-faced {
+    grid-area: faced;
+  }
+}
+
+/* ==================== Matchups ==================== */
+#matchups-table {
+  min-width: 960px;
+  table-layout: fixed;
+}
+#matchups-table .legend-width {
+  width: 21%;
+}
+#matchups-table .verdict-width {
+  width: 15.5%;
+}
+#matchups-table td {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+#matchups-table tbody tr {
+  cursor: pointer;
+}
+#matchups-table .legend-cell {
+  gap: 10px;
+  max-width: 100%;
+}
+#matchups-table .legend-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#matchups-table .legend-name :is(b, .epithet) {
+  display: inline;
+}
+#matchups-table .legend-name .epithet {
+  margin-left: 7px;
+}
+#matchups-table .legend-a {
+  text-align: right;
+}
+#matchups-table .legend-a .legend-cell {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+#matchups-table :is(.rate-a, .rate-b) b {
+  font-size: 17px;
+}
+#matchups-table .behind {
+  color: var(--text-muted);
+}
+#matchups-table .behind b {
+  font-weight: 500;
+}
+/* the side that won more is green */
+#matchups-table .split-bar {
+  --part-a: var(--bg-raised-2);
+  --part-draws: var(--line-strong);
+  --part-b: var(--bg-raised-2);
+  height: 12px;
+}
+#matchups-table .split-bar.a-ahead {
+  --part-a: var(--win-fill);
+}
+#matchups-table .split-bar.b-ahead {
+  --part-b: var(--win-fill);
+}
+.verdict a {
+  color: inherit;
+  text-decoration: none;
+}
+tr:hover > .verdict a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+@media (min-width: 761px) and (max-width: 1260px) {
+  #matchups-table .legend-width {
+    width: 18%;
+  }
+  #matchups-table .verdict-width {
+    width: 15%;
+  }
+  #matchups-table .legend-name :is(b, .epithet) {
+    display: block;
+    line-height: 1.15;
+  }
+  #matchups-table .legend-name .epithet {
+    margin: 0;
+    font-size: 13.5px;
+  }
+}
+/* phones: one block per pairing */
+@media (max-width: 760px) {
+  #tab-matchups .table-wrap {
+    overflow: visible;
+  }
+  #matchups-table,
+  #matchups-table tbody {
+    display: block;
+    min-width: 0;
+  }
+  #matchups-table :is(thead, colgroup, .pair-place, .wins-a, .wins-b) {
+    display: none;
+  }
+  #matchups-table tr {
+    display: grid;
+    grid-template-areas:
+      'legend-a matches legend-b'
+      'rate-a draws rate-b'
+      'bar bar bar'
+      'verdict verdict verdict';
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 4px 10px;
+    align-items: center;
+    padding: 13px 0 12px;
+    border-top: 1px solid var(--line);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 118px;
+  }
+  #matchups-table td {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+  }
+  #matchups-table .legend-a {
+    grid-area: legend-a;
+    text-align: left;
+  }
+  #matchups-table .legend-b {
+    grid-area: legend-b;
+    text-align: right;
+  }
+  #matchups-table .legend-a .legend-cell {
+    flex-direction: row;
+    text-align: left;
+  }
+  #matchups-table .legend-b .legend-cell {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+  #matchups-table .legend-name {
+    white-space: normal;
+  }
+  #matchups-table .legend-name .epithet {
+    display: none;
+  }
+  #matchups-table .matches {
+    grid-area: matches;
+    text-align: center;
+  }
+  #matchups-table .matches::after {
+    content: ' matches';
+    color: var(--text-muted);
+  }
+  #matchups-table .draws {
+    grid-area: draws;
+    font-size: 14.5px;
+    text-align: center;
+  }
+  #matchups-table .draws::after {
+    content: ' draws';
+  }
+  #matchups-table .rate-a {
+    grid-area: rate-a;
+  }
+  #matchups-table .rate-b {
+    grid-area: rate-b;
+    text-align: right;
+  }
+  #matchups-table :is(.rate-a, .rate-b) b {
+    font: 800 21px/1.1 var(--font-title);
+  }
+  #matchups-table [data-wins]::after {
+    content: '  ' attr(data-wins) ' won';
+    color: var(--text-muted);
+    font-size: 14.5px;
+  }
+  #matchups-table .pair-bar {
+    grid-area: bar;
+    margin: 2px 0;
+  }
+  #matchups-table .verdict {
+    grid-area: verdict;
+    color: var(--text-muted);
+    font-size: 15px;
+    text-align: center;
+  }
+}
+
+/* ==================== Winrate Matrix ==================== */
+.matrix-wrap {
+  overflow: auto;
+  margin: 0 calc(var(--page-pad) * -1);
+  padding: 0 var(--page-pad) 6px;
+}
+/* --cell = size of a cell, set by js/tabs/matrix.js so that all legends fit the window */
+.matrix {
+  width: max-content;
+  border-spacing: 1px;
+  border-collapse: separate;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  table-layout: fixed;
+}
+.matrix th {
+  padding: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.portrait.size-cell {
+  --band: 2px;
+  --zoom: 2.3;
+  width: calc(var(--cell) - 2px);
+  max-width: 30px;
+  margin: 0 auto;
+}
+.matrix .row-head {
+  width: 180px;
+  text-align: right;
+  white-space: nowrap;
+}
+.matrix .row-head > span {
+  display: inline-block;
+  vertical-align: middle;
+}
+.matrix .row-head > .portrait {
+  margin-left: 9px;
+}
+.matrix .column-head {
+  width: var(--cell);
+  height: 132px;
+  vertical-align: bottom;
+}
+.matrix .column-head > div {
+  margin: 0 auto 6px;
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.matrix .field-head {
+  width: 58px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.matrix .field-head > div {
+  margin-bottom: 4px;
+}
+.matrix td {
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  font-weight: 600;
+  text-align: center;
+}
+.matrix td[data-pair] {
+  cursor: pointer;
+}
+.matrix td[data-pair]:hover {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--text);
+  outline-offset: -1px;
+}
+.matrix td.strong {
+  color: #fff;
+}
+.matrix td.few {
+  color: var(--text-faint);
+  font-weight: 400;
+}
+.matrix td.mirror {
+  background: var(--bg-deep);
+  color: var(--text-faint);
+  font-weight: 400;
+}
+.matrix td.field {
+  width: 58px;
+}
+.matrix td.field.matches {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.matrix .gap {
+  width: 8px;
+}
+.matrix thead td {
+  height: auto;
+}
+/* row and column of the cell under the mouse */
+.matrix tr.hovered .row-head > span:first-child,
+.matrix th.hovered > div {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-muted);
+}
+.scale i {
+  width: 150px;
+  height: 12px;
+  background: linear-gradient(90deg, var(--loss-fill), var(--matrix-even) 50%, var(--win-fill));
+  transform: skewX(var(--slant));
+}
+/* phones: names stay on the left and on top while the cells scroll */
+@media (max-width: 760px) {
+  .matrix-wrap {
+    max-height: calc(100dvh - 210px);
+    padding: 0;
+  }
+  .matrix thead :is(th, td) {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+  }
+  .matrix .row-head {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 112px;
+    padding-left: 10px;
+    background: var(--bg);
+    font-size: 14px;
+  }
+  .matrix .row-head > span:first-child {
+    overflow: hidden;
+    max-width: 62px;
+    text-overflow: ellipsis;
+  }
+  .matrix .row-head > .portrait {
+    width: 28px;
+    margin: 0 3px 0 5px;
+  }
+  .matrix thead .corner {
+    left: 0;
+    z-index: 3;
+  }
+  .matrix .column-head {
+    height: 118px;
+  }
+  .scale {
+    flex-basis: 100%;
+  }
+}
+
+/* ==================== Data ==================== */
+#data-table {
+  min-width: 980px;
+  table-layout: fixed;
+}
+#data-table td {
+  overflow: hidden;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#data-table :is(.match-player-a, .match-player-b) {
+  line-height: 1.15;
+  white-space: normal; /* long names use two lines */
+  overflow-wrap: anywhere;
+}
+.legend-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  vertical-align: middle;
+}
+.legend-line .epithet {
+  color: var(--text-muted);
+}
+#data-table .won {
+  font-weight: 600;
+}
+.outcome {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  min-width: 26px;
+  padding: 2px 0 3px;
+  font: italic 700 13.5px/1 var(--font-text);
+  text-align: center;
+}
+.outcome::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-raised-2);
+  transform: skewX(var(--slant));
+}
+.outcome:is(.W, .L) {
+  color: #fff;
+}
+.outcome.W::before {
+  background: var(--win-fill);
+}
+.outcome.L::before {
+  background: var(--loss-fill);
+}
+/* phones: one block per match */
+@media (max-width: 760px) {
+  #tab-data .table-wrap {
+    overflow: visible;
+  }
+  #data-table,
+  #data-table tbody {
+    display: block;
+    min-width: 0;
+  }
+  #data-table :is(thead, colgroup) {
+    display: none;
+  }
+  #data-table tr {
+    display: grid;
+    grid-template-areas:
+      'round day phase'
+      'player-a result player-b'
+      'legend-a games legend-b';
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 2px 10px;
+    align-items: center;
+    padding: 10px 0 11px;
+    border-top: 1px solid var(--line);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 90px;
+  }
+  #data-table td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+  }
+  #data-table :is(.match-round, .match-day, .match-phase) {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  #data-table .match-round {
+    grid-area: round;
+  }
+  #data-table .match-round::before {
+    content: 'Round ';
+  }
+  #data-table .match-day {
+    grid-area: day;
+  }
+  #data-table .match-phase {
+    grid-area: phase;
+  }
+  #data-table .match-player-a {
+    grid-area: player-a;
+    font-size: 16.5px;
+  }
+  #data-table .match-player-b {
+    grid-area: player-b;
+    font-size: 16.5px;
+  }
+  #data-table .match-legend-a {
+    grid-area: legend-a;
+  }
+  #data-table .match-legend-b {
+    grid-area: legend-b;
+  }
+  #data-table :is(.match-phase, .match-player-b, .match-legend-b) {
+    text-align: right;
+  }
+  #data-table .match-legend-b .legend-line {
+    flex-direction: row-reverse;
+  }
+  #data-table .match-result {
+    grid-area: result;
+    overflow: visible;
+    text-align: center;
+  }
+  #data-table .match-games {
+    grid-area: games;
+    text-align: center;
+  }
+  #data-table .legend-line .epithet {
+    display: none;
+  }
+}
+
+/* ==================== About ==================== */
+.about {
+  max-width: 1080px;
+  padding-top: 20px;
+}
+.about h2 {
+  font-size: 29px;
+}
+.about .lead {
+  margin: 6px 0 20px;
+}
+.about section {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 8px 30px;
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--line);
+}
+.about h3 {
+  font-size: 21px;
+}
+.about li {
+  max-width: 76ch;
+  padding: 0 0 9px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .about h2 {
+    font-size: 26px;
+  }
+  .about section {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

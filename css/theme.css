@@ -1,0 +1,222 @@
+/* THE LOOK OF THE WHOLE SITE: colours, fonts, spacing. Start here for visual changes.
+
+   Every other css file uses the names below, so a colour changed here changes everywhere.
+   The other files: parts.css (header, buttons, tags, pictures, tables ...), home.css, event.css, all-legends.css.
+
+   Screen widths used in all files: phones up to 760px, small windows up to 960px and 1160px, everything else is a computer.
+   Phone rules stand directly below the part they belong to, inside @media (max-width: 760px). */
+
+:root {
+  /* fonts: titles use Commissioner with flared ends (close to the lettering on Riftbound cards), text uses Barlow */
+  --font-title: 'Commissioner Flare', 'Barlow SC', system-ui, sans-serif;
+  --font-text: 'Barlow SC', 'Arial Narrow', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+
+  /* shapes */
+  --slant: -12deg; /* the lean of tags, buttons and tabs, like the keywords printed on cards */
+  --corner: 3px;
+  --page-max: 1720px; /* widest a page gets */
+  --page-pad: 40px; /* space left and right of a page */
+
+  /* the six domains, as printed on the cards */
+  --fury: #d8352f;
+  --calm: #3f9b47;
+  --mind: #2a7cc2;
+  --body: #e4741c;
+  --chaos: #7d4fc0;
+  --order: #d6ae22;
+
+  /* blue side and red side of a head to head */
+  --blue-side: #2b62b3;
+  --red-side: #b8353c;
+
+  /* gold marks Championships, silver marks Qualifiers */
+  --gold: #e0b341;
+  --silver: #c6ccd6;
+  --on-metal: #17181b; /* text on gold and silver */
+}
+
+/* ---------- dark (what visitors see first) ---------- */
+:root,
+[data-theme='dark'] {
+  --bg: #1a1b1e;
+  --bg-deep: #131416; /* header, sunken areas */
+  --bg-raised: #232529; /* bars, rows under the mouse */
+  --bg-raised-2: #33363c; /* buttons on a bar, empty parts of charts */
+  --line: #303238;
+  --line-strong: #565a63; /* borders of fields and buttons */
+  --text: #f4f3f0;
+  --text-muted: #abadb4;
+  --text-faint: #888b94;
+  --good: #62c799;
+  --bad: #f28171;
+  --win-fill: #23835a; /* matrix and result colours */
+  --loss-fill: #b3402f;
+  --matrix-even: #33363d; /* matrix cell at 50% */
+  --draws-fill: #737781;
+  --blue-text: #8fbbf4;
+  --red-text: #ff9f99;
+  --blue-bar: #5b93e6;
+  --red-bar: #e2575c;
+  --crown-gold: #e0b341;
+  --crown-silver: #c6ccd6;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+/* ---------- light ---------- */
+[data-theme='light'] {
+  --bg: #fff;
+  --bg-deep: #f1f2f4;
+  --bg-raised: #f4f5f7;
+  --bg-raised-2: #e2e4e8;
+  --line: #dfe1e5;
+  --line-strong: #a9adb6;
+  --text: #17181b;
+  --text-muted: #575b63;
+  --text-faint: #696d76;
+  --good: #127247;
+  --bad: #b23422;
+  --win-fill: #1f7f57;
+  --loss-fill: #b8412f;
+  --matrix-even: #eceef1;
+  --draws-fill: #9a9ea8;
+  --blue-text: #1f58a8;
+  --red-text: #b02a32;
+  --blue-bar: #2b62b3;
+  --red-bar: #b8353c;
+  --crown-gold: #b98a16;
+  --crown-silver: #8790a0;
+  --shadow: 0 18px 50px rgba(20, 24, 34, 0.18);
+  color-scheme: light;
+}
+
+/* --accent is the colour of a card set. The page sets --set-dark and --set-light from RIFTBOUND_SETS in events.js
+   (RB.setColours in js/event-labels.js); where no set is meant, the accent is the text colour. */
+body,
+.event-row,
+.globe-card-event,
+.toggle,
+.group {
+  --accent: var(--set-dark, var(--text));
+}
+[data-theme='light'] :is(body, .event-row, .globe-card-event, .toggle, .group) {
+  --accent: var(--set-light, var(--text));
+}
+
+@media (max-width: 1160px) {
+  :root {
+    --page-pad: 28px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --page-pad: 16px;
+  }
+}
+
+/* ---------- plain text ---------- */
+body {
+  margin: 0;
+  overflow-x: hidden;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.45 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+b,
+strong {
+  font-weight: 600;
+}
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* ---------- font files ---------- */
+/* each weight comes in two files: "latin" for English and most names, "latin-ext" for letters such as Š or ł */
+@font-face {
+  font-family: 'Commissioner Flare';
+  src: url(../assets/fonts/commissioner-flare-latin.woff2) format('woff2');
+  font-weight: 500 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Commissioner Flare';
+  src: url(../assets/fonts/commissioner-flare-latin-ext.woff2) format('woff2');
+  font-weight: 500 900;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F;
+}
+@font-face {
+  font-family: 'Barlow SC';
+  src: url(../assets/fonts/barlow-sc-latin-400-normal.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Barlow SC';
+  src: url(../assets/fonts/barlow-sc-latin-ext-400-normal.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F;
+}
+@font-face {
+  font-family: 'Barlow SC';
+  src: url(../assets/fonts/barlow-sc-latin-500-normal.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Barlow SC';
+  src: url(../assets/fonts/barlow-sc-latin-ext-500-normal.woff2) format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F;
+}
+@font-face {
+  font-family: 'Barlow SC';
+  src: url(../assets/fonts/barlow-sc-latin-600-normal.woff2) format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Barlow SC';
+  src: url(../assets/fonts/barlow-sc-latin-ext-600-normal.woff2) format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F;
+}
+@font-face {
+  font-family: 'Barlow SC'; /* the slanted tags */
+  src: url(../assets/fonts/barlow-sc-latin-700-italic.woff2) format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}

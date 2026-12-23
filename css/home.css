@@ -1,0 +1,913 @@
+/* Home page: title, "Next up", globe, list of events. */
+
+.page-home {
+  --page-max: 1440px;
+}
+
+/* ---------- top: title on the left, globe on the right ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  gap: 48px;
+  align-items: center;
+  padding: 34px 0;
+}
+.hero h1 {
+  font-size: clamp(46px, 6.2vw, 92px);
+  font-weight: 820;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.hero-intro {
+  max-width: 30em;
+  margin-top: 22px;
+  font-size: 21px;
+  line-height: 1.38;
+}
+.hero-totals {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+.hero-totals b {
+  color: var(--text);
+}
+
+/* announced events */
+.next-up {
+  max-width: 620px;
+  margin-top: 28px;
+}
+.next-up h2 {
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+.next-up li {
+  border-top: 1px solid var(--line);
+}
+.next-up ol:not(.all) li:nth-child(n + 6) {
+  display: none; /* until "Show all" is clicked */
+}
+.next-up li > * {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: baseline;
+  width: 100%;
+  padding: 8px 0;
+}
+.next-up li > button {
+  cursor: pointer;
+}
+.next-up li > button:hover {
+  background: var(--bg-raised);
+  box-shadow:
+    -10px 0 0 var(--bg-raised),
+    10px 0 0 var(--bg-raised);
+}
+.next-up li > button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+.next-up li b {
+  font-weight: 500;
+}
+.next-up li:first-child > * {
+  padding: 10px 0 11px;
+}
+.next-up li:first-child b {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.next-up-date,
+.next-up-city {
+  color: var(--text-muted);
+}
+.next-up-city {
+  text-align: right;
+}
+#next-up-all {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* ---------- globe (js/globe.js) ---------- */
+.globe {
+  position: relative;
+  height: clamp(420px, 43vw, 610px);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#globe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+#globe.on-dot {
+  cursor: pointer;
+}
+#globe.dragging {
+  cursor: grabbing;
+}
+.globe-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 22px;
+  margin-top: 14px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+.globe-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.globe-key i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.globe-key .finished {
+  background: var(--text);
+}
+.globe-key .upcoming {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--text-muted);
+}
+/* slanted on/off switch */
+.toggle {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-size: 15.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toggle i {
+  position: relative;
+  width: 38px;
+  height: 20px;
+  background: var(--bg-raised-2);
+  transform: skewX(var(--slant));
+  transition: background 0.15s;
+}
+.toggle i::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  background: var(--text-muted);
+  transition:
+    left 0.15s,
+    background 0.15s;
+}
+.toggle:hover i::after {
+  background: var(--text);
+}
+.toggle.on i {
+  background: var(--accent); /* the same colour as the highlighted dots */
+}
+.toggle.on i::after {
+  left: 21px;
+  background: var(--bg);
+}
+.toggle:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* the card that opens at a dot */
+#globe-card {
+  position: absolute;
+  z-index: 5;
+  visibility: hidden;
+  overflow: hidden;
+  width: 312px;
+  max-width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  font-size: 14.5px;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+#globe-card.open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+#globe-card > * {
+  padding-right: 16px;
+  padding-left: 16px;
+}
+#globe-card > p:first-child {
+  padding-top: 13px;
+}
+#globe-card > :last-child {
+  padding-bottom: 15px;
+}
+#globe-card a.globe-card-event {
+  display: block;
+  padding: 0 16px 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.globe-card-art {
+  display: block;
+  margin: 0 -16px 12px;
+}
+.globe-card-art .portrait {
+  --ratio: 3.5;
+  --zoom: 1.05;
+}
+.globe-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.globe-card-chips .set-logo.small {
+  height: 18px;
+}
+.globe-card-title {
+  display: block;
+  margin-top: 8px;
+  font: 800 21px/1.1 var(--font-title);
+}
+.globe-card-where {
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+.globe-card-where span {
+  display: block;
+}
+#globe-card dl {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 3px 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+#globe-card dt {
+  color: var(--text-muted);
+}
+#globe-card dd {
+  font-weight: 500;
+}
+#globe-card .also-in-pictures {
+  display: none; /* shown as pictures below, except where the card is flat */
+}
+.globe-card-heading {
+  margin-top: 12px;
+  color: var(--text-muted);
+}
+.globe-card-top {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+}
+.globe-card-top li {
+  width: 46px;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.globe-card-top .portrait {
+  margin-bottom: 4px;
+}
+.globe-card-top li > span:not(.portrait) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.globe-card-top li > span:last-child {
+  color: var(--text-muted);
+}
+.globe-card-open {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+/* several events at one spot */
+.globe-card-list {
+  margin-top: 10px;
+}
+.globe-card-list button {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: calc(100% + 32px);
+  margin: 0 -16px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.globe-card-list button:hover,
+.globe-card-list button:focus-visible {
+  background: var(--bg-raised);
+}
+.globe-card-list :is(small, span) {
+  display: block;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+.globe-card-list b {
+  display: block;
+}
+#globe-card .back {
+  all: unset;
+  display: block;
+  padding: 12px 16px 2px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+/* ---------- list of events ---------- */
+.events-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 30px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.events-head h2 {
+  font-size: 34px;
+}
+.events-columns,
+.event-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px 424px 132px 226px;
+  column-gap: 26px;
+}
+.events-columns {
+  margin-top: 24px;
+  padding-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+.events-columns span:nth-child(even) {
+  text-align: right;
+}
+
+/* headings between the events, and the line where a ban list came in */
+.group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 26px 0 12px;
+  font-size: 22px;
+}
+.events-list > .group:first-child {
+  padding-top: 8px;
+}
+.group-name {
+  line-height: 1;
+}
+.group small,
+.group .set-code {
+  color: var(--text-muted);
+  font: 400 15px/1 var(--font-text);
+}
+.ban-line {
+  padding: 9px 0 10px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-deep);
+  box-shadow:
+    calc(var(--page-pad) * -1) 0 0 var(--bg-deep),
+    var(--page-pad) 0 0 var(--bg-deep);
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+
+/* one event. The whole row is a link: the title's ::after covers it */
+.event-row {
+  position: relative;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.events-list > .event-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.event-row:hover {
+  background: var(--bg-raised);
+  box-shadow: calc(var(--page-pad) * -1) 0 0 var(--bg-raised);
+}
+.event-main {
+  min-width: 0;
+  padding-top: 16px;
+}
+.event-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.event-set {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* no need to repeat what the heading above already says */
+.events-list:is([data-sort='date'], [data-sort='meta']) .event-set,
+.events-list[data-sort='meta'] .event-row .ban {
+  display: none;
+}
+.event-row h3 {
+  margin-top: 8px;
+  font-size: 25px;
+  line-height: 1.08;
+}
+.event-row.tier-plain h3 {
+  font-size: 23px;
+  font-weight: 700;
+}
+.event-row h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.event-row h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.event-row h3 a:focus-visible {
+  outline: none;
+}
+.event-row h3 a:focus-visible::after {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.event-row:hover h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+}
+.event-where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-size: 15.5px;
+}
+.region {
+  all: unset;
+  position: relative;
+  z-index: 2; /* above the row's link */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.region svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+button.region {
+  cursor: pointer;
+}
+button.region:is(:hover, :focus-visible) {
+  color: var(--text);
+}
+button.region:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+button.region:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+.event-count {
+  padding-top: 16px;
+  line-height: 1.2;
+  text-align: right;
+}
+.event-count b {
+  display: block;
+  font: 800 30px/1 var(--font-title);
+}
+.event-count span {
+  display: block;
+  font-size: 15.5px;
+}
+.event-count small {
+  display: block;
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+.event-featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 16px;
+}
+.event-featured li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 4px 11px;
+  align-items: center;
+  min-width: 0;
+}
+.event-featured .portrait {
+  grid-row: 1 / 3;
+}
+.featured-name {
+  align-self: end;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.featured-name.long {
+  font-size: 14px;
+}
+.event-featured .chip {
+  align-self: start;
+  justify-self: start;
+  margin-left: 2px;
+}
+.event-summary {
+  grid-area: 2 / 1 / 3 / 4;
+  padding: 9px 0 16px;
+  color: var(--text-muted);
+  font-size: 15.5px;
+  line-height: 1.38;
+}
+.event-winner {
+  grid-row: 1 / 3;
+  grid-column: 4;
+  min-width: 0;
+  line-height: 1.25;
+  text-align: right;
+}
+.event-winner small {
+  display: none; /* the column heading says it */
+  color: var(--text-muted);
+}
+.event-winner b {
+  display: block;
+  font-size: 17.5px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.event-winner span {
+  color: var(--text-muted);
+}
+/* the winner's picture runs off the right edge behind a slanted cut; gold and silver edges mark Championships and Qualifiers */
+.event-art {
+  --edge: var(--line);
+  --lean: 30px;
+  position: relative;
+  grid-row: 1 / 3;
+  grid-column: 5;
+  align-self: stretch;
+  overflow: hidden;
+  margin-right: calc(var(--page-pad) * -1);
+  background: var(--edge);
+  clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%);
+}
+.event-art .portrait {
+  --ratio: 2.02;
+  --zoom: 1.02;
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%);
+}
+.tier-gold .event-art {
+  --edge: var(--gold);
+}
+.tier-silver .event-art {
+  --edge: var(--silver);
+}
+:is(.tier-gold, .tier-silver) .event-art .portrait {
+  clip-path: polygon(calc(var(--lean) + 7px) 0, 100% 0, 100% 100%, 7px 100%);
+}
+
+.site-footer {
+  margin-top: 46px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+.site-footer a {
+  color: inherit;
+}
+
+/* ---------- small windows ---------- */
+@media (max-width: 1300px) {
+  .events-columns {
+    display: none;
+  }
+  .event-row {
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 1fr) 104px 130px 226px;
+    column-gap: 24px;
+  }
+  .event-main {
+    grid-area: 1 / 1;
+  }
+  .event-count {
+    grid-area: 1 / 2;
+  }
+  .event-winner {
+    grid-area: 1 / 3;
+    padding-top: 16px;
+  }
+  .event-winner small {
+    display: block;
+  }
+  .event-featured {
+    grid-area: 2 / 1 / 3 / 4;
+    max-width: 460px;
+    padding-top: 13px;
+  }
+  .event-summary {
+    grid-area: 3 / 1 / 4 / 4;
+  }
+  .event-art {
+    grid-area: 1 / 4 / 4 / 5;
+  }
+  .event-art .portrait {
+    --ratio: 1.05;
+    --zoom: 1.35;
+  }
+}
+@media (max-width: 1160px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 30px;
+  }
+  .hero-intro {
+    font-size: 19px;
+  }
+  .next-up li > * {
+    grid-template-columns: 118px minmax(0, 1fr);
+  }
+  .next-up-city {
+    display: none;
+  }
+}
+/* the globe's card docks below the globe, without pictures ("docked" in js/globe.js uses the same width) */
+@media (max-width: 960px) {
+  #globe-card {
+    top: auto !important;
+    right: var(--page-pad);
+    bottom: -72px;
+    left: var(--page-pad) !important;
+    width: auto;
+    max-width: none;
+  }
+  #globe-card :is(.globe-card-art, .globe-card-heading, .globe-card-top) {
+    display: none;
+  }
+  #globe-card .also-in-pictures {
+    display: block;
+  }
+  #globe-card a.globe-card-event {
+    position: relative;
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
+  #globe-card dl {
+    gap: 2px 10px;
+    margin-top: 9px;
+    padding-top: 9px;
+    line-height: 1.3;
+  }
+  #globe-card a .globe-card-where span {
+    display: inline;
+    margin-right: 10px;
+  }
+  #globe-card a .globe-card-title {
+    padding-right: 92px;
+  }
+  #globe-card a .globe-card-open {
+    position: absolute;
+    top: 43px;
+    right: 16px;
+    margin: 0;
+    font-size: 15.5px;
+  }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  #globe-card {
+    right: -14px;
+    bottom: -104px;
+    left: -14px !important;
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  /* title, globe, then "Next up" */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+    padding: 22px 0 26px;
+  }
+  .hero-text {
+    display: contents;
+  }
+  .hero h1 {
+    font-size: min(calc((100vw - 2 * var(--page-pad)) / 6.95), 72px);
+    line-height: 1.02;
+  }
+  .hero-intro {
+    margin-top: 16px;
+  }
+  .hero-totals {
+    font-size: 16.5px;
+  }
+  .hero-globe {
+    order: 2;
+    margin: 20px calc(var(--page-pad) * -1) 0;
+  }
+  .globe {
+    height: min(102vw, 440px);
+  }
+  .globe-bar {
+    gap: 7px 18px;
+    margin-top: 12px;
+    padding: 0 var(--page-pad);
+  }
+  .toggle {
+    flex-basis: 100%;
+    justify-content: center;
+    padding: 6px 0;
+  }
+  .next-up {
+    order: 3;
+    max-width: none;
+  }
+  .next-up li > * {
+    grid-template-columns: 112px minmax(0, 1fr);
+    padding: 11px 0;
+  }
+  #next-up-all {
+    padding: 8px 0;
+  }
+
+  .events-head {
+    display: block;
+    padding-top: 22px;
+  }
+  .events-head h2 {
+    font-size: 30px;
+  }
+  .events-head .options {
+    justify-content: space-between;
+  }
+  .group {
+    padding: 24px 0 11px;
+    font-size: 20px;
+  }
+  .events-list > .group:first-child {
+    padding-top: 18px;
+  }
+  .set-logo.medium {
+    height: 30px;
+  }
+  .ban-line {
+    padding: 11px 0;
+  }
+
+  /* one event: text on the left, picture on the right, then pilots, featured legends and the summary across */
+  .event-row {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) 36vw;
+    column-gap: 10px;
+    padding-bottom: 16px;
+  }
+  .event-chips {
+    gap: 5px 11px;
+  }
+  .event-row h3 {
+    font-size: 26px;
+  }
+  .event-row.tier-plain h3 {
+    font-size: 24px;
+  }
+  .event-row h3 .host {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.66em;
+    white-space: normal;
+  }
+  .event-where {
+    gap: 1px 14px;
+  }
+  .event-where span:first-child {
+    flex-basis: 100%;
+  }
+  .event-where .region {
+    flex-basis: auto;
+    padding: 4px 0;
+  }
+  .event-art {
+    --lean: 26px;
+    grid-area: 1 / 2 / 3 / 3;
+    min-height: 140px;
+  }
+  .event-art .portrait {
+    --ratio: 0.66;
+    --zoom: 1.75;
+  }
+  .event-winner {
+    grid-area: 2 / 1;
+    padding: 7px 0 0;
+    text-align: left;
+  }
+  .event-winner :is(small, b, span) {
+    display: inline;
+    font-size: 16px;
+  }
+  .event-winner b {
+    margin: 0 5px;
+  }
+  .event-count {
+    display: flex;
+    grid-area: 3 / 1 / 4 / 3;
+    gap: 7px;
+    align-items: baseline;
+    padding-top: 13px;
+    text-align: left;
+  }
+  .event-count b {
+    font-size: 25px;
+  }
+  .event-count :is(span, small) {
+    margin: 0;
+    font-size: 16px;
+  }
+  .event-count small {
+    margin-left: 10px;
+  }
+  .event-featured {
+    grid-area: 4 / 1 / 5 / 3;
+    gap: 8px;
+    max-width: none;
+    padding-top: 11px;
+  }
+  .event-featured li {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 6px 8px;
+  }
+  .event-featured .portrait {
+    grid-row: 1;
+    width: 34px;
+  }
+  .featured-name {
+    align-self: center;
+    font-size: 15.5px;
+  }
+  .featured-name.long {
+    font-size: 13.5px;
+  }
+  .event-featured .chip {
+    grid-column: 1 / 3;
+    margin-left: 3px;
+    font-size: 12.5px;
+  }
+  .event-summary {
+    grid-area: 5 / 1 / 6 / 3;
+    padding: 11px 0 0;
+  }
+}
+@media (max-width: 380px) {
+  .event-featured .chip {
+    padding-right: 6px;
+    padding-left: 6px;
+    font-size: 12px;
+  }
+}

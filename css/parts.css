@@ -1,0 +1,1913 @@
+/* Parts used on several pages: header, buttons, tags, legend pictures, the "Events shown" bar, tables, tooltip. */
+
+/* ---------- basics ---------- */
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+[hidden] {
+  display: none !important;
+}
+/* a page below its title area */
+.content {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-pad) 72px;
+}
+@media (max-width: 760px) {
+  .content {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 48px);
+  }
+}
+
+.muted {
+  color: var(--text-muted);
+}
+.good {
+  color: var(--good);
+}
+.bad {
+  color: var(--bad);
+}
+.blue-text {
+  color: var(--blue-text);
+}
+.red-text {
+  color: var(--red-text);
+}
+.nowrap {
+  white-space: nowrap;
+}
+/* a longer and a shorter wording of the same text */
+.phone-text {
+  display: none;
+}
+@media (max-width: 760px) {
+  .phone-text {
+    display: inline;
+  }
+  .wide-text {
+    display: none;
+  }
+}
+/* text for screen readers only */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lead {
+  max-width: 110ch;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+.empty {
+  padding: 8px 0;
+  color: var(--text-muted);
+}
+svg.chevron {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+[aria-expanded='true'] > svg.chevron {
+  transform: rotate(180deg);
+}
+svg.external {
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.28em;
+  vertical-align: 0.02em;
+}
+
+/* ---------- buttons ---------- */
+
+/* looks like a link, is a button */
+.link {
+  all: unset;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.link:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* .button = outlined, .button.solid = filled (the main action), .button.quiet = no border */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner);
+  background: none;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.button:hover {
+  border-color: var(--text);
+}
+.button svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.button.solid {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+.button.solid:hover {
+  opacity: 0.88;
+}
+.button.solid:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.button.quiet {
+  padding: 0 8px;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+.button.quiet:hover {
+  color: var(--text);
+}
+/* "Show more" under a list */
+.button.more {
+  display: flex;
+  margin: 18px auto 0;
+}
+@media (max-width: 760px) {
+  .button {
+    height: 42px;
+  }
+}
+
+/* slanted option buttons: sorting, tabs, and the "Events shown" bar. The chosen one (class "active") is filled */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.options-label {
+  margin-right: 8px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+.options button,
+#tabs button,
+.picker-choices button {
+  all: unset;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.options button::before,
+#tabs button::before,
+.picker-choices button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(var(--slant));
+}
+.options button:hover,
+#tabs button:hover {
+  color: var(--text);
+}
+.options button.active,
+#tabs button.active,
+.picker-choices button.active {
+  color: var(--bg);
+  font-weight: 600;
+}
+.options button.active::before,
+#tabs button.active::before,
+.picker-choices button.active::before {
+  background: var(--text);
+}
+.options button:focus-visible,
+#tabs button:focus-visible,
+.picker-choices button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+@media (max-width: 760px) {
+  .options {
+    gap: 0;
+    margin: 10px -8px 0;
+  }
+  .options button {
+    padding: 9px 12px;
+    font-size: 15.5px;
+  }
+  .options-label {
+    display: none;
+  }
+}
+
+/* ---------- header ---------- */
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 62px;
+  padding: 0 max(var(--page-pad), calc((100% - var(--page-max)) / 2 + var(--page-pad)));
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+#home-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-right: 8px;
+  color: var(--text);
+  font: 800 17px/1 var(--font-title);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+.logo-blue {
+  fill: var(--blue-bar);
+}
+.logo-red {
+  fill: var(--red-bar);
+}
+
+/* the two ways to pick what to look at: one event (filled, in the colour of its set) and every legend over all events */
+#event-switch {
+  min-width: 0;
+}
+#event-button,
+#all-legends-link {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--corner);
+  font-size: 16.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#event-button {
+  background: var(--accent);
+  color: var(--bg);
+}
+#event-button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#event-button:hover,
+#event-button[aria-expanded='true'] {
+  background: var(--text);
+  border-color: var(--text);
+}
+#event-button svg,
+#all-legends-link svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+#event-button svg.chevron {
+  width: 14px;
+  height: 14px;
+}
+#all-legends-link {
+  border-color: var(--line-strong);
+  background: var(--bg-raised);
+}
+#all-legends-link:hover {
+  border-color: var(--text);
+}
+#all-legends-link[aria-current] {
+  border-color: var(--text);
+  box-shadow: inset 0 -3px 0 var(--text);
+}
+#event-button:focus-visible,
+#all-legends-link:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* the tabs of an event page */
+#tabs {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#tabs::-webkit-scrollbar {
+  display: none;
+}
+#tabs button {
+  flex: none;
+}
+#theme {
+  margin-left: auto;
+}
+
+/* thin moving line under the header while a page loads */
+.loading #header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 30%;
+  height: 2px;
+  background: var(--accent);
+  animation: loading 1s linear infinite;
+}
+@keyframes loading {
+  from {
+    left: -30%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+/* what fits beside the tabs: the site's name goes first, then the rankings link (it is also the first line of the event menu) */
+@media (max-width: 1560px) {
+  .page-event #home-link span {
+    display: none;
+  }
+}
+.page-home #home-link span {
+  display: none; /* the title is on the page itself */
+}
+@media (max-width: 1360px) {
+  .page-event #all-legends-link {
+    display: none;
+  }
+}
+@media (max-width: 1160px) {
+  #tabs button {
+    padding-right: 9px;
+    padding-left: 9px;
+    font-size: 15.5px;
+  }
+}
+@media (max-width: 960px) {
+  .page-event #event-switch {
+    flex: 0 1 auto;
+    max-width: 210px;
+  }
+  #theme span {
+    display: none;
+  }
+}
+/* phones: one row, plus a row of tabs on event pages. The home page needs no logo (it only leads there), so both buttons fit;
+   All Legend Rankings needs no button to itself; event pages have it as the first line of the event menu */
+@media (max-width: 760px) {
+  #header {
+    flex-wrap: wrap;
+    gap: 8px;
+    height: auto;
+    padding: calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 10px) 8px
+      calc(env(safe-area-inset-left) + var(--page-pad));
+  }
+  #home-link {
+    margin-right: 2px;
+    padding: 7px 0;
+  }
+  #home-link span,
+  .page-home #home-link,
+  .page-all-legends #all-legends-link {
+    display: none;
+  }
+  .logo {
+    width: 30px;
+    height: 30px;
+  }
+  #event-switch,
+  .page-event #event-switch {
+    flex: 1 1 0;
+    max-width: none;
+  }
+  #event-button,
+  #all-legends-link {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+  }
+  #event-button svg.chevron {
+    margin-left: auto;
+  }
+  .page-home :is(#event-switch, #all-legends-link) {
+    flex: 1 1 auto;
+    width: auto;
+  }
+  .page-home :is(#event-button, #all-legends-link) {
+    justify-content: center;
+    gap: 6px;
+    padding: 0 7px;
+    font-size: 15px;
+  }
+  .page-home :is(#event-button, #all-legends-link) > svg:first-child {
+    display: none;
+  }
+  .page-home #event-button svg.chevron {
+    width: 12px;
+    margin-left: 0;
+  }
+  #theme {
+    width: 44px;
+    padding: 0;
+  }
+  #theme svg {
+    width: 20px;
+    height: 20px;
+  }
+  #tabs {
+    flex: 0 0 calc(100% + var(--page-pad) + 10px);
+    order: 9;
+    gap: 0;
+    margin: 0 -10px 0 calc(var(--page-pad) * -1);
+    padding: 0 calc(var(--page-pad) - 6px);
+  }
+  #tabs button {
+    padding: 9px 13px;
+    font-size: 16.5px;
+  }
+}
+/* the narrowest phones: both buttons and the light switch still share one line */
+@media (max-width: 359px) {
+  .page-home :is(#event-button, #all-legends-link) {
+    padding: 0 5px;
+    font-size: 14px;
+  }
+  .page-home #event-button svg.chevron {
+    display: none;
+  }
+  .page-home #theme {
+    width: 30px;
+  }
+}
+
+/* the list that opens from the event button */
+#event-menu {
+  position: fixed;
+  z-index: 60;
+  width: 430px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100vh - 84px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+#event-menu a {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 14px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+#event-menu a:last-child {
+  border-bottom: 0;
+}
+#event-menu a:hover,
+#event-menu a:focus-visible {
+  background: var(--bg-raised);
+}
+#event-menu a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+#event-menu .portrait {
+  grid-row: 1 / 4;
+  margin-top: 3px;
+}
+#event-menu b {
+  color: var(--text);
+  font-size: 16.5px;
+  line-height: 1.25;
+}
+#event-menu small {
+  margin-left: 8px;
+  color: var(--accent);
+  font-size: 13px;
+}
+#event-menu .menu-winner {
+  color: var(--text);
+}
+#event-menu .menu-rankings {
+  align-items: center;
+  background: var(--bg-raised);
+}
+#event-menu .menu-rankings svg {
+  grid-row: 1 / 3;
+  justify-self: center;
+  width: 26px;
+  height: 26px;
+  color: var(--text);
+}
+@media (max-width: 760px) {
+  #event-menu {
+    right: 10px;
+    left: 10px !important;
+    width: auto;
+  }
+  #event-menu a {
+    padding: 13px 14px;
+  }
+}
+
+/* ---------- legend pictures ----------
+   The face is cut out of the card picture. --face-x, --face-y and --face-zoom come from RB.LEGEND_ART in js/legends.js; the band
+   under it has the card's two domain colours. --ratio = width / height of the cut, --zoom = how much bigger than the cut the card is */
+.portrait {
+  --ratio: 1;
+  --zoom: 2;
+  --z: max(1.02, calc(var(--zoom) * var(--face-zoom, 1)));
+  --band: 4px;
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  background: var(--bg-raised-2);
+}
+.portrait img {
+  position: absolute;
+  top: clamp(calc(100% - var(--z) * var(--ratio) * 139.4%), calc(46% - var(--face-y, 19) * var(--z) * var(--ratio) * 1.394%), 0%);
+  left: clamp(calc(100% - var(--z) * 100%), calc(50% - var(--face-x, 52) * var(--z) * 1%), 0%);
+  display: block;
+  width: calc(var(--z) * 100%);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 360 / 502;
+}
+.portrait::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--band);
+  background: linear-gradient(102deg, var(--domain-1, var(--text-faint)) 50%, var(--domain-2, var(--text-faint)) 50.5%);
+}
+.portrait.size-22 {
+  --band: 2px;
+  --zoom: 2.3;
+  width: 22px;
+}
+.portrait.size-28 {
+  --band: 3px;
+  --zoom: 2.2;
+  width: 28px;
+}
+.portrait.size-34 {
+  --band: 3px;
+  width: 34px;
+}
+.portrait.size-40 {
+  --band: 3px;
+  width: 40px;
+}
+.portrait.size-56 {
+  width: 56px;
+}
+.portrait.size-72 {
+  --band: 5px;
+  width: 78px;
+}
+.portrait.wide {
+  --ratio: 1.9;
+  --zoom: 1.12;
+  --band: 5px;
+  width: 100%;
+}
+/* initials show when a picture is missing */
+.initials {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  font: 700 14px/1 var(--font-text);
+}
+.no-image img {
+  display: none;
+}
+.no-image .initials {
+  display: flex;
+}
+
+/* ---------- slanted tags, like the keywords printed on cards (RB.chip) ---------- */
+.chip {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding: 3px 8px 4px;
+  color: var(--chip-text, var(--text));
+  font: italic 700 13px/1 var(--font-text);
+  white-space: nowrap;
+}
+.chip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--chip, var(--bg-raised-2));
+  transform: skewX(var(--slant));
+}
+.chip.gold {
+  --chip: var(--gold);
+  --chip-text: var(--on-metal);
+}
+.chip.silver {
+  --chip: var(--silver);
+  --chip-text: var(--on-metal);
+}
+.chip[data-tip] {
+  cursor: help;
+}
+
+/* small crown: a metal card of the legend could be won */
+.crown {
+  display: inline-block;
+  width: 13px;
+  height: 10px;
+  margin-left: 5px;
+  vertical-align: 0.02em;
+  cursor: help;
+}
+.crown svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.crown.gold path {
+  fill: var(--crown-gold);
+}
+.crown.silver path {
+  fill: var(--crown-silver);
+}
+
+/* ---------- facts about an event: set logo, ban list, current meta ---------- */
+.set-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  border-radius: var(--corner);
+}
+.set-logo.small {
+  height: 22px;
+}
+.set-logo.medium {
+  height: 34px;
+}
+.set-name {
+  color: var(--accent);
+  font-family: var(--font-title);
+  font-weight: 800;
+}
+.ban,
+.current-meta,
+.set-code {
+  color: var(--text-muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.ban.after {
+  color: var(--text);
+}
+.current-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.current-meta::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  transform: skewX(var(--slant));
+}
+/* the host after an event's name, "(LigaFest)" */
+.host {
+  color: var(--text-muted);
+  font: 400 0.72em/1 var(--font-text);
+  white-space: nowrap;
+}
+
+/* ---------- title area of event pages and All Legend Rankings ----------
+   The picture runs off the right edge behind a slanted cut; the edge of the cut is gold for Championships, silver for Qualifiers. */
+.masthead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  max-width: var(--page-max);
+  min-height: 158px;
+  margin: 0 auto;
+  padding: 20px var(--page-pad) 18px;
+}
+.masthead-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.masthead h1 {
+  font-size: clamp(32px, 3.5vw, 50px);
+}
+.masthead-chips + h1 {
+  margin-top: 11px;
+}
+.masthead h1 .host {
+  margin-left: 0.2em;
+  font-size: 0.56em;
+}
+.masthead-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 24px;
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+.masthead-facts b {
+  color: var(--text);
+}
+.masthead-winner {
+  --art-width: 300px;
+  flex: none;
+  padding-right: calc(var(--art-width) - var(--page-pad) + 26px);
+  text-align: right;
+}
+.masthead-winner p {
+  line-height: 1.22;
+}
+.masthead-winner small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+.masthead-winner p b {
+  display: block;
+  font-size: 20px;
+}
+.masthead-winner p span {
+  color: var(--text-muted);
+}
+.masthead-art {
+  --edge: var(--line);
+  --lean: 35px;
+  position: absolute;
+  top: 0;
+  right: calc(50% - var(--page-width, 100vw) / 2);
+  bottom: 0;
+  width: calc(var(--art-width) + var(--page-width, 100vw) / 2 - 50%);
+  clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%);
+  background: var(--edge);
+  view-transition-name: art; /* the picture glides here when an event is opened, see js/app.js */
+}
+.masthead-art .portrait {
+  --ratio: 2.02;
+  --zoom: 1.02;
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%);
+}
+.tier-gold .masthead-art {
+  --edge: var(--gold);
+}
+.tier-silver .masthead-art {
+  --edge: var(--silver);
+}
+:is(.tier-gold, .tier-silver) .masthead-art .portrait {
+  clip-path: polygon(calc(var(--lean) + 8px) 0, 100% 0, 100% 100%, 8px 100%);
+}
+@media (max-width: 1160px) {
+  .masthead-winner {
+    --art-width: 240px;
+  }
+  .masthead-art .portrait {
+    --ratio: 1.6;
+    --zoom: 1.12;
+  }
+}
+/* phones: tags and title beside the picture, facts and winner below across the full width */
+@media (max-width: 760px) {
+  .masthead {
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-columns: minmax(0, 1fr) 132px;
+    gap: 0 12px;
+    min-height: 0;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .masthead-main,
+  .masthead-winner {
+    display: contents;
+  }
+  .masthead-chips {
+    grid-area: 1 / 1;
+    gap: 5px 9px;
+  }
+  .masthead-chips .chip {
+    font-size: 12.5px;
+  }
+  .masthead-chips .set-logo {
+    height: 18px;
+  }
+  .masthead-chips :is(.ban, .current-meta) {
+    font-size: 13.5px;
+  }
+  .masthead h1 {
+    grid-area: 2 / 1;
+    font-size: 33px;
+  }
+  .masthead-chips + h1 {
+    margin-top: 10px;
+  }
+  .masthead h1 .host {
+    display: block;
+    margin: 4px 0 0;
+  }
+  .masthead-facts {
+    grid-area: 3 / 1 / 4 / 3;
+    gap: 0 14px;
+    margin-top: 12px;
+    font-size: 16px;
+  }
+  .masthead-winner p {
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: 4 / 1 / 5 / 3;
+    align-items: baseline;
+    gap: 0 8px;
+    margin-top: 4px;
+    font-size: 16px;
+    text-align: left;
+  }
+  .masthead-winner small {
+    font-size: 16px;
+  }
+  .masthead-winner p b {
+    font-size: 16.5px;
+  }
+  .masthead-art {
+    --lean: 24px;
+    position: relative;
+    right: auto;
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: stretch;
+    width: auto;
+    min-height: 104px;
+    margin: -14px calc(var(--page-pad) * -1) 0 0;
+  }
+  .masthead-art .portrait {
+    --ratio: 1.25;
+    --zoom: 1.3;
+  }
+}
+
+/* ---------- the "Events shown" bar (js/picker.js) ----------
+   A band across the whole window with big buttons, so it is clear which events the numbers come from and how to change that. */
+.picker-slot {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 0 calc(50% - var(--page-width, 100vw) / 2);
+  padding: 13px calc(var(--page-width, 100vw) / 2 - 50%);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-raised);
+}
+.picker {
+  position: relative;
+  flex: 1 1 760px;
+  min-width: 0;
+}
+.picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+.picker-label {
+  font: 800 21px/1.1 var(--font-title);
+}
+.picker-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 0 5px;
+}
+.picker-choices button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 18px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+}
+.picker-choices button::before {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raised-2);
+}
+.picker-choices button:hover::before {
+  border-color: var(--text);
+}
+.picker-choices button.active::before {
+  border-color: var(--text);
+}
+.picker-choices svg.chevron {
+  width: 14px;
+  height: 14px;
+}
+.picker-summary {
+  flex: 1 1 280px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 15.5px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.picker-summary b {
+  color: var(--text);
+}
+
+/* the list that opens from "Choose events" */
+.picker-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 14;
+  width: min(660px, calc(var(--page-width, 100vw) - 2 * var(--page-pad)));
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.picker-head p {
+  color: var(--text-muted);
+}
+.picker-head [data-show] {
+  margin-left: auto;
+}
+.picker-list h3 {
+  margin: 16px 0 8px;
+  font-size: 17px;
+}
+.picker-metas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.picker-list label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.picker-list label i {
+  color: var(--text-muted);
+  font-style: normal;
+}
+.picker-events {
+  max-height: 290px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.picker-events label {
+  display: flex;
+  gap: 4px 10px;
+  padding: 7px 4px;
+  border-top: 1px solid var(--line);
+}
+.picker-events label:first-child {
+  border-top: 0;
+}
+.picker-events label:hover {
+  background: var(--bg-raised);
+}
+.picker-event {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  min-width: 0;
+}
+.picker-event em {
+  color: var(--accent);
+  font-size: 14px;
+  font-style: normal;
+}
+.picker-event > span,
+.picker-date {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+/* events that cannot have one of the two legends (see fade in js/picker.js) */
+.picker-list .faded,
+.picker-list .faded :is(i, span) {
+  color: var(--text-faint);
+}
+.picker-list .faded b {
+  font-weight: 400;
+}
+.picker-list .faded input {
+  opacity: 0.55;
+}
+/* small windows: the sentence moves up beside the label, the buttons get a row of their own */
+@media (min-width: 761px) and (max-width: 1160px) {
+  .picker {
+    flex-basis: 500px;
+  }
+  .picker-choices {
+    flex: 1 1 100%;
+    order: 3;
+  }
+  .picker-choices button {
+    padding: 0 14px;
+    font-size: 16px;
+  }
+  .picker-slot > .control {
+    align-self: flex-end;
+    height: 44px;
+  }
+}
+@media (max-width: 760px) {
+  .picker-slot {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .picker {
+    flex-basis: 100%;
+  }
+  .picker-choices {
+    display: grid;
+    flex: 1 1 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+  }
+  .picker-choices button:last-child:nth-child(odd) {
+    grid-column: 1 / 3;
+  }
+  .picker-choices button {
+    height: 46px;
+    padding: 0 6px;
+    font-size: 16px;
+  }
+  .picker-summary {
+    flex-basis: 100%;
+  }
+  .picker-list {
+    padding: 14px;
+  }
+  .picker-metas {
+    gap: 12px 20px;
+  }
+  .picker-events {
+    max-height: 300px;
+  }
+  .picker-events label {
+    flex-wrap: wrap;
+    padding: 10px 4px;
+  }
+  .picker-date {
+    flex-basis: 100%;
+    margin-top: -2px;
+    padding-left: 31px;
+  }
+}
+
+/* ---------- controls above a table ---------- */
+.tab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 20px;
+  margin-bottom: 15px;
+}
+.tab-head h2 {
+  font-size: 29px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin: 16px 0;
+}
+.tab-head + .controls {
+  margin-top: 0;
+}
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.control.push {
+  margin-left: auto;
+}
+.control.checkbox {
+  color: var(--text);
+  cursor: pointer;
+}
+.controls .count {
+  color: var(--text-muted);
+}
+.controls .note {
+  flex: 1 1 200px;
+  color: var(--text-muted);
+  font-size: 15.5px;
+}
+select,
+input[type='number'],
+input[type='search'] {
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner);
+  background-color: transparent;
+  color: var(--text);
+  font-weight: 500;
+  -webkit-appearance: none;
+  appearance: none;
+}
+select {
+  max-width: 100%;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%238b8e97' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-repeat: no-repeat;
+  background-size: 12px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+select option {
+  background: var(--bg);
+  color: var(--text);
+}
+input[type='number'] {
+  width: 62px;
+  -moz-appearance: textfield;
+}
+input[type='number']::-webkit-inner-spin-button {
+  opacity: 0.5;
+}
+input[type='search'] {
+  width: 240px;
+}
+input::placeholder {
+  color: var(--text-faint);
+  opacity: 1;
+}
+select:hover,
+input:hover {
+  border-color: var(--text-muted);
+}
+select:focus-visible,
+input:focus-visible {
+  border-color: var(--text);
+  outline: 1px solid var(--text);
+  outline-offset: 0;
+}
+input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--text);
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .tab-head h2 {
+    font-size: 26px;
+  }
+  .controls {
+    gap: 10px 14px;
+  }
+  /* menus share the width that is left, number fields stay small */
+  .control {
+    gap: 8px;
+    min-width: 0;
+  }
+  .control.push {
+    margin-left: 0;
+  }
+  .control:has(select) {
+    flex: 1 1 calc(50% - 7px);
+  }
+  .control:has(.wide-field) {
+    flex-basis: 100%;
+  }
+  .control select {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+  }
+  .controls .note {
+    flex-basis: 100%;
+    order: 9;
+  }
+  select,
+  input[type='number'],
+  input[type='search'] {
+    height: 42px;
+    font-size: 16px; /* smaller text makes iPhones zoom in on the field */
+  }
+  .controls > input[type='search'] {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  input[type='checkbox'] {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+/* ---------- tables ---------- */
+.table-wrap {
+  margin: 0 calc(var(--page-pad) * -1);
+  padding: 0 var(--page-pad);
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  font-size: 15.5px;
+  font-variant-numeric: tabular-nums;
+}
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 9px 9px 8px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: left;
+  vertical-align: bottom;
+}
+.table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.25;
+  vertical-align: middle;
+}
+.table :is(th, td):first-child {
+  padding-left: 0;
+}
+.table :is(th, td):last-child {
+  padding-right: 0;
+}
+.table .number {
+  text-align: right;
+}
+.table td.number {
+  white-space: nowrap;
+}
+.table .center {
+  text-align: center;
+}
+.table tbody tr:hover > td {
+  background: var(--bg-raised);
+}
+/* .fits is set by RB.fitTables when the table is not wider than the window: its headings then stay in view under the header.
+   .more-right is set while a table that scrolls sideways has more columns to the right: it fades out there */
+.table-wrap.fits {
+  overflow: clip;
+}
+.table-wrap.fits .table th {
+  top: calc(var(--header-height, 62px) - 1px);
+}
+.table-wrap.more-right {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 min(60px, 5vw));
+  mask-image: linear-gradient(to left, transparent, #000 min(60px, 5vw));
+}
+/* small letters in results, "14W 2L 1D" */
+.table td i,
+.compare td i,
+#tooltip i,
+.record i {
+  margin: 0 0.22em 0 0.06em;
+  color: var(--text-muted);
+  font-size: 0.76em;
+  font-style: normal;
+  font-weight: 500;
+}
+:is(.table td, .compare td, #tooltip, .record) i:not(:has(+ i)) {
+  margin-right: 0;
+}
+.made-missed {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* picture and name of a legend */
+.legend-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  vertical-align: middle;
+}
+.legend-name b {
+  display: block;
+  font-size: 16.5px;
+  line-height: 1.2;
+}
+.legend-name .epithet {
+  display: block;
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.2;
+}
+
+/* sortable boards: Legend Rankings and All Legend Rankings (RB.board in js/widgets.js) */
+.board thead button,
+#floating-head button {
+  all: unset;
+  cursor: pointer;
+}
+.board thead button:hover,
+#floating-head button:hover,
+.board th.sorted,
+#floating-head .sorted {
+  color: var(--text);
+}
+.board th.sorted,
+#floating-head .sorted {
+  font-weight: 600;
+}
+.board thead button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+.arrow {
+  margin-left: 3px;
+}
+.board th.number {
+  max-width: 84px;
+}
+.board tbody tr:not(.details-row) > td {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+.board .col-legend {
+  min-width: 218px;
+}
+.board :is(a, button).legend-cell:hover .legend-name b {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.board td.col-tags {
+  min-width: 176px;
+  max-width: 236px;
+  line-height: 0;
+}
+.board td.col-tags .chip {
+  margin: 2px 5px 2px 2px;
+}
+.board td.has-bar {
+  min-width: 66px;
+}
+.board tr.faded > td,
+.board tr.faded > td b {
+  color: var(--text-faint);
+}
+.board tr.faded .portrait {
+  opacity: 0.5;
+}
+.place {
+  color: var(--text-muted);
+  font: 800 17px/1 var(--font-title);
+}
+.place.top {
+  color: var(--text);
+}
+/* phones only: place number and tags inside the legend column */
+.phone-place,
+.phone-tags {
+  display: none;
+}
+
+/* thin bar under a number. .centred grows left or right from the middle, which is 50% */
+.table .cell-bar {
+  position: relative;
+  display: block;
+  height: 3px;
+  margin: 3px 0 0;
+  background: var(--line);
+}
+.cell-bar > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--text-muted);
+}
+.table .cell-bar > i {
+  margin: 0;
+}
+.cell-bar.centred {
+  background: linear-gradient(90deg, var(--line) 0 calc(50% - 1px), var(--line-strong) 0 calc(50% + 1px), var(--line) 0);
+}
+.cell-bar.up > i {
+  background: var(--good);
+}
+.cell-bar.down > i {
+  left: auto;
+  background: var(--bad);
+}
+
+/* a board that has to scroll sideways (phones, tablets, small windows): the legend column stays in place, the numbers scroll beside it.
+   The empty space at the right is inside the last column, because Safari leaves out the padding of a box that scrolls */
+.table-wrap:has(.board):not(.fits) {
+  margin-left: 0;
+  padding: 0;
+}
+:where(.table-wrap:not(.fits)) .board .col-legend {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--bg);
+  box-shadow: 1px 0 0 var(--line);
+}
+:where(.table-wrap:not(.fits)) .board th.col-legend {
+  z-index: 4;
+}
+.table-wrap:not(.fits) .board :is(th, td):last-child,
+#floating-head > div > div:last-child {
+  padding-right: var(--page-pad);
+}
+
+/* copy of the headings for a board that scrolls sideways, filled by RB.fitTables */
+#floating-head {
+  position: fixed;
+  z-index: 15;
+  display: none;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--bg);
+}
+#floating-head > div {
+  display: flex;
+}
+#floating-head > div > div {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  padding: 9px 9px 8px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.15;
+}
+#floating-head > div > div:first-child {
+  padding-left: 0;
+}
+#floating-head .number {
+  justify-content: flex-end;
+  text-align: right;
+}
+#floating-head .center {
+  justify-content: center;
+}
+
+@media (min-width: 761px) and (max-width: 1600px) {
+  .board {
+    font-size: 14.5px;
+  }
+  .board :is(th, td) {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+  .board th {
+    font-size: 13.5px;
+  }
+  .board .col-legend {
+    min-width: 204px;
+  }
+  .board td.col-tags {
+    min-width: 158px;
+    max-width: 216px;
+  }
+  .board td.has-bar {
+    min-width: 56px;
+  }
+  #floating-head > div > div {
+    padding-right: 6px;
+    padding-left: 6px;
+    font-size: 13.5px;
+  }
+}
+/* tighter still, so that every board fits a window of 1280px */
+@media (min-width: 761px) and (max-width: 1400px) {
+  .board {
+    font-size: 14px;
+  }
+  .board :is(th, td),
+  #floating-head > div > div {
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+  .board th,
+  #floating-head > div > div {
+    font-size: 13px;
+  }
+  .board .col-legend {
+    min-width: 194px;
+  }
+  .board td.col-tags {
+    min-width: 138px;
+  }
+  .board td.has-bar {
+    min-width: 50px;
+  }
+}
+/* phones: place number and tags move into the legend column */
+@media (max-width: 760px) {
+  .table th {
+    padding-top: 11px;
+    padding-bottom: 10px;
+  }
+  .board .col-place,
+  .board .col-tags {
+    display: none;
+  }
+  .board .col-legend {
+    min-width: 188px;
+    max-width: 188px;
+    padding-left: 0;
+  }
+  .board tbody tr:hover > td {
+    background: var(--bg);
+  }
+  .board .legend-cell {
+    gap: 9px;
+  }
+  .board .portrait.size-40 {
+    width: 36px;
+  }
+  .board .legend-name b {
+    font-size: 16px;
+  }
+  .board .legend-name .epithet {
+    font-size: 13.5px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .phone-place {
+    display: block;
+    min-width: 19px;
+    color: var(--text-muted);
+    font: 800 15px/1 var(--font-title);
+  }
+  .phone-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 6px 6px 3px 30px;
+  }
+  .phone-tags:empty {
+    display: none;
+  }
+  .phone-tags .chip {
+    padding: 3px 6px;
+    font-size: 12px;
+  }
+}
+
+/* what the tags mean, below a board */
+.tag-key {
+  margin-top: 34px;
+}
+.tag-key :is(h2, h3) {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+.tag-key .lead {
+  margin-bottom: 12px;
+}
+.tag-key dl {
+  columns: 2;
+  column-gap: 56px;
+}
+.tag-key dl > div {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 14px;
+  break-inside: avoid;
+  padding: 8px 0 9px;
+  border-top: 1px solid var(--line);
+  font-size: 15.5px;
+  line-height: 1.38;
+}
+.tag-key dt {
+  padding-left: 2px;
+}
+.tag-key dd {
+  color: var(--text-muted);
+}
+@media (max-width: 1160px) {
+  .tag-key dl {
+    columns: 1;
+  }
+}
+@media (max-width: 760px) {
+  .tag-key dl > div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+
+/* ---------- bar split into blue wins, grey draws, red wins (RB.splitBar) ---------- */
+.split-bar {
+  --lean: 1.5px;
+  --part-a: var(--blue-bar);
+  --part-draws: var(--draws-fill);
+  --part-b: var(--red-bar);
+  --end-a: calc(var(--cut) * 100%);
+  --start-b: calc((var(--cut) + var(--draws)) * 100%);
+  position: relative;
+  display: block;
+  height: 14px;
+}
+.split-bar i {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+.split-bar .part-a {
+  background: var(--part-a);
+  clip-path: polygon(0 0, calc(var(--end-a) + var(--lean)) 0, calc(var(--end-a) - var(--lean)) 100%, 0 100%);
+}
+.split-bar .part-draws {
+  background: var(--part-draws);
+  clip-path: polygon(
+    calc(var(--end-a) + var(--lean)) 0,
+    calc(var(--start-b) + var(--lean)) 0,
+    calc(var(--start-b) - var(--lean)) 100%,
+    calc(var(--end-a) - var(--lean)) 100%
+  );
+}
+.split-bar .part-b {
+  background: var(--part-b);
+  clip-path: polygon(calc(var(--start-b) + var(--lean)) 0, 100% 0, 100% 100%, calc(var(--start-b) - var(--lean)) 100%);
+}
+.split-bar.no-matches {
+  background: var(--bg-raised-2);
+}
+.split-bar.no-matches i {
+  display: none;
+}
+
+/* ---------- five best or toughest opponents (RB.matchupList). Stands inside an element with class "blue" or "red" ---------- */
+.blue {
+  --side-bar: var(--blue-bar);
+}
+.red {
+  --side-bar: var(--red-bar);
+}
+.matchup-list li {
+  border-top: 1px solid var(--line);
+}
+.matchup-list button {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  padding: 7px 0 9px;
+  cursor: pointer;
+}
+.matchup-list button > i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  margin: 0;
+  background: var(--side-bar);
+}
+.matchup-list b {
+  font-size: 18px;
+}
+.matchup-list button:hover {
+  background: var(--bg-raised);
+}
+.matchup-list button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+.matchup-name {
+  min-width: 0;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.matchup-name small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ---------- tooltip ---------- */
+#tooltip {
+  position: fixed;
+  z-index: 70;
+  display: none;
+  max-width: 350px;
+  padding: 11px 14px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  font-size: 15px;
+  line-height: 1.38;
+  pointer-events: none;
+}
+.tip-meaning,
+.tip-action {
+  display: block;
+  color: var(--text-muted);
+}
+.tip-detail {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+.tip-action {
+  margin-top: 7px;
+}
+@media (max-width: 760px) {
+  #tooltip {
+    max-width: calc(100vw - 24px);
+    pointer-events: auto;
+  }
+  .tip-action.link {
+    padding: 6px 0 2px;
+    color: var(--text);
+  }
+}
+
+/* ---------- message at the bottom of the window (RB.notice) ---------- */
+.notice {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px 14px 12px 18px;
+  border-radius: var(--corner);
+  background: var(--text);
+  box-shadow: var(--shadow);
+  color: var(--bg);
+  font-weight: 500;
+  transform: translateX(-50%);
+}
+.notice button {
+  all: unset;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.notice button:focus-visible {
+  outline: 2px solid var(--bg);
+  outline-offset: 3px;
+}
+
+/* ---------- movement ---------- */
+/* pages crossfade; the clicked picture glides into the event's title area */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.16s;
+}
+::view-transition-group(art) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+::view-transition-old(art),
+::view-transition-new(art) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+@media print {
+  #header,
+  .controls,
+  .picker-slot,
+  #floating-head,
+  .button.more {
+    display: none !important;
+  }
+}
