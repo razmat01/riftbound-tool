@@ -1,6 +1,7 @@
 /* Dashboard tab: two legends head to head.
    From top to bottom: the blue and red band (the cut sits where the matches split), best and toughest matchups beside the
-   comparison table, and both legends against every opponent. Also holds the legend chooser that opens from the band. */
+   comparison table, and both legends against every opponent. Also holds the legend chooser that opens from the band: its
+   legends can be sorted A–Z or by pilots. */
 (function () {
   'use strict';
   const RB = window.RB;
@@ -29,6 +30,7 @@
     </section>
     <dialog class="legend-picker" id="legend-picker" aria-labelledby="legend-picker-title">
       <div class="legend-picker-head"><h2 id="legend-picker-title"></h2><input type="search" id="legend-search" placeholder="Type a name" aria-label="Type a legend name" autocomplete="off"><button type="button" class="button quiet" id="legend-picker-close" aria-label="Close">${RB.icons.close}</button></div>
+      <div class="options legend-picker-sort" id="legend-picker-sort" role="group" aria-label="Sort legends by"></div>
       <div class="legend-grid" id="legend-grid"></div>
       <p class="empty" id="legend-none" hidden>No legend by that name at this event.</p>
     </dialog>`;
@@ -263,26 +265,41 @@
     const dialog = $('legend-picker');
     const grid = $('legend-grid');
     const search = $('legend-search');
+    const sortBox = $('legend-picker-sort');
     let side = 'left';
+    /* 'name' (A–Z) or 'players'; remembered in the visitor's browser, like the theme */
+    let sortBy = RB.saved.get('rb-legend-sort') === 'players' ? 'players' : 'name';
+    let current = 0; // the legend on this side
+    let other = 0; // the legend on the other side
 
-    const openFor = (which) => {
-      side = which;
-      const [left, right] = page.sides(ds);
-      const [current, other] = side === 'left' ? [left, right] : [right, left];
+    /* the legends in the chosen order: A–Z by name, or most pilots first (same count: A–Z).
+       rows comes from the dataset on screen, so the pilot counts follow the "Events shown" bar */
+    const ordered = () => {
       const { rows } = RB.totals(ds);
-      dialog.className = 'legend-picker ' + (side === 'left' ? 'blue' : 'red');
-      $('legend-picker-title').textContent = `Choose the ${side === 'left' ? 'blue' : 'red'} side legend`;
-      grid.innerHTML = ds.legends
-        .slice()
-        .sort((a, b) => a.name.localeCompare(b.name))
+      const byName = (a, b) => a.name.localeCompare(b.name);
+      return ds.legends.slice().sort(sortBy === 'players' ? (a, b) => rows[b.id].pilots - rows[a.id].pilots || byName(a, b) : byName);
+    };
+    const fillGrid = () => {
+      const { rows } = RB.totals(ds);
+      grid.innerHTML = ordered()
         .map(
           (l) =>
             `<button type="button" data-id="${l.id}" class="${l.id === current ? 'current' : l.id === other ? 'other-side' : ''}">${RB.legendPortrait(l, 'size-72')}` +
             `<b>${esc(l.short)}</b><small>${count(rows[l.id].pilots, 'pilot')}</small></button>`,
         )
         .join('');
+      sortBox.innerHTML = `<span class="options-label">Sort by</span>${RB.options([['name', 'A–Z'], ['players', 'Players']], sortBy)}`;
+      filter();
+    };
+
+    const openFor = (which) => {
+      side = which;
+      const [left, right] = page.sides(ds);
+      [current, other] = side === 'left' ? [left, right] : [right, left];
+      dialog.className = 'legend-picker ' + (side === 'left' ? 'blue' : 'red');
+      $('legend-picker-title').textContent = `Choose the ${side === 'left' ? 'blue' : 'red'} side legend`;
       search.value = '';
-      $('legend-none').hidden = true;
+      fillGrid();
       dialog.showModal();
       if (RB.touch) grid.querySelector('.current')?.focus({ preventScroll: true });
       else search.focus();
@@ -301,13 +318,23 @@
       const button = e.target.closest('button[data-id]');
       if (button) choose(+button.dataset.id);
     };
-    search.oninput = () => {
+    function filter() {
       const typed = search.value.trim().toLowerCase();
       for (const b of grid.children) {
         const legend = ds.legends[b.dataset.id];
         b.hidden = !`${legend.name} ${legend.short}`.toLowerCase().includes(typed);
       }
       $('legend-none').hidden = shown().length > 0;
+    }
+    search.oninput = filter;
+    sortBox.onclick = (e) => {
+      const button = e.target.closest('button[data-value]');
+      if (!button || button.dataset.value === sortBy) return;
+      sortBy = button.dataset.value;
+      RB.saved.set('rb-legend-sort', sortBy);
+      fillGrid();
+      grid.scrollTop = 0;
+      sortBox.querySelector('button.active').focus({ preventScroll: true });
     };
     dialog.onclick = (e) => {
       if (e.target === dialog || e.target.closest('#legend-picker-close')) dialog.close();
