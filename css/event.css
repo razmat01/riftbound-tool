@@ -473,6 +473,10 @@ button.result:focus-visible {
   margin-right: auto;
   font-size: 23px;
 }
+.legend-picker-sort {
+  padding: 10px 18px 10px 22px;
+  border-bottom: 1px solid var(--line);
+}
 .legend-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(102px, 1fr));
@@ -814,6 +818,10 @@ button.result:focus-visible {
   .legend-picker-head .button {
     width: 42px;
     padding: 0;
+  }
+  .legend-picker-sort {
+    margin: 0;
+    padding: 6px 10px 6px 18px;
   }
   .legend-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
